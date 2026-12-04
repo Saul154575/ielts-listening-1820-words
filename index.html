@@ -194,6 +194,143 @@
             color: #60a5fa;
         }
 
+        .stat-pill.srs-pill {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.42);
+            color: #6ee7b7;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stat-pill.srs-pill.has-due {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(139, 92, 246, 0.22));
+            border-color: rgba(236, 72, 153, 0.55);
+            color: #fbcfe8;
+            box-shadow: 0 0 14px rgba(236, 72, 153, 0.18);
+        }
+
+        .stat-pill.srs-pill b {
+            color: #34d399;
+        }
+
+        .stat-pill.srs-pill.has-due b {
+            color: #f472b6;
+        }
+
+        .stat-pill.srs-pill:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.15);
+        }
+
+        /* 艾宾浩斯遗忘曲线概览条 */
+        .srs-overview-strip {
+            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.32);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12.5px;
+        }
+
+        .srs-overview-title {
+            color: #e9d5ff;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .srs-metrics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .srs-chip {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 999px;
+            padding: 3px 10px;
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+
+        .srs-chip b {
+            color: var(--text-main);
+        }
+
+        .srs-chip.due-chip {
+            background: rgba(236, 72, 153, 0.16);
+            border-color: rgba(236, 72, 153, 0.45);
+            color: #fbcfe8;
+        }
+
+        .srs-chip.due-chip b {
+            color: #f472b6;
+        }
+
+        .srs-chip.solid-chip {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #a7f3d0;
+        }
+
+        .srs-chip.solid-chip b {
+            color: #34d399;
+        }
+
+        .mode-card.srs-card-highlight {
+            border-color: rgba(236, 72, 153, 0.42);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.08));
+        }
+
+        .mode-card.srs-card-highlight.active {
+            border-color: #ec4899;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.16));
+            box-shadow: 0 0 0 1px #ec4899;
+        }
+
+        .mode-card.srs-card-highlight.hf-active {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(236, 72, 153, 0.12));
+            box-shadow: 0 0 0 1px #f59e0b;
+        }
+
+        .meta-tag.srs-tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #ddd6fe;
+            border: 1px solid rgba(139, 92, 246, 0.38);
+        }
+
+        .meta-tag.srs-due-tag {
+            background: rgba(236, 72, 153, 0.2);
+            color: #fbcfe8;
+            border: 1px solid rgba(236, 72, 153, 0.42);
+        }
+
+        .meta-tag.srs-solid-tag {
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.38);
+        }
+
+        .srs-summary-banner {
+            margin: 8px 0 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #e9d5ff;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
         /* 多进度条区域 */
         .progress-group {
             display: grid;
@@ -1549,9 +1686,22 @@
 
         <div class="stats-pills">
             <div class="stat-pill">🔥 今日已刷: <b id="todayCount">0</b> 词</div>
+            <button type="button" class="stat-pill srs-pill" id="topSrsDuePill" onclick="jumpToSrsReview()" title="点击跳转到艾宾浩斯今日到期复习">
+                🧠 今日到期复习: <b id="topSrsDueCount">0</b> 词
+            </button>
             <div class="stat-pill">🗓️ 累计打卡: <b id="totalCheckinDays">0</b> 天</div>
             <div class="stat-pill">⚡ 最高连击: <b id="bestStreak">0</b></div>
             <div class="stat-pill">💀 错题本: <b id="mistakeCount">0</b> 词</div>
+        </div>
+
+        <div class="srs-overview-strip" id="srsOverviewStrip">
+            <span class="srs-overview-title">🧠 艾宾浩斯遗忘曲线调度 (1→2→4→7→15→30天)</span>
+            <div class="srs-metrics-row">
+                <span class="srs-chip due-chip">今日到期 <b id="srsDueTodayTotal">0</b> 词</span>
+                <span class="srs-chip">明日待复 <b id="srsDueTomorrowTotal">0</b> 词</span>
+                <span class="srs-chip">巩固中(Lv.1~4) <b id="srsConsolidatingTotal">0</b> 词</span>
+                <span class="srs-chip solid-chip">💎 长期稳固(Lv.5~6) <b id="srsLongTermTotal">0</b> 词</span>
+            </div>
         </div>
 
         <div class="progress-group">
@@ -1652,11 +1802,19 @@
             <div style="text-align: left; margin-bottom: 14px;">
                 <h2 style="font-size: 17px; margin-bottom: 6px;">🎯 选择本局特训模式（20 词 / 局 · 约 5 分钟）</h2>
                 <p style="font-size: 13px; color: var(--text-sub);">
-                    专为雅思听力 Part 1 & Part 4 填空题打造：<b>强制遮挡拼写 + 澳洲口音 (en-AU) + 拼错逐字母标红 & 强制罚写肌肉记忆</b>。
+                    专为雅思听力 Part 1 & Part 4 填空题打造：<b>强制遮挡拼写 + 词典原声优先发音 (支持澳洲口音) + 拼错逐字母标红 & 强制罚写肌肉记忆</b>。
                 </p>
             </div>
 
             <div class="mode-grid">
+                <div class="mode-card srs-card-highlight" id="mode-srs" onclick="selectMode('srs')" style="grid-column: 1 / -1;">
+                    <h3>
+                        <span>🧠 艾宾浩斯到期复习（SRS 抗遗忘）</span>
+                        <span class="mode-count-tag" id="tag-srs">今日到期 0 词</span>
+                    </h3>
+                    <p>按 <b>1 → 2 → 4 → 7 → 15 → 30 天</b>遗忘曲线自动拉回已背单词复测，优先抽最久逾期与易忘词，拼对升级、拼错回炉！</p>
+                </div>
+
                 <div class="mode-card active" id="mode-all" onclick="selectMode('all')">
                     <h3>
                         <span>🎲 全库随机突击</span>
@@ -1711,9 +1869,13 @@
                     <input type="checkbox" id="blindRetypeToggle" checked>
                     <span>🔥 拼错罚写时盲打校验</span>
                 </label>
-                <label class="toggle-label" title="开启后自动朗读直接使用在线词典真人语音；iPad 静音模式或系统无澳洲语音时也能 100% 稳定自动出声">
-                    <input type="checkbox" id="dictAutoPlayToggle" onchange="setDictAutoPlayPref(this.checked)">
-                    <span>🎵 词典原声自动播 (防iPad静音无声)</span>
+                <label class="toggle-label" title="在全库/前6页/自选页码刷词时，自动把范围内已到期的艾宾浩斯复习词优先穿插进本局（最多8词），边学新词边巩固旧词">
+                    <input type="checkbox" id="srsMixToggle" checked onchange="setSrsMixPref(false, this.checked)">
+                    <span>🧠 刷词优先穿插到期复习词</span>
+                </label>
+                <label class="toggle-label" title="默认优先使用在线词典真人原声发音（失败时自动回退澳洲口音）；取消勾选则切回澳洲口音 (en-AU) 优先">
+                    <input type="checkbox" id="dictAutoPlayToggle" checked onchange="setDictAutoPlayPref(this.checked)">
+                    <span>🎵 词典原声优先发音 (防iPad静音无声)</span>
                 </label>
             </div>
 
@@ -1752,14 +1914,14 @@
                 <div class="word-mask-dots" id="wordMaskDots"></div>
 
                 <div class="audio-controls">
-                    <button class="btn btn-audio-main" type="button" onclick="playCurrentAudio(0.9, { isUserGesture: true })">
-                        🔊 澳洲发音 (Tab)
+                    <button class="btn btn-audio-main" id="mainAudioBtn" type="button" onclick="playCurrentAudio(0.9, { isUserGesture: true })">
+                        🎵 词典原声 (Tab)
                     </button>
                     <button class="btn btn-audio-slow" type="button" onclick="playCurrentAudio(0.62, { isUserGesture: true })">
                         🐢 慢速 (0.6x)
                     </button>
-                    <button class="btn btn-audio-slow" type="button" onclick="playOnlineDictAudio()" title="手机静音或无澳洲语音包时可点此播放词典原声">
-                        🎵 词典原声
+                    <button class="btn btn-audio-slow" id="altAudioBtn" type="button" onclick="playAltCurrentAudio()" title="切换使用澳洲口音 (en-AU) 朗读当前单词">
+                        🦘 澳洲口音
                     </button>
                 </div>
                 <div id="audioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
@@ -1799,6 +1961,7 @@
             </div>
             <h2 style="margin-bottom: 8px;" id="summaryHeadline">🎉 本局 20 词特训完成！</h2>
             <div class="checkin-banner" id="summaryCheckinBanner">📅 今日打卡与云端进度已同步！</div>
+            <div class="srs-summary-banner" id="summarySrsBanner" style="display: none;"></div>
             <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 16px;" id="summarySubtext"></p>
 
             <div id="summaryMistakesContainer" style="display: none;">
@@ -1809,8 +1972,11 @@
             </div>
 
             <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
-                <button class="btn btn-start-main" style="flex: 2;" onclick="startSession()">
+                <button class="btn btn-start-main" id="summaryNextRoundBtn" style="flex: 2;" onclick="startSession()">
                     🚀 再来一局 (20 词)
+                </button>
+                <button class="btn btn-audio-slow" id="summaryContinueSrsBtn" style="flex: 1.3; display: none; border-color: rgba(236, 72, 153, 0.5); color: #fbcfe8;" onclick="startNextSrsRound()">
+                    🧠 继续到期复习
                 </button>
                 <button class="btn btn-audio-slow" id="retrySessionMistakesBtn" style="flex: 1; display: none;" onclick="startSessionWithMistakes()">
                     💀 立即重刷本局错词
@@ -1833,8 +1999,9 @@
                     </h2>
                     <span class="rank-badge" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">新词表专项</span>
                 </div>
-                <div style="font-size: 12px; color: var(--text-sub);">
-                    💀 高频词错题本: <b style="color: #fca5a5;" id="hfMistakeCountText">0</b> 词
+                <div style="font-size: 12px; color: var(--text-sub); display: flex; gap: 12px; flex-wrap: wrap;">
+                    <span>🧠 高频到期复习: <b style="color: #f472b6;" id="hfSrsDueCountText">0</b> 词</span>
+                    <span>💀 高频词错题本: <b style="color: #fca5a5;" id="hfMistakeCountText">0</b> 词</span>
                 </div>
             </div>
 
@@ -1868,6 +2035,14 @@
         <!-- 1. 高频词待机选择界面 -->
         <div id="hfStartScreen">
             <div class="mode-grid">
+                <div class="mode-card srs-card-highlight" id="hf-mode-srs" onclick="selectHfMode('srs')" style="grid-column: 1 / -1;">
+                    <h3>
+                        <span>🧠 高频词艾宾浩斯到期复习（SRS）</span>
+                        <span class="mode-count-tag" id="hf-tag-srs">今日到期 0 词</span>
+                    </h3>
+                    <p>按 1/2/4/7/15/30 天遗忘曲线自动安排已背高频词复测，把 401 个高频答案词砸进长期稳固记忆！</p>
+                </div>
+
                 <div class="mode-card hf-active" id="hf-mode-all" onclick="selectHfMode('all')">
                     <h3>
                         <span>🔥 高频词全库突击 (401词)</span>
@@ -1930,9 +2105,13 @@
                     <input type="checkbox" id="hfBlindRetypeToggle" checked>
                     <span>🔥 拼错罚写时盲打校验</span>
                 </label>
-                <label class="toggle-label" title="开启后自动朗读直接使用在线词典真人语音；iPad 静音模式或系统无澳洲语音时也能 100% 稳定自动出声">
-                    <input type="checkbox" id="hfDictAutoPlayToggle" onchange="setDictAutoPlayPref(this.checked)">
-                    <span>🎵 词典原声自动播 (防iPad静音无声)</span>
+                <label class="toggle-label" title="在高频词各模式下自动把范围内已到期的艾宾浩斯复习词优先穿插进本局（最多8词）">
+                    <input type="checkbox" id="hfSrsMixToggle" checked onchange="setSrsMixPref(true, this.checked)">
+                    <span>🧠 刷词优先穿插到期复习词</span>
+                </label>
+                <label class="toggle-label" title="默认优先使用在线词典真人原声发音（失败时自动回退澳洲口音）；取消勾选则切回澳洲口音 (en-AU) 优先">
+                    <input type="checkbox" id="hfDictAutoPlayToggle" checked onchange="setDictAutoPlayPref(this.checked)">
+                    <span>🎵 词典原声优先发音 (防iPad静音无声)</span>
                 </label>
             </div>
 
@@ -1959,14 +2138,14 @@
                 <div class="word-mask-dots" id="hfWordMaskDots"></div>
 
                 <div class="audio-controls">
-                    <button class="btn btn-audio-main" type="button" onclick="playHfCurrentAudio(0.9, { isUserGesture: true })">
-                        🔊 澳洲发音 (Tab)
+                    <button class="btn btn-audio-main" id="hfMainAudioBtn" type="button" onclick="playHfCurrentAudio(0.9, { isUserGesture: true })">
+                        🎵 词典原声 (Tab)
                     </button>
                     <button class="btn btn-audio-slow" type="button" onclick="playHfCurrentAudio(0.62, { isUserGesture: true })">
                         🐢 慢速 (0.6x)
                     </button>
-                    <button class="btn btn-audio-slow" type="button" onclick="playHfOnlineDictAudio()">
-                        🎵 词典原声
+                    <button class="btn btn-audio-slow" id="hfAltAudioBtn" type="button" onclick="playHfAltCurrentAudio()" title="切换使用澳洲口音 (en-AU) 朗读当前单词">
+                        🦘 澳洲口音
                     </button>
                 </div>
                 <div id="hfAudioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
@@ -2004,6 +2183,7 @@
             </div>
             <h2 style="margin-bottom: 8px;" id="hfSummaryHeadline">🎉 高频词本局特训完成！</h2>
             <div class="checkin-banner" id="hfSummaryCheckinBanner">📅 今日打卡与高频词进度已同步！</div>
+            <div class="srs-summary-banner" id="hfSummarySrsBanner" style="display: none;"></div>
             <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 16px;" id="hfSummarySubtext"></p>
 
             <div id="hfSummaryMistakesContainer" style="display: none;">
@@ -2016,6 +2196,9 @@
             <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
                 <button class="btn btn-start-hf" style="flex: 2;" onclick="startHfSession()">
                     🔥 再来一局高频词 (20 词)
+                </button>
+                <button class="btn btn-audio-slow" id="hfSummaryContinueSrsBtn" style="flex: 1.3; display: none; border-color: rgba(236, 72, 153, 0.5); color: #fbcfe8;" onclick="startNextHfSrsRound()">
+                    🧠 继续高频到期复习
                 </button>
                 <button class="btn btn-audio-slow" id="hfRetrySessionMistakesBtn" style="flex: 1; display: none;" onclick="startHfSessionWithMistakes()">
                     💀 立即重刷本局错词
@@ -2584,7 +2767,7 @@
             </div>
 
             <div class="shortcut-tip">
-                机考快捷键：<span class="kbd">Enter</span> 跳至下一句或提交批改 &nbsp;|&nbsp; 点击每句右侧的 🔊 可单独听该句澳洲发音
+                机考快捷键：<span class="kbd">Enter</span> 跳至下一句或提交批改 &nbsp;|&nbsp; 点击每句右侧的 🔊 可单独听该句发音
             </div>
         </div>
     </div>
@@ -2771,8 +2954,10 @@
     let state = {
         mastered: {},
         mistakes: {},
+        srs: {},
         hfMastered: {},
         hfMistakes: {},
+        hfSrs: {},
         writingMastered: {},
         task1Mastered: {},
         grammarMastered: {},
@@ -2783,6 +2968,309 @@
         maxDayStreak: 0,
         updatedAt: 0
     };
+
+    // ==================== 艾宾浩斯 / SRS 间隔重复核心引擎 ====================
+    // 记忆阶梯（单位：天）：Lv.1(1天) -> Lv.2(2天) -> Lv.3(4天) -> Lv.4(7天) -> Lv.5(15天) -> Lv.6(30天·长期稳固)
+    const SRS_INTERVALS_DAYS = [1, 2, 4, 7, 15, 30];
+    const SRS_LONG_TERM_STAGE = 5;
+    const SRS_EPOCH_UTC_DAY = Math.floor(Date.UTC(2025, 0, 1) / 86400000);
+    const SRS_MIX_PREF_KEY = 'ielts_srs_mix_v1';
+    const HF_SRS_MIX_PREF_KEY = 'ielts_hf_srs_mix_v1';
+
+    let sessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+    let hfSessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+
+    function getLocalDayNum(ts = Date.now()) {
+        const d = new Date(ts);
+        return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) - SRS_EPOCH_UTC_DAY;
+    }
+
+    function normalizeSrsRecord(raw) {
+        if (!raw) return null;
+        if (Array.isArray(raw)) {
+            const s = Math.max(0, Math.min(SRS_INTERVALS_DAYS.length, parseInt(raw[0], 10) || 0));
+            const d = parseInt(raw[1], 10);
+            const l = parseInt(raw[2], 10);
+            const f = Math.max(0, parseInt(raw[3], 10) || 0);
+            const r = Math.max(1, parseInt(raw[4], 10) || 1);
+            if (!Number.isFinite(d) || !Number.isFinite(l)) return null;
+            return { s, d, l, f, r };
+        }
+        if (typeof raw === 'object') {
+            const s = Math.max(0, Math.min(SRS_INTERVALS_DAYS.length, parseInt(raw.s, 10) || 0));
+            const d = parseInt(raw.d, 10);
+            const l = parseInt(raw.l, 10);
+            const f = Math.max(0, parseInt(raw.f, 10) || 0);
+            const r = Math.max(1, parseInt(raw.r, 10) || 1);
+            if (!Number.isFinite(d) || !Number.isFinite(l)) return null;
+            return { s, d, l, f, r };
+        }
+        return null;
+    }
+
+    function isSrsRecordNewer(candidate, existing) {
+        const a = normalizeSrsRecord(candidate);
+        const b = normalizeSrsRecord(existing);
+        if (!a) return false;
+        if (!b) return true;
+        if (a.l !== b.l) return a.l > b.l;
+        if (a.r !== b.r) return a.r > b.r;
+        if (a.s !== b.s) return a.s > b.s;
+        if (a.d !== b.d) return a.d > b.d;
+        return a.f > b.f;
+    }
+
+    function ensureSrsMigration() {
+        if (!state.srs || typeof state.srs !== 'object') state.srs = {};
+        if (!state.hfSrs || typeof state.hfSrs !== 'object') state.hfSrs = {};
+        let changed = false;
+
+        for (const [key, tsVal] of Object.entries(state.mastered || {})) {
+            if (!normalizeSrsRecord(state.srs[key])) {
+                const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
+                const lDay = getLocalDayNum(ts);
+                state.srs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
+                changed = true;
+            }
+        }
+        for (const [key, tsVal] of Object.entries(state.hfMastered || {})) {
+            if (!normalizeSrsRecord(state.hfSrs[key])) {
+                const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
+                const lDay = getLocalDayNum(ts);
+                state.hfSrs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    function recordSrsResult(srsMap, key, isPerfect) {
+        const today = getLocalDayNum();
+        const prev = normalizeSrsRecord(srsMap[key]);
+        const prevStage = prev ? prev.s : 0;
+
+        if (isPerfect) {
+            let newStage;
+            let intervalDays;
+            let dueDay;
+            let isUpgrade = false;
+            let isEarlyReview = false;
+
+            if (!prev || prev.s <= 0) {
+                newStage = 1;
+                intervalDays = SRS_INTERVALS_DAYS[0];
+                dueDay = today + intervalDays;
+                isUpgrade = true;
+            } else if (today >= prev.d) {
+                newStage = Math.min(SRS_INTERVALS_DAYS.length, prev.s + 1);
+                intervalDays = SRS_INTERVALS_DAYS[newStage - 1];
+                dueDay = today + intervalDays;
+                isUpgrade = true;
+            } else {
+                newStage = prev.s;
+                dueDay = Math.max(prev.d, today + 1);
+                intervalDays = dueDay - today;
+                isEarlyReview = true;
+            }
+
+            srsMap[key] = {
+                s: newStage,
+                d: dueDay,
+                l: today,
+                f: prev ? prev.f : 0,
+                r: (prev ? prev.r : 0) + 1
+            };
+
+            return {
+                prevStage,
+                newStage,
+                intervalDays,
+                dueDay,
+                isUpgrade,
+                isEarlyReview,
+                isLongTerm: newStage >= SRS_LONG_TERM_STAGE
+            };
+        } else {
+            const dueDay = today + 1;
+            srsMap[key] = {
+                s: 0,
+                d: dueDay,
+                l: today,
+                f: (prev ? prev.f : 0) + 1,
+                r: (prev ? prev.r : 0) + 1
+            };
+            return {
+                prevStage,
+                newStage: 0,
+                intervalDays: 1,
+                dueDay,
+                isUpgrade: false,
+                isEarlyReview: false,
+                isLongTerm: false
+            };
+        }
+    }
+
+    function getSrsDueWords(wordList, srsMap, filterFn = null) {
+        const today = getLocalDayNum();
+        const due = [];
+        for (const w of wordList) {
+            if (filterFn && !filterFn(w)) continue;
+            const rec = normalizeSrsRecord(srsMap && srsMap[w.word.toLowerCase()]);
+            if (rec && rec.d <= today) {
+                due.push({ wordObj: w, rec, overdue: today - rec.d });
+            }
+        }
+        due.sort((a, b) => {
+            if (b.overdue !== a.overdue) return b.overdue - a.overdue;
+            if (a.rec.s !== b.rec.s) return a.rec.s - b.rec.s;
+            if (b.rec.f !== a.rec.f) return b.rec.f - a.rec.f;
+            return Math.random() - 0.5;
+        });
+        return due.map(item => item.wordObj);
+    }
+
+    function getSrsUpcomingWords(wordList, srsMap, limit = 20) {
+        const today = getLocalDayNum();
+        const list = [];
+        for (const w of wordList) {
+            const rec = normalizeSrsRecord(srsMap && srsMap[w.word.toLowerCase()]);
+            if (rec && rec.d > today) {
+                list.push({ wordObj: w, rec, daysLeft: rec.d - today });
+            }
+        }
+        list.sort((a, b) => {
+            if (a.daysLeft !== b.daysLeft) return a.daysLeft - b.daysLeft;
+            if (a.rec.s !== b.rec.s) return a.rec.s - b.rec.s;
+            return Math.random() - 0.5;
+        });
+        return list.slice(0, limit).map(item => item.wordObj);
+    }
+
+    function computeSrsStats(wordList, srsMap) {
+        const today = getLocalDayNum();
+        let dueToday = 0;
+        let dueTomorrow = 0;
+        let consolidating = 0;
+        let longTerm = 0;
+        let nextDueInDays = null;
+        let nextDueCount = 0;
+
+        for (const w of wordList) {
+            const rec = normalizeSrsRecord(srsMap && srsMap[w.word.toLowerCase()]);
+            if (!rec) continue;
+            if (rec.d <= today) {
+                dueToday++;
+            } else {
+                const diff = rec.d - today;
+                if (diff === 1) dueTomorrow++;
+                if (nextDueInDays === null || diff < nextDueInDays) {
+                    nextDueInDays = diff;
+                    nextDueCount = 1;
+                } else if (diff === nextDueInDays) {
+                    nextDueCount++;
+                }
+            }
+            if (rec.s >= SRS_LONG_TERM_STAGE) {
+                longTerm++;
+            } else if (rec.s >= 1) {
+                consolidating++;
+            }
+        }
+        return { dueToday, dueTomorrow, consolidating, longTerm, nextDueInDays, nextDueCount };
+    }
+
+    function formatSrsMetaTag(srsMap, word) {
+        const rec = normalizeSrsRecord(srsMap && srsMap[word.toLowerCase()]);
+        const today = getLocalDayNum();
+        if (!rec) {
+            return `<span class="meta-tag srs-tag">🌱 新词首学 · 艾宾浩斯 Lv.0</span>`;
+        }
+        if (rec.s === 0) {
+            const overdue = today - rec.d;
+            const status = overdue >= 0 ? '今日重测' : '错词回炉';
+            return `<span class="meta-tag srs-due-tag">🧠 艾宾浩斯重学 · ${status}</span>`;
+        }
+        const overdue = today - rec.d;
+        if (overdue > 0) {
+            return `<span class="meta-tag srs-due-tag">🧠 艾宾浩斯 Lv.${rec.s} · 逾期 ${overdue} 天</span>`;
+        }
+        if (overdue === 0) {
+            return `<span class="meta-tag srs-due-tag">🧠 艾宾浩斯 Lv.${rec.s} · 今日到期复习</span>`;
+        }
+        if (rec.s >= SRS_LONG_TERM_STAGE) {
+            return `<span class="meta-tag srs-solid-tag">💎 长期稳固 Lv.${rec.s} · ${rec.d - today} 天后复测</span>`;
+        }
+        return `<span class="meta-tag srs-tag">🧠 艾宾浩斯 Lv.${rec.s} · ${rec.d - today} 天后复习</span>`;
+    }
+
+    function buildSrsMixedSession(duePool, newPool, fallbackPool, limit = 20, maxMixDue = 8) {
+        const picked = [];
+        const usedKeys = new Set();
+        const duePickCount = newPool.length > 0 ? Math.min(maxMixDue, duePool.length) : Math.min(limit, duePool.length);
+
+        for (let i = 0; i < duePickCount && picked.length < limit; i++) {
+            const w = duePool[i];
+            const k = w.word.toLowerCase();
+            if (!usedKeys.has(k)) {
+                usedKeys.add(k);
+                picked.push(w);
+            }
+        }
+        const shuffledNew = shuffle(newPool);
+        for (const w of shuffledNew) {
+            if (picked.length >= limit) break;
+            const k = w.word.toLowerCase();
+            if (!usedKeys.has(k)) {
+                usedKeys.add(k);
+                picked.push(w);
+            }
+        }
+        // 如果新词不足，用剩余到期复习词补满
+        for (let i = duePickCount; i < duePool.length && picked.length < limit; i++) {
+            const w = duePool[i];
+            const k = w.word.toLowerCase();
+            if (!usedKeys.has(k)) {
+                usedKeys.add(k);
+                picked.push(w);
+            }
+        }
+        if (picked.length === 0 && fallbackPool && fallbackPool.length > 0) {
+            return { words: shuffle(fallbackPool).slice(0, limit), dueCount: 0 };
+        }
+        return { words: shuffle(picked), dueCount: Math.min(picked.length, duePool.filter(w => usedKeys.has(w.word.toLowerCase())).length) };
+    }
+
+    function jumpToSrsReview() {
+        const srs1820 = computeSrsStats(fullWordList, state.srs);
+        const srsHf = computeSrsStats(hfWordList, state.hfSrs);
+        if (srs1820.dueToday > 0 || srsHf.dueToday === 0) {
+            selectMode('srs');
+            const el = document.getElementById('mainCard1820');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            selectHfMode('srs');
+            const el = document.getElementById('hfMainCard');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function setSrsMixPref(isHf, enabled) {
+        try {
+            localStorage.setItem(isHf ? HF_SRS_MIX_PREF_KEY : SRS_MIX_PREF_KEY, enabled ? '1' : '0');
+        } catch (e) {}
+    }
+
+    function initSrsMixPrefs() {
+        const t1 = document.getElementById('srsMixToggle');
+        const t2 = document.getElementById('hfSrsMixToggle');
+        try {
+            const p1 = localStorage.getItem(SRS_MIX_PREF_KEY);
+            const p2 = localStorage.getItem(HF_SRS_MIX_PREF_KEY);
+            if (t1) t1.checked = (p1 === null) ? true : (p1 === '1');
+            if (t2) t2.checked = (p2 === null) ? true : (p2 === '1');
+        } catch (e) {}
+    }
 
     let currentHfMode = 'all';
     let hfSessionWords = [];
@@ -2807,7 +3295,7 @@
     let selectedVoice = null;
     const IS_IOS_OR_IPAD = /iPad|iPhone|iPod/.test(navigator.userAgent || '')
         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const DICT_AUTOPLAY_PREF_KEY = 'ielts_dict_autoplay_v1';
+    const DICT_AUTOPLAY_PREF_KEY = 'ielts_dict_autoplay_v2';
     const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
     const sharedHtmlAudio = (typeof Audio !== 'undefined') ? new Audio() : null;
     if (sharedHtmlAudio) {
@@ -2828,7 +3316,7 @@
     let speechDelayTimer = null;
     let speechFailStreak = 0;
     let preferOnlineAudioForWords = false;
-    let dictAutoPlayPref = false;
+    let dictAutoPlayPref = true;
     let pendingAutoPlay = null;
     const prefetchedAudioUrls = new Set();
 
@@ -2882,6 +3370,7 @@
 
         initPageSelectors();
         initHfGroupSelectors();
+        initSrsMixPrefs();
         initWritingTrainer();
         initTask1Trainer();
         initGrammarTrainer();
@@ -3228,13 +3717,31 @@
                 hfeMap[HF_WORD_TO_IDX[w]] = cnt;
             }
         }
+        const srsMap = {};
+        for (const [w, rawRec] of Object.entries(state.srs || {})) {
+            const idx = WORD_TO_IDX[w];
+            const rec = normalizeSrsRecord(rawRec);
+            if (idx !== undefined && rec) {
+                srsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
+            }
+        }
+        const hfSrsMap = {};
+        for (const [w, rawRec] of Object.entries(state.hfSrs || {})) {
+            const idx = HF_WORD_TO_IDX[w];
+            const rec = normalizeSrsRecord(rawRec);
+            if (idx !== undefined && rec) {
+                hfSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
+            }
+        }
         return {
             v: 2,
             t: Date.now(),
             m: mIndices,
             e: eMap,
+            srs: srsMap,
             hfm: hfmIndices,
             hfe: hfeMap,
+            hfsrs: hfSrsMap,
             wm: Object.keys(state.writingMastered || {}).filter(k => state.writingMastered[k]),
             t1m: Object.keys(state.task1Mastered || {}).filter(k => state.task1Mastered[k]),
             gm: Object.keys(state.grammarMastered || {}).filter(k => state.grammarMastered[k]),
@@ -3299,6 +3806,14 @@
         for (const k of (localP.gm || [])) {
             if (!cloudGmSet.has(k)) return true;
         }
+        const cloudSrs = cloudP.srs || {};
+        for (const [idxStr, recArr] of Object.entries(localP.srs || {})) {
+            if (isSrsRecordNewer(recArr, cloudSrs[idxStr])) return true;
+        }
+        const cloudHfSrs = cloudP.hfsrs || {};
+        for (const [idxStr, recArr] of Object.entries(localP.hfsrs || {})) {
+            if (isSrsRecordNewer(recArr, cloudHfSrs[idxStr])) return true;
+        }
         if ((localP.bs || 0) > (cloudP.bs || 0) || (localP.ms || 0) > (cloudP.ms || 0)) return true;
         return false;
     }
@@ -3306,12 +3821,24 @@
     function mergeCloudPayload(payload) {
         if (!payload || payload.v !== 2) return false;
         let changed = false;
+        if (!state.srs) state.srs = {};
+        if (!state.hfSrs) state.hfSrs = {};
+
+        const cloudSrsObj = (payload.srs && typeof payload.srs === 'object') ? payload.srs : {};
+        const cloudHfSrsObj = (payload.hfsrs && typeof payload.hfsrs === 'object') ? payload.hfsrs : {};
 
         if (Array.isArray(payload.m)) {
             payload.m.forEach(idx => {
                 const wObj = fullWordList[idx];
                 if (wObj) {
                     const key = wObj.word.toLowerCase();
+                    const localSrs = normalizeSrsRecord(state.srs[key]);
+                    const cloudSrs = normalizeSrsRecord(cloudSrsObj[idx]);
+                    // 如果本地 SRS 记录明确更新且已降级回 0（如本机刚复习拼错），不让旧版云端 m 覆盖
+                    if (localSrs && localSrs.s === 0) {
+                        if (cloudSrs && isSrsRecordNewer(localSrs, cloudSrs)) return;
+                        if (!cloudSrs && localSrs.l >= getLocalDayNum(payload.t || 0)) return;
+                    }
                     if (!state.mastered[key]) {
                         state.mastered[key] = payload.t || Date.now();
                         changed = true;
@@ -3337,6 +3864,36 @@
                         }
                     }
                 }
+            }
+        }
+
+        for (const [idxStr, rawRec] of Object.entries(cloudSrsObj)) {
+            const wObj = fullWordList[parseInt(idxStr, 10)];
+            const cloudRec = normalizeSrsRecord(rawRec);
+            if (!wObj || !cloudRec) continue;
+            const key = wObj.word.toLowerCase();
+            const localRec = normalizeSrsRecord(state.srs[key]);
+            if (isSrsRecordNewer(cloudRec, localRec)) {
+                state.srs[key] = {
+                    s: cloudRec.s,
+                    d: cloudRec.d,
+                    l: cloudRec.l,
+                    f: Math.max(localRec ? localRec.f : 0, cloudRec.f),
+                    r: cloudRec.r
+                };
+                if (cloudRec.s >= 1) {
+                    if (!state.mastered[key]) state.mastered[key] = payload.t || Date.now();
+                    if (state.mistakes[key]) delete state.mistakes[key];
+                } else if (cloudRec.s === 0) {
+                    if (state.mastered[key]) delete state.mastered[key];
+                    const cloudErrCnt = (payload.e && payload.e[idxStr]) ? payload.e[idxStr] : Math.max(1, cloudRec.f);
+                    state.mistakes[key] = Math.max(state.mistakes[key] || 0, cloudErrCnt);
+                }
+                changed = true;
+            } else if (localRec && cloudRec.f > localRec.f) {
+                localRec.f = cloudRec.f;
+                state.srs[key] = localRec;
+                changed = true;
             }
         }
 
@@ -3400,6 +3957,12 @@
                 const wObj = hfWordList[idx];
                 if (wObj) {
                     const key = wObj.word.toLowerCase();
+                    const localSrs = normalizeSrsRecord(state.hfSrs[key]);
+                    const cloudSrs = normalizeSrsRecord(cloudHfSrsObj[idx]);
+                    if (localSrs && localSrs.s === 0) {
+                        if (cloudSrs && isSrsRecordNewer(localSrs, cloudSrs)) return;
+                        if (!cloudSrs && localSrs.l >= getLocalDayNum(payload.t || 0)) return;
+                    }
                     if (!state.hfMastered[key]) {
                         state.hfMastered[key] = payload.t || Date.now();
                         changed = true;
@@ -3426,10 +3989,41 @@
                 }
             }
         }
+        for (const [idxStr, rawRec] of Object.entries(cloudHfSrsObj)) {
+            const wObj = hfWordList[parseInt(idxStr, 10)];
+            const cloudRec = normalizeSrsRecord(rawRec);
+            if (!wObj || !cloudRec) continue;
+            const key = wObj.word.toLowerCase();
+            const localRec = normalizeSrsRecord(state.hfSrs[key]);
+            if (isSrsRecordNewer(cloudRec, localRec)) {
+                state.hfSrs[key] = {
+                    s: cloudRec.s,
+                    d: cloudRec.d,
+                    l: cloudRec.l,
+                    f: Math.max(localRec ? localRec.f : 0, cloudRec.f),
+                    r: cloudRec.r
+                };
+                if (cloudRec.s >= 1) {
+                    if (!state.hfMastered[key]) state.hfMastered[key] = payload.t || Date.now();
+                    if (state.hfMistakes[key]) delete state.hfMistakes[key];
+                } else if (cloudRec.s === 0) {
+                    if (state.hfMastered[key]) delete state.hfMastered[key];
+                    const cloudErrCnt = (payload.hfe && payload.hfe[idxStr]) ? payload.hfe[idxStr] : Math.max(1, cloudRec.f);
+                    state.hfMistakes[key] = Math.max(state.hfMistakes[key] || 0, cloudErrCnt);
+                }
+                changed = true;
+            } else if (localRec && cloudRec.f > localRec.f) {
+                localRec.f = cloudRec.f;
+                state.hfSrs[key] = localRec;
+                changed = true;
+            }
+        }
         if ((payload.ms || 0) > (state.maxDayStreak || 0)) {
             state.maxDayStreak = payload.ms;
             changed = true;
         }
+
+        if (ensureSrsMigration()) changed = true;
 
         if (changed) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -3902,11 +4496,14 @@
                 const parsed = JSON.parse(raw);
                 state = Object.assign(state, parsed);
                 if (!state.calendar) state.calendar = {};
+                if (!state.srs) state.srs = {};
                 if (!state.hfMastered) state.hfMastered = {};
                 if (!state.hfMistakes) state.hfMistakes = {};
+                if (!state.hfSrs) state.hfSrs = {};
                 if (!state.writingMastered) state.writingMastered = {};
                 if (!state.task1Mastered) state.task1Mastered = {};
                 if (!state.grammarMastered) state.grammarMastered = {};
+                ensureSrsMigration();
                 if (state.todayDate !== new Date().toDateString()) {
                     state.todayDate = new Date().toDateString();
                     state.todayCount = 0;
@@ -4116,11 +4713,31 @@
         document.getElementById('customRemainCount').innerText = remain;
     }
 
+    function syncAudioControlLabels() {
+        const mainText = dictAutoPlayPref ? '🎵 词典原声 (Tab)' : '🦘 澳洲发音 (Tab)';
+        const altText = dictAutoPlayPref ? '🦘 澳洲口音' : '🎵 词典原声';
+        const altTitle = dictAutoPlayPref
+            ? '切换使用澳洲口音 (en-AU) 朗读当前单词'
+            : '手机静音或无澳洲语音包时可点此播放词典原声';
+        ['mainAudioBtn', 'hfMainAudioBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = mainText;
+        });
+        ['altAudioBtn', 'hfAltAudioBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.innerText = altText;
+                el.title = altTitle;
+            }
+        });
+    }
+
     function updateVoiceStatusLabel() {
+        syncAudioControlLabels();
         const statusEl = document.getElementById('voiceStatusText');
         if (!statusEl) return;
         if (dictAutoPlayPref) {
-            statusEl.innerText = '🎵 已开启词典原声自动播（iPad 静音也出声）';
+            statusEl.innerText = '🎵 当前优先发音：词典原声（失败时自动回退澳洲口音）';
             return;
         }
         if (selectedVoice) {
@@ -4129,7 +4746,7 @@
                 ? `🦘 已就绪澳洲语音: ${selectedVoice.name}`
                 : `🔊 已就绪语音: ${selectedVoice.name}`;
         } else if (IS_IOS_OR_IPAD) {
-            statusEl.innerText = '🔊 已就绪 iPad 自动发音（澳洲语音 + 词典原声双兜底）';
+            statusEl.innerText = '🔊 已就绪 iPad 自动发音（词典原声 + 澳洲语音双兜底）';
         }
     }
 
@@ -4230,14 +4847,16 @@
 
     function initAudioPrefsAndUnlock() {
         try {
-            dictAutoPlayPref = localStorage.getItem(DICT_AUTOPLAY_PREF_KEY) === '1';
+            const savedPref = localStorage.getItem(DICT_AUTOPLAY_PREF_KEY);
+            dictAutoPlayPref = savedPref === null ? true : savedPref === '1';
         } catch (e) {
-            dictAutoPlayPref = false;
+            dictAutoPlayPref = true;
         }
         const t1 = document.getElementById('dictAutoPlayToggle');
         const t2 = document.getElementById('hfDictAutoPlayToggle');
         if (t1) t1.checked = dictAutoPlayPref;
         if (t2) t2.checked = dictAutoPlayPref;
+        syncAudioControlLabels();
 
         const onUserGesture = (ev) => {
             const target = ev && ev.target;
@@ -4285,6 +4904,52 @@
         document.getElementById('tag-page6').innerText = `剩余 ${page6Words.length - masteredPage6} 词`;
         document.getElementById('tag-mistakes').innerText = `${mistakeKeys.length} 词待复仇`;
         updateCustomCount();
+
+        // 更新艾宾浩斯 SRS 复习看板与标签
+        ensureSrsMigration();
+        const srs1820 = computeSrsStats(fullWordList, state.srs);
+        const srsHf = computeSrsStats(hfWordList, state.hfSrs);
+        const totalDueToday = srs1820.dueToday + srsHf.dueToday;
+        const totalDueTomorrow = srs1820.dueTomorrow + srsHf.dueTomorrow;
+        const totalConsolidating = srs1820.consolidating + srsHf.consolidating;
+        const totalLongTerm = srs1820.longTerm + srsHf.longTerm;
+
+        const topSrsCntEl = document.getElementById('topSrsDueCount');
+        const topSrsPillEl = document.getElementById('topSrsDuePill');
+        if (topSrsCntEl) topSrsCntEl.innerText = totalDueToday;
+        if (topSrsPillEl) topSrsPillEl.classList.toggle('has-due', totalDueToday > 0);
+
+        const srsDueTodayEl = document.getElementById('srsDueTodayTotal');
+        const srsDueTomEl = document.getElementById('srsDueTomorrowTotal');
+        const srsConsEl = document.getElementById('srsConsolidatingTotal');
+        const srsLongEl = document.getElementById('srsLongTermTotal');
+        if (srsDueTodayEl) srsDueTodayEl.innerText = totalDueToday;
+        if (srsDueTomEl) srsDueTomEl.innerText = totalDueTomorrow;
+        if (srsConsEl) srsConsEl.innerText = totalConsolidating;
+        if (srsLongEl) srsLongEl.innerText = totalLongTerm;
+
+        const tagSrsEl = document.getElementById('tag-srs');
+        if (tagSrsEl) {
+            if (srs1820.dueToday > 0) {
+                tagSrsEl.innerText = `🔥 今日到期 ${srs1820.dueToday} 词`;
+            } else if (srs1820.nextDueInDays !== null) {
+                tagSrsEl.innerText = `✅ 已清零 · ${srs1820.nextDueInDays}天后 ${srs1820.nextDueCount} 词`;
+            } else {
+                tagSrsEl.innerText = `今日到期 0 词`;
+            }
+        }
+        const hfTagSrsEl = document.getElementById('hf-tag-srs');
+        if (hfTagSrsEl) {
+            if (srsHf.dueToday > 0) {
+                hfTagSrsEl.innerText = `🔥 今日到期 ${srsHf.dueToday} 词`;
+            } else if (srsHf.nextDueInDays !== null) {
+                hfTagSrsEl.innerText = `✅ 已清零 · ${srsHf.nextDueInDays}天后 ${srsHf.nextDueCount} 词`;
+            } else {
+                hfTagSrsEl.innerText = `今日到期 0 词`;
+            }
+        }
+        const hfDueTopEl = document.getElementById('hfSrsDueCountText');
+        if (hfDueTopEl) hfDueTopEl.innerText = srsHf.dueToday;
 
         // 更新《雅思听力高频词》独立进度条与测试框统计
         if (!state.hfMastered) state.hfMastered = {};
@@ -4367,10 +5032,16 @@
 
     function selectMode(mode) {
         currentMode = mode;
-        ['all', 'page6', 'mistakes', 'custom'].forEach(m => {
-            document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+        ['srs', 'all', 'page6', 'mistakes', 'custom'].forEach(m => {
+            const el = document.getElementById('mode-' + m);
+            if (el) el.classList.toggle('active', m === mode);
         });
         document.getElementById('customPageBar').style.display = (mode === 'custom') ? 'flex' : 'none';
+    }
+
+    function startNextSrsRound() {
+        selectMode('srs');
+        startSession();
     }
 
     function shuffle(arr) {
@@ -4383,34 +5054,78 @@
     }
 
     function startSession() {
-        let pool = [];
+        ensureSrsMigration();
+        const mixToggleEl = document.getElementById('srsMixToggle');
+        const allowSrsMix = !!(mixToggleEl && mixToggleEl.checked);
+        let chosenWords = [];
         let modeTitle = '';
 
-        if (currentMode === 'all') {
+        if (currentMode === 'srs') {
+            const duePool = getSrsDueWords(fullWordList, state.srs);
+            if (duePool.length > 0) {
+                modeTitle = `🧠 艾宾浩斯到期复习（共 ${duePool.length} 词到期）`;
+                chosenWords = duePool.slice(0, 20);
+            } else {
+                const stats = computeSrsStats(fullWordList, state.srs);
+                const upcoming = getSrsUpcomingWords(fullWordList, state.srs, 20);
+                if (upcoming.length === 0) {
+                    alert('🌱 你还没有进入艾宾浩斯曲线的单词！先去【前 6 页专项恶补】或【全库随机突击】刷一局，明天就会自动触发复习啦！');
+                    return;
+                }
+                const ok = confirm(`🎉 太棒了！今日 1820 词艾宾浩斯到期复习已全部清零！\n最近一批（${stats.nextDueCount} 词）将在 ${stats.nextDueInDays} 天后到期。\n\n是否提前抽取 ${upcoming.length} 个最近即将到期的单词进行巩固热身？`);
+                if (!ok) return;
+                modeTitle = '🧠 艾宾浩斯提前巩固复习';
+                chosenWords = upcoming;
+            }
+        } else if (currentMode === 'all') {
             modeTitle = '🎲 全库 1820 词随机突击';
-            pool = fullWordList.filter(w => !state.mastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = [...fullWordList];
+            const newPool = fullWordList.filter(w => !state.mastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(fullWordList, state.srs);
+                const res = buildSrsMixedSession(duePool, newPool, fullWordList, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `🎲 全库突击（含 ${res.dueCount} 词艾宾浩斯复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : fullWordList).slice(0, 20);
+            }
         } else if (currentMode === 'page6') {
             modeTitle = '📘 前 6 页（高频区）专项恶补';
-            pool = fullWordList.filter(w => w.page <= 6 && !state.mastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = fullWordList.filter(w => w.page <= 6);
+            const scopeAll = fullWordList.filter(w => w.page <= 6);
+            const newPool = scopeAll.filter(w => !state.mastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(fullWordList, state.srs, w => w.page <= 6);
+                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `📘 前 6 页恶补（含 ${res.dueCount} 词艾宾浩斯复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
+            }
         } else if (currentMode === 'mistakes') {
             modeTitle = '💀 魔鬼错题本复仇';
             const mSet = new Set(Object.keys(state.mistakes));
-            pool = fullWordList.filter(w => mSet.has(w.word.toLowerCase()));
+            const pool = fullWordList.filter(w => mSet.has(w.word.toLowerCase()));
             if (pool.length === 0) {
                 alert('🎉 你的错题本目前是空的！先去【前 6 页专项恶补】或【全库随机突击】刷一局吧！');
                 return;
             }
+            chosenWords = shuffle(pool).slice(0, 20);
         } else if (currentMode === 'custom') {
             const s = parseInt(document.getElementById('startPageSelect').value, 10);
             const e = parseInt(document.getElementById('endPageSelect').value, 10);
             modeTitle = `📑 第 ${s}~${e} 页专项特训`;
-            pool = fullWordList.filter(w => w.page >= s && w.page <= e && !state.mastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = fullWordList.filter(w => w.page >= s && w.page <= e);
+            const scopeAll = fullWordList.filter(w => w.page >= s && w.page <= e);
+            const newPool = scopeAll.filter(w => !state.mastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(fullWordList, state.srs, w => w.page >= s && w.page <= e);
+                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `📑 第 ${s}~${e} 页特训（含 ${res.dueCount} 词复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
+            }
         }
 
-        sessionWords = shuffle(pool).slice(0, 20);
+        sessionWords = chosenWords;
         launchSessionWithWords(sessionWords, modeTitle);
     }
 
@@ -4423,6 +5138,7 @@
     function launchSessionWithWords(wordsArray, modeTitle) {
         sessionWords = wordsArray;
         sessionResults = new Array(sessionWords.length).fill('pending');
+        sessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
         currentIndex = 0;
         isPenaltyMode = false;
         hadErrorOnCurrentWord = false;
@@ -4474,6 +5190,7 @@
 
         const tagsEl = document.getElementById('wordMetaTags');
         let tagsHtml = `<span class="meta-tag">📄 第 ${currentObj.page} 页</span>`;
+        tagsHtml += formatSrsMetaTag(state.srs, currentObj.word);
 
         if (document.getElementById('pluralHintToggle').checked && isPluralWord(currentObj)) {
             tagsHtml += `<span class="meta-tag plural-tag">⚠️ 注意复数后缀 (-s)</span>`;
@@ -4639,7 +5356,14 @@
             sharedHtmlAudio.onerror = () => {
                 if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
                 if (playType === 1) {
-                    playOnlineDictAudio(w, rate, { seq, dictType: 2, keepFocus: false });
+                    playOnlineDictAudio(w, rate, {
+                        seq,
+                        dictType: 2,
+                        keepFocus: false,
+                        allowSpeechFallback: !!options.allowSpeechFallback
+                    });
+                } else if (options.allowSpeechFallback && 'speechSynthesis' in window) {
+                    playWordAudio(w, rate, { forceSpeech: true, noDictFallback: true, keepFocus: false });
                 }
             };
             const playPromise = sharedHtmlAudio.play();
@@ -4657,7 +5381,14 @@
                         pendingAutoPlay = { word: w, rate };
                         showAudioUnlockBanner();
                     } else if (playType === 1) {
-                        playOnlineDictAudio(w, rate, { seq, dictType: 2, keepFocus: false });
+                        playOnlineDictAudio(w, rate, {
+                            seq,
+                            dictType: 2,
+                            keepFocus: false,
+                            allowSpeechFallback: !!options.allowSpeechFallback
+                        });
+                    } else if (options.allowSpeechFallback && 'speechSynthesis' in window) {
+                        playWordAudio(w, rate, { forceSpeech: true, noDictFallback: true, keepFocus: false });
                     }
                 });
             } else {
@@ -4672,7 +5403,7 @@
         }
     }
 
-    function handleSpeechFailure(text, rate, seq) {
+    function handleSpeechFailure(text, rate, seq, noDictFallback = false) {
         if (seq !== audioPlaySeq) return;
         clearSpeechTimers();
         currentUtterance = null;
@@ -4680,7 +5411,7 @@
         if (IS_IOS_OR_IPAD && speechFailStreak >= 2) {
             preferOnlineAudioForWords = true;
         }
-        if (canUseOnlineDictForText(text)) {
+        if (!noDictFallback && sharedHtmlAudio && canUseOnlineDictForText(text)) {
             if ('speechSynthesis' in window) {
                 try {
                     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
@@ -4688,7 +5419,7 @@
                     }
                 } catch (e) {}
             }
-            playOnlineDictAudio(text, rate, { seq, keepFocus: false });
+            playOnlineDictAudio(text, rate, { seq, keepFocus: false, allowSpeechFallback: false });
         } else {
             pendingAutoPlay = { word: text, rate };
             showAudioUnlockBanner();
@@ -4743,13 +5474,17 @@
         const seq = ++audioPlaySeq;
         const wasSpeechActive = stopAllAudio(false);
 
-        const useDictDirectly = canUseOnlineDictForText(text) && (
+        const useDictDirectly = !!sharedHtmlAudio && canUseOnlineDictForText(text) && !options.forceSpeech && (
             !('speechSynthesis' in window)
-            || (dictAutoPlayPref && !options.forceSpeech)
-            || (IS_IOS_OR_IPAD && preferOnlineAudioForWords && !options.forceSpeech)
+            || dictAutoPlayPref
+            || (IS_IOS_OR_IPAD && preferOnlineAudioForWords)
         );
         if (useDictDirectly) {
-            playOnlineDictAudio(text, rate, { seq, keepFocus: false });
+            playOnlineDictAudio(text, rate, {
+                seq,
+                keepFocus: false,
+                allowSpeechFallback: !options.noSpeechFallback && ('speechSynthesis' in window)
+            });
             return;
         }
 
@@ -4798,7 +5533,7 @@
                     if (currentUtterance === utter) currentUtterance = null;
                     const errCode = ev && ev.error;
                     if (errCode === 'canceled' || errCode === 'interrupted') return;
-                    handleSpeechFailure(text, rate, seq);
+                    handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
                 };
 
                 if (window.speechSynthesis.paused) {
@@ -4815,16 +5550,16 @@
                             speechWatchdogTimer = setTimeout(() => {
                                 if (seq !== audioPlaySeq || started) return;
                                 if (!window.speechSynthesis.speaking) {
-                                    handleSpeechFailure(text, rate, seq);
+                                    handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
                                 }
                             }, 550);
                             return;
                         }
-                        handleSpeechFailure(text, rate, seq);
+                        handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
                     }, watchdogMs);
                 }
             } catch (e) {
-                handleSpeechFailure(text, rate, seq);
+                handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
             }
         };
 
@@ -4841,6 +5576,15 @@
         playWordAudio(sessionWords[currentIndex].word, rate, options);
         if (options.keepFocus !== false) {
             focusActiveSpellInput();
+        }
+    }
+
+    function playAltCurrentAudio() {
+        if (!sessionWords[currentIndex]) return;
+        if (dictAutoPlayPref) {
+            playCurrentAudio(0.9, { isUserGesture: true, forceSpeech: true });
+        } else {
+            playOnlineDictAudio(sessionWords[currentIndex].word, 1.0, { keepFocus: true });
         }
     }
 
@@ -4881,32 +5625,50 @@
 
             if (!hadErrorOnCurrentWord) {
                 sessionResults[currentIndex] = 'perfect';
-                state.mastered[targetWord.toLowerCase()] = Date.now();
-                delete state.mistakes[targetWord.toLowerCase()];
+                const key = targetWord.toLowerCase();
+                state.mastered[key] = Date.now();
+                delete state.mistakes[key];
+                if (!state.srs) state.srs = {};
+                const srsRes = recordSrsResult(state.srs, key, true);
+                if (srsRes.isUpgrade) {
+                    sessionSrsStats.upgraded++;
+                    if (srsRes.isLongTerm && srsRes.prevStage < SRS_LONG_TERM_STAGE) {
+                        sessionSrsStats.longTerm++;
+                    }
+                } else if (srsRes.isEarlyReview) {
+                    sessionSrsStats.early++;
+                }
                 currentStreak++;
                 if (currentStreak > state.bestStreak) state.bestStreak = currentStreak;
                 recordDailyActivity(true, false);
                 saveState();
 
+                const srsMsg = srsRes.isEarlyReview
+                    ? `（提前巩固 Lv.${srsRes.newStage} · ${srsRes.intervalDays} 天后复测）`
+                    : (srsRes.newStage >= SRS_LONG_TERM_STAGE
+                        ? `💎 升至长期稳固 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复测）`
+                        : `🧠 艾宾浩斯升至 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复习）`);
+
                 fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 一击必中！<b>${targetWord}</b> 已加入掌握词库！</div>`;
+                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 一击必中！<b>${targetWord}</b> ${srsMsg}</div>`;
 
                 setTimeout(() => {
                     advanceNextWord();
-                }, 350);
+                }, 420);
             } else {
                 sessionResults[currentIndex] = 'fixed';
                 recordDailyActivity(false, false);
                 saveState();
 
                 fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 肌肉记忆罚写通过！<b>${targetWord}</b> 已收入错题本重点追踪</div>`;
+                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 肌肉记忆罚写通过！<b>${targetWord}</b> 已回炉重排，明日优先艾宾浩斯复测</div>`;
 
                 setTimeout(() => {
                     advanceNextWord();
                 }, 480);
             }
         } else {
+            const isFirstErrorThisWord = !hadErrorOnCurrentWord;
             hadErrorOnCurrentWord = true;
             isPenaltyMode = true;
             currentStreak = 0;
@@ -4915,6 +5677,11 @@
             const key = targetWord.toLowerCase();
             state.mistakes[key] = (state.mistakes[key] || 0) + 1;
             delete state.mastered[key];
+            if (isFirstErrorThisWord) {
+                if (!state.srs) state.srs = {};
+                recordSrsResult(state.srs, key, false);
+                sessionSrsStats.lapsed++;
+            }
             saveState();
 
             const uLower = userVal.toLowerCase();
@@ -4983,6 +5750,30 @@
         const streakInfo = computeCalendarStreaks();
         document.getElementById('summaryCheckinBanner').innerText =
             `☁️ 云端打卡已同步！连续打卡 ${streakInfo.currentStreak} 天（最高 ${streakInfo.maxStreak} 天 · 今日已刷 ${state.todayCount} 词）`;
+
+        const srsStatsNow = computeSrsStats(fullWordList, state.srs);
+        const srsBannerEl = document.getElementById('summarySrsBanner');
+        const contSrsBtn = document.getElementById('summaryContinueSrsBtn');
+        if (srsBannerEl) {
+            const parts = [];
+            if (sessionSrsStats.upgraded > 0) parts.push(`艾宾浩斯升级 <b>${sessionSrsStats.upgraded}</b> 词`);
+            if (sessionSrsStats.longTerm > 0) parts.push(`💎 新晋长期稳固 <b>${sessionSrsStats.longTerm}</b> 词`);
+            if (sessionSrsStats.lapsed > 0) parts.push(`回炉明日复测 <b>${sessionSrsStats.lapsed}</b> 词`);
+            if (sessionSrsStats.early > 0) parts.push(`提前巩固 <b>${sessionSrsStats.early}</b> 词`);
+            const remainText = srsStatsNow.dueToday > 0
+                ? `今日还剩 <b>${srsStatsNow.dueToday}</b> 词到期复习`
+                : `🎉 今日 1820 词到期复习已清零！`;
+            srsBannerEl.innerHTML = `🧠 <b>艾宾浩斯调度</b>：${parts.length ? parts.join(' · ') + ' ｜ ' : ''}${remainText}`;
+            srsBannerEl.style.display = 'block';
+        }
+        if (contSrsBtn) {
+            if (srsStatsNow.dueToday > 0 && currentMode !== 'srs') {
+                contSrsBtn.style.display = 'inline-flex';
+                contSrsBtn.innerText = `🧠 继续到期复习 (剩 ${srsStatsNow.dueToday} 词)`;
+            } else {
+                contSrsBtn.style.display = 'none';
+            }
+        }
 
         document.getElementById('summaryAccuracy').innerText = `${acc}%`;
         document.getElementById('summaryHeadline').innerText =
@@ -5065,9 +5856,10 @@
                     const imported = JSON.parse(ev.target.result);
                     if (imported && typeof imported.mastered === 'object') {
                         state = Object.assign(state, imported);
+                        ensureSrsMigration();
                         saveState();
                         pushToCloud(false);
-                        alert('✅ 学习进度、打卡日历与错题本导入并同步云端成功！');
+                        alert('✅ 学习进度、艾宾浩斯复习曲线、打卡日历与错题本导入并同步云端成功！');
                     }
                 } catch (err) {
                     alert('导入文件格式有误');
@@ -5084,8 +5876,10 @@
             state = {
                 mastered: {},
                 mistakes: {},
+                srs: {},
                 hfMastered: {},
                 hfMistakes: {},
+                hfSrs: {},
                 writingMastered: {},
                 task1Mastered: {},
                 grammarMastered: {},
@@ -5135,51 +5929,104 @@
 
     function selectHfMode(mode) {
         currentHfMode = mode;
-        ['all', 'new', 'nov', 'mistakes', 'custom'].forEach(m => {
+        ['srs', 'all', 'new', 'nov', 'mistakes', 'custom'].forEach(m => {
             const card = document.getElementById('hf-mode-' + m);
             if (card) card.classList.toggle('hf-active', m === mode);
         });
         document.getElementById('hfCustomGroupBar').style.display = (mode === 'custom') ? 'flex' : 'none';
     }
 
+    function startNextHfSrsRound() {
+        selectHfMode('srs');
+        startHfSession();
+    }
+
     function startHfSession() {
-        let pool = [];
+        ensureSrsMigration();
+        const mixToggleEl = document.getElementById('hfSrsMixToggle');
+        const allowSrsMix = !!(mixToggleEl && mixToggleEl.checked);
+        let chosenWords = [];
         let modeTitle = '';
 
-        if (currentHfMode === 'all') {
+        if (currentHfMode === 'srs') {
+            const duePool = getSrsDueWords(hfWordList, state.hfSrs);
+            if (duePool.length > 0) {
+                modeTitle = `🧠 高频词艾宾浩斯到期复习（共 ${duePool.length} 词到期）`;
+                chosenWords = duePool.slice(0, 20);
+            } else {
+                const stats = computeSrsStats(hfWordList, state.hfSrs);
+                const upcoming = getSrsUpcomingWords(hfWordList, state.hfSrs, 20);
+                if (upcoming.length === 0) {
+                    alert('🌱 你还没有进入高频词艾宾浩斯曲线的单词！先去刷一局高频词，明天就会自动触发到期复习啦！');
+                    return;
+                }
+                const ok = confirm(`🎉 太棒了！今日高频词艾宾浩斯到期复习已全部清零！\n最近一批（${stats.nextDueCount} 词）将在 ${stats.nextDueInDays} 天后到期。\n\n是否提前抽取 ${upcoming.length} 个最近即将到期的高频词进行巩固热身？`);
+                if (!ok) return;
+                modeTitle = '🧠 高频词艾宾浩斯提前巩固';
+                chosenWords = upcoming;
+            }
+        } else if (currentHfMode === 'all') {
             modeTitle = '🔥 高频词全库 401 词突击';
-            pool = hfWordList.filter(w => !state.hfMastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = [...hfWordList];
+            const newPool = hfWordList.filter(w => !state.hfMastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(hfWordList, state.hfSrs);
+                const res = buildSrsMixedSession(duePool, newPool, hfWordList, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `🔥 高频词全库突击（含 ${res.dueCount} 词艾宾浩斯复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : hfWordList).slice(0, 20);
+            }
         } else if (currentHfMode === 'new') {
             modeTitle = '🆕 1820库外纯新词 (117词) 突击';
-            pool = hfWordList.filter(w => !w.in1820 && !state.hfMastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = hfWordList.filter(w => !w.in1820);
+            const scopeAll = hfWordList.filter(w => !w.in1820);
+            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(hfWordList, state.hfSrs, w => !w.in1820);
+                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `🆕 库外新词突击（含 ${res.dueCount} 词复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
+            }
         } else if (currentHfMode === 'nov') {
             modeTitle = '⚡ 11月机经高频答案词 (54词) 特训';
-            pool = hfWordList.filter(w => w.novGroup !== undefined && !state.hfMastered[w.word.toLowerCase()]);
-            if (pool.length === 0) pool = hfWordList.filter(w => w.novGroup !== undefined);
+            const scopeAll = hfWordList.filter(w => w.novGroup !== undefined);
+            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(hfWordList, state.hfSrs, w => w.novGroup !== undefined);
+                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `⚡ 11月考频词特训（含 ${res.dueCount} 词复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
+            }
         } else if (currentHfMode === 'mistakes') {
             modeTitle = '💀 高频词错题本复仇';
             const mSet = new Set(Object.keys(state.hfMistakes || {}));
-            pool = hfWordList.filter(w => mSet.has(w.word.toLowerCase()));
+            const pool = hfWordList.filter(w => mSet.has(w.word.toLowerCase()));
             if (pool.length === 0) {
                 alert('🎉 你的高频词错题本目前是空的！先去【仅刷1820库外新词】或【高频词全库突击】刷一局吧！');
                 return;
             }
+            chosenWords = shuffle(pool).slice(0, 20);
         } else if (currentHfMode === 'custom') {
             const s = parseInt(document.getElementById('hfStartGroupSelect').value, 10);
             const e = parseInt(document.getElementById('hfEndGroupSelect').value, 10);
             modeTitle = `📑 高频词 Group ${s}~${e} 专项特训`;
-            pool = hfWordList.filter(w => {
-                const inRange = (w.group >= s && w.group <= e) || (w.novGroup && w.novGroup >= s && w.novGroup <= e);
-                return inRange && !state.hfMastered[w.word.toLowerCase()];
-            });
-            if (pool.length === 0) {
-                pool = hfWordList.filter(w => (w.group >= s && w.group <= e) || (w.novGroup && w.novGroup >= s && w.novGroup <= e));
+            const inRangeFn = w => (w.group >= s && w.group <= e) || (w.novGroup && w.novGroup >= s && w.novGroup <= e);
+            const scopeAll = hfWordList.filter(inRangeFn);
+            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
+            if (allowSrsMix) {
+                const duePool = getSrsDueWords(hfWordList, state.hfSrs, inRangeFn);
+                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
+                chosenWords = res.words;
+                if (res.dueCount > 0) modeTitle = `📑 Group ${s}~${e} 特训（含 ${res.dueCount} 词复习）`;
+            } else {
+                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
             }
         }
 
-        hfSessionWords = shuffle(pool).slice(0, 20);
+        hfSessionWords = chosenWords;
         launchHfSessionWithWords(hfSessionWords, modeTitle);
     }
 
@@ -5192,6 +6039,7 @@
     function launchHfSessionWithWords(wordsArray, modeTitle) {
         hfSessionWords = wordsArray;
         hfSessionResults = new Array(hfSessionWords.length).fill('pending');
+        hfSessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
         hfCurrentIndex = 0;
         hfIsPenaltyMode = false;
         hfHadErrorOnCurrentWord = false;
@@ -5245,6 +6093,7 @@
         const tagsEl = document.getElementById('hfWordMetaTags');
         const groupLabel = currentObj.group <= 35 ? `Group ${currentObj.group} (350基础词)` : `Group ${currentObj.group} (11月考频词)`;
         let tagsHtml = `<span class="meta-tag">📦 ${groupLabel}</span>`;
+        tagsHtml += formatSrsMetaTag(state.hfSrs, currentObj.word);
         if (!currentObj.in1820) {
             tagsHtml += `<span class="meta-tag" style="background: rgba(6, 182, 212, 0.2); color: #67e8f9;">🆕 1820库外新词</span>`;
         } else {
@@ -5297,6 +6146,15 @@
         playOnlineDictAudio(hfSessionWords[hfCurrentIndex].word, 1.0, { keepFocus: true });
     }
 
+    function playHfAltCurrentAudio() {
+        if (!hfSessionWords[hfCurrentIndex]) return;
+        if (dictAutoPlayPref) {
+            playHfCurrentAudio(0.9, { isUserGesture: true, forceSpeech: true });
+        } else {
+            playHfOnlineDictAudio();
+        }
+    }
+
     function buildHfCharDiffHtml(userInput, targetWord) {
         let tilesHtml = '<div class="diff-tiles" id="hfDiffTilesContainer" style="transition: all 0.25s ease;">';
         for (let i = 0; i < targetWord.length; i++) {
@@ -5343,30 +6201,47 @@
                 hfSessionResults[hfCurrentIndex] = 'perfect';
                 state.hfMastered[key] = Date.now();
                 delete state.hfMistakes[key];
+                if (!state.hfSrs) state.hfSrs = {};
+                const srsRes = recordSrsResult(state.hfSrs, key, true);
+                if (srsRes.isUpgrade) {
+                    hfSessionSrsStats.upgraded++;
+                    if (srsRes.isLongTerm && srsRes.prevStage < SRS_LONG_TERM_STAGE) {
+                        hfSessionSrsStats.longTerm++;
+                    }
+                } else if (srsRes.isEarlyReview) {
+                    hfSessionSrsStats.early++;
+                }
                 hfCurrentStreak++;
                 if (hfCurrentStreak > state.bestStreak) state.bestStreak = hfCurrentStreak;
                 recordDailyActivity(true, false);
                 saveState();
 
+                const srsMsg = srsRes.isEarlyReview
+                    ? `（提前巩固 Lv.${srsRes.newStage} · ${srsRes.intervalDays} 天后复测）`
+                    : (srsRes.newStage >= SRS_LONG_TERM_STAGE
+                        ? `💎 升至长期稳固 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复测）`
+                        : `🧠 艾宾浩斯升至 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复习）`);
+
                 fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 一击必中！<b>${targetWord}</b> 已加入高频词掌握库！</div>`;
+                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 一击必中！<b>${targetWord}</b> ${srsMsg}</div>`;
 
                 setTimeout(() => {
                     advanceHfNextWord();
-                }, 350);
+                }, 420);
             } else {
                 hfSessionResults[hfCurrentIndex] = 'fixed';
                 recordDailyActivity(false, false);
                 saveState();
 
                 fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 肌肉记忆罚写通过！<b>${targetWord}</b> 已收入高频词错题本重点追踪</div>`;
+                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 肌肉记忆罚写通过！<b>${targetWord}</b> 已回炉重排，明日优先艾宾浩斯复测</div>`;
 
                 setTimeout(() => {
                     advanceHfNextWord();
                 }, 480);
             }
         } else {
+            const isFirstErrorThisWord = !hfHadErrorOnCurrentWord;
             hfHadErrorOnCurrentWord = true;
             hfIsPenaltyMode = true;
             hfCurrentStreak = 0;
@@ -5375,6 +6250,11 @@
             const key = targetWord.toLowerCase();
             state.hfMistakes[key] = (state.hfMistakes[key] || 0) + 1;
             delete state.hfMastered[key];
+            if (isFirstErrorThisWord) {
+                if (!state.hfSrs) state.hfSrs = {};
+                recordSrsResult(state.hfSrs, key, false);
+                hfSessionSrsStats.lapsed++;
+            }
             saveState();
 
             const uLower = userVal.toLowerCase();
@@ -5443,6 +6323,30 @@
         const streakInfo = computeCalendarStreaks();
         document.getElementById('hfSummaryCheckinBanner').innerText =
             `☁️ 云端打卡已同步！连续打卡 ${streakInfo.currentStreak} 天（最高 ${streakInfo.maxStreak} 天 · 今日已刷 ${state.todayCount} 词）`;
+
+        const hfSrsStatsNow = computeSrsStats(hfWordList, state.hfSrs);
+        const hfSrsBannerEl = document.getElementById('hfSummarySrsBanner');
+        const hfContSrsBtn = document.getElementById('hfSummaryContinueSrsBtn');
+        if (hfSrsBannerEl) {
+            const parts = [];
+            if (hfSessionSrsStats.upgraded > 0) parts.push(`艾宾浩斯升级 <b>${hfSessionSrsStats.upgraded}</b> 词`);
+            if (hfSessionSrsStats.longTerm > 0) parts.push(`💎 新晋长期稳固 <b>${hfSessionSrsStats.longTerm}</b> 词`);
+            if (hfSessionSrsStats.lapsed > 0) parts.push(`回炉明日复测 <b>${hfSessionSrsStats.lapsed}</b> 词`);
+            if (hfSessionSrsStats.early > 0) parts.push(`提前巩固 <b>${hfSessionSrsStats.early}</b> 词`);
+            const remainText = hfSrsStatsNow.dueToday > 0
+                ? `今日还剩 <b>${hfSrsStatsNow.dueToday}</b> 个高频词到期复习`
+                : `🎉 今日高频词到期复习已清零！`;
+            hfSrsBannerEl.innerHTML = `🧠 <b>高频词艾宾浩斯调度</b>：${parts.length ? parts.join(' · ') + ' ｜ ' : ''}${remainText}`;
+            hfSrsBannerEl.style.display = 'block';
+        }
+        if (hfContSrsBtn) {
+            if (hfSrsStatsNow.dueToday > 0 && currentHfMode !== 'srs') {
+                hfContSrsBtn.style.display = 'inline-flex';
+                hfContSrsBtn.innerText = `🧠 继续高频到期复习 (剩 ${hfSrsStatsNow.dueToday} 词)`;
+            } else {
+                hfContSrsBtn.style.display = 'none';
+            }
+        }
 
         document.getElementById('hfSummaryAccuracy').innerText = `${acc}%`;
         document.getElementById('hfSummaryHeadline').innerText =
