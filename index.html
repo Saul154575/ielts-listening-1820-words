@@ -16,7 +16,8 @@
         body[data-active-mode="1820"] #hfMainCard,
         body[data-active-mode="1820"] #writingMainCard,
         body[data-active-mode="1820"] #task1MainCard,
-        body[data-active-mode="1820"] #grammarMainCard {
+        body[data-active-mode="1820"] #grammarMainCard,
+        body[data-active-mode="1820"] #syn538MainCard {
             display: none !important;
         }
         body[data-active-mode="hf"] #dashboardCard,
@@ -24,7 +25,8 @@
         body[data-active-mode="hf"] #hfCardHeader,
         body[data-active-mode="hf"] #writingMainCard,
         body[data-active-mode="hf"] #task1MainCard,
-        body[data-active-mode="hf"] #grammarMainCard {
+        body[data-active-mode="hf"] #grammarMainCard,
+        body[data-active-mode="hf"] #syn538MainCard {
             display: none !important;
         }
         body[data-active-mode="writing"] #dashboardCard,
@@ -32,7 +34,8 @@
         body[data-active-mode="writing"] #hfMainCard,
         body[data-active-mode="writing"] #writingCardHeader,
         body[data-active-mode="writing"] #task1MainCard,
-        body[data-active-mode="writing"] #grammarMainCard {
+        body[data-active-mode="writing"] #grammarMainCard,
+        body[data-active-mode="writing"] #syn538MainCard {
             display: none !important;
         }
         body[data-active-mode="task1"] #dashboardCard,
@@ -40,7 +43,8 @@
         body[data-active-mode="task1"] #hfMainCard,
         body[data-active-mode="task1"] #writingMainCard,
         body[data-active-mode="task1"] #task1CardHeader,
-        body[data-active-mode="task1"] #grammarMainCard {
+        body[data-active-mode="task1"] #grammarMainCard,
+        body[data-active-mode="task1"] #syn538MainCard {
             display: none !important;
         }
         body[data-active-mode="grammar"] #dashboardCard,
@@ -48,7 +52,17 @@
         body[data-active-mode="grammar"] #hfMainCard,
         body[data-active-mode="grammar"] #writingMainCard,
         body[data-active-mode="grammar"] #task1MainCard,
-        body[data-active-mode="grammar"] #grammarCardHeader {
+        body[data-active-mode="grammar"] #grammarCardHeader,
+        body[data-active-mode="grammar"] #syn538MainCard {
+            display: none !important;
+        }
+        body[data-active-mode="syn538"] #dashboardCard,
+        body[data-active-mode="syn538"] #mainCard1820,
+        body[data-active-mode="syn538"] #hfMainCard,
+        body[data-active-mode="syn538"] #writingMainCard,
+        body[data-active-mode="syn538"] #task1MainCard,
+        body[data-active-mode="syn538"] #grammarMainCard,
+        body[data-active-mode="syn538"] #syn538CardHeader {
             display: none !important;
         }
         :root {
@@ -1662,6 +1676,375 @@
             font-family: monospace;
         }
 
+
+        /* ==================== 雅思阅读同义替换 538 四选一特训模块 ==================== */
+        .syn538-card {
+            margin-top: 20px;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(244, 63, 94, 0.12);
+        }
+
+        .bar-fill-syn538 {
+            height: 100%;
+            background: linear-gradient(90deg, #f43f5e, #fb7185, #f59e0b);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .syn-dir-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .syn-dir-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .syn-dir-pill {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.72);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .syn-dir-pill:hover {
+            border-color: rgba(244, 63, 94, 0.65);
+            color: #fff;
+        }
+
+        .syn-dir-pill.active {
+            background: linear-gradient(135deg, #e11d48, #f97316);
+            border-color: #fb7185;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+        }
+
+        .syn-mode-btn.selected {
+            border-color: #fb7185 !important;
+            background: rgba(244, 63, 94, 0.16) !important;
+            box-shadow: 0 0 0 1px #fb7185 !important;
+        }
+
+        .syn-settings-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid #334155;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .syn-size-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .syn-size-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid #475569;
+            background: rgba(30, 41, 59, 0.8);
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .syn-size-pill.active {
+            background: rgba(244, 63, 94, 0.22);
+            border-color: #fb7185;
+            color: #fecdd3;
+        }
+
+        .syn-prompt-box {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.85));
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            border-radius: 16px;
+            padding: 22px 18px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .syn-prompt-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .syn-tier-tag {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 11.5px;
+        }
+
+        .syn-tier-tag.t1 {
+            background: rgba(244, 63, 94, 0.22);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.5);
+        }
+
+        .syn-tier-tag.t2 {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .syn-tier-tag.t3 {
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .syn-prompt-word-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 6px 0 8px;
+        }
+
+        .syn-prompt-word {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            color: #f8fafc;
+            word-break: break-word;
+        }
+
+        @media (max-width: 520px) {
+            .syn-prompt-word {
+                font-size: 24px;
+            }
+        }
+
+        .syn-prompt-sub {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        .syn-hint-reveal {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fde68a;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .syn-opt-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 560px) {
+            .syn-opt-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .syn-opt-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 15px 16px;
+            border-radius: 13px;
+            border: 1.5px solid #334155;
+            background: rgba(15, 23, 42, 0.85);
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            line-height: 1.35;
+        }
+
+        .syn-opt-btn:hover:not(:disabled) {
+            border-color: #fb7185;
+            background: rgba(244, 63, 94, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .syn-opt-btn:disabled {
+            cursor: default;
+        }
+
+        .syn-opt-key {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(148, 163, 184, 0.16);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .syn-opt-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .syn-opt-sub {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .syn-opt-btn.opt-correct {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.18) !important;
+            color: #ecfdf5 !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
+        }
+
+        .syn-opt-btn.opt-correct .syn-opt-key {
+            background: #10b981;
+            border-color: #34d399;
+            color: #052e16;
+        }
+
+        .syn-opt-btn.opt-wrong {
+            border-color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #fef2f2 !important;
+            box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.5);
+        }
+
+        .syn-opt-btn.opt-wrong .syn-opt-key {
+            background: #ef4444;
+            border-color: #f87171;
+            color: #fff;
+        }
+
+        .syn-opt-btn.opt-dim {
+            opacity: 0.5;
+        }
+
+        .syn-chain-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .syn-core-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.22);
+            border: 1px solid rgba(251, 113, 133, 0.6);
+            color: #fecdd3;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .syn-norm-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(51, 65, 85, 0.75);
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .syn-search-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .syn-search-input {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: rgba(15, 23, 42, 0.9);
+            color: #f8fafc;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .syn-search-input:focus {
+            border-color: #fb7185;
+        }
+
+        .syn-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .syn-table-scroll {
+            max-height: 420px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .syn-summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 14px 0 18px;
+            max-height: 360px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .syn-summary-item {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
     </style>
 </head>
 <body>
@@ -1762,6 +2145,16 @@
                 </div>
                 <div class="bar-track">
                     <div class="bar-fill-grammar" id="grammarTopProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="progress-box" style="border-color: rgba(244, 63, 94, 0.42);">
+                <div class="progress-label-row">
+                    <span style="color: #fda4af;">📖 雅思阅读核心同义替换 538 进度</span>
+                    <span id="syn538TopProgressText">0 / 376 组 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-syn538" id="syn538TopProgressBar"></div>
                 </div>
             </div>
         </div>
@@ -2757,6 +3150,218 @@
             </div>
         </div>
     </div>
+
+    <!-- ==================== 雅思阅读核心同义替换 538 四选一特训模块 ==================== -->
+    <div class="main-card syn538-card" id="syn538MainCard">
+        <div id="syn538CardHeader">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <h2 style="font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #fb7185, #f97316, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        📖 雅思阅读核心同义替换 538 · 四选一特训舱
+                    </h2>
+                    <span class="rank-badge" style="background: linear-gradient(135deg, #e11d48, #f97316);">考点词538真经 · 376组全覆盖</span>
+                </div>
+                <div style="display: flex; gap: 12px; font-size: 12.5px; color: var(--text-sub); flex-wrap: wrap;">
+                    <span>🏆 已攻克: <b style="color: #fda4af;" id="syn538MasteredCountText">0 / 376</b> 组</span>
+                    <span>💀 错题本: <b style="color: #f87171;" id="syn538MistakeCountText">0</b> 组</span>
+                </div>
+            </div>
+
+            <div class="hf-banner" style="background: linear-gradient(90deg, rgba(244, 63, 94, 0.14), rgba(249, 115, 22, 0.12)); border-color: rgba(244, 63, 94, 0.38); color: #ffe4e6;">
+                🎯 <b>阅读提分核心机制</b>：收录刘洪波《考点词 538》全 3 类（<b>第 1 类 20 词 · 90% 必考</b> / <b>第 2 类 100 词 · 60% 常考</b> / <b>第 3 类 256 词</b>，含 151 个红色高亮同义替换核心词）。系统内置<b>同词性 + 语义防撞干扰项引擎</b>，拒绝一眼假选项，支持正反双向刷题与艾宾浩斯遗忘曲线调度！
+            </div>
+
+            <!-- 可折叠 & 可检索的 538 完整速查表抽屉 -->
+            <div style="margin-bottom: 14px;">
+                <button type="button" class="btn btn-audio-slow" style="width: 100%; justify-content: space-between; padding: 10px 14px; font-size: 13px; border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; background: rgba(15, 23, 42, 0.65);" onclick="toggleSyn538Drawer()">
+                    <span>📚 点击展开/收起《阅读考点词 538》完整同义替换速查表（支持中英文实时检索）</span>
+                    <span id="syn538DrawerArrow">▾ 展开速查表</span>
+                </button>
+                <div id="syn538HandbookDrawer" style="display: none; margin-top: 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 12px; padding: 14px;">
+                    <div class="syn-search-bar">
+                        <input type="text" id="syn538SearchInput" class="syn-search-input" placeholder="🔍 输入英文考点词、同义词或中文释义快速查找（如 resemble / 阻碍 / modify）..." oninput="renderSyn538CheatSheet()">
+                    </div>
+                    <div class="syn-filter-row">
+                        <button type="button" class="syn-size-pill active" id="synFilter-all" onclick="setSyn538DrawerFilter('all')">全部 (376)</button>
+                        <button type="button" class="syn-size-pill" id="synFilter-1" onclick="setSyn538DrawerFilter('1')">👑 第1类 (20)</button>
+                        <button type="button" class="syn-size-pill" id="synFilter-2" onclick="setSyn538DrawerFilter('2')">🔥 第2类 (100)</button>
+                        <button type="button" class="syn-size-pill" id="synFilter-3" onclick="setSyn538DrawerFilter('3')">📚 第3类 (256)</button>
+                        <button type="button" class="syn-size-pill" id="synFilter-mistakes" onclick="setSyn538DrawerFilter('mistakes')">💀 仅看错题</button>
+                        <button type="button" class="syn-size-pill" id="synFilter-unmastered" onclick="setSyn538DrawerFilter('unmastered')">⏳ 未掌握</button>
+                    </div>
+                    <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;" id="syn538CheatCount">显示 376 / 376 组（<span style="color:#fda4af;">玫红色标签</span> = 原书彩色核心同义替换词）</div>
+                    <div class="syn-table-scroll">
+                        <table class="cheat-table" style="margin: 0;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%;">排行</th>
+                                    <th style="width: 24%;">考点词</th>
+                                    <th style="width: 24%;">常考中文词义</th>
+                                    <th style="width: 42%;">雅思阅读真题命题方式</th>
+                                </tr>
+                            </thead>
+                            <tbody id="syn538CheatTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. 阅读同义替换待机选模式界面 -->
+        <div id="syn538StartScreen">
+            <div style="font-size: 13.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;">
+                第一步：选择出题方向（雅思阅读题干与原文双向互换，推荐混排实战）
+            </div>
+            <div class="syn-dir-bar">
+                <div class="syn-dir-pill active" id="synDir-mixed" onclick="selectSyn538Direction('mixed')">
+                    🔀 双向随机混排（推荐）
+                </div>
+                <div class="syn-dir-pill" id="synDir-fwd" onclick="selectSyn538Direction('fwd')">
+                    📘 正向：考点词 → 选真题替换
+                </div>
+                <div class="syn-dir-pill" id="synDir-rev" onclick="selectSyn538Direction('rev')">
+                    📗 反向：真题替换 → 选考点词
+                </div>
+            </div>
+
+            <div style="font-size: 13.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;">
+                第二步：选择特训范围
+            </div>
+            <div class="mode-grid" style="margin-bottom: 14px;">
+                <div class="mode-btn syn-mode-btn" id="syn538-mode-srs" onclick="selectSyn538Mode('srs')" style="border-color: rgba(16, 185, 129, 0.45);">
+                    <h3>🧠 艾宾浩斯到期复习 <span class="tag" id="syn538-tag-srs" style="background: rgba(16, 185, 129, 0.22); color: #6ee7b7;">0 组到期</span></h3>
+                    <p>按 1→2→4→7→15→30 天记忆曲线自动调度今日必复同义词对</p>
+                </div>
+                <div class="mode-btn syn-mode-btn selected" id="syn538-mode-tier1" onclick="selectSyn538Mode('tier1')">
+                    <h3>👑 第 1 类超高频（20 词） <span class="tag" id="syn538-tag-tier1">剩 20 组</span></h3>
+                    <p>文章出现 90% 必考（含 34 个彩色同义替换），必须滚瓜烂熟</p>
+                </div>
+                <div class="mode-btn syn-mode-btn" id="syn538-mode-tier2" onclick="selectSyn538Mode('tier2')">
+                    <h3>🔥 第 2 类重要高频（100 词） <span class="tag" id="syn538-tag-tier2">剩 100 组</span></h3>
+                    <p>出现 60% 被考的核心高频词（No.21~120，含 71 个彩色替换）</p>
+                </div>
+                <div class="mode-btn syn-mode-btn" id="syn538-mode-tier3" onclick="selectSyn538Mode('tier3')">
+                    <h3>📚 第 3 类真题全覆盖（256 词） <span class="tag" id="syn538-tag-tier3">剩 256 组</span></h3>
+                    <p>剑桥真题历年考过的全部阅读考点词（A~W 全量冲刺 7+）</p>
+                </div>
+                <div class="mode-btn syn-mode-btn" id="syn538-mode-all" onclick="selectSyn538Mode('all')">
+                    <h3>🎲 全库 376 组随机突击 <span class="tag" id="syn538-tag-all">剩 376 组</span></h3>
+                    <p>优先抽取未掌握词组，智能混排，5 分钟高强度刷一局</p>
+                </div>
+                <div class="mode-btn syn-mode-btn" id="syn538-mode-mistakes" onclick="selectSyn538Mode('mistakes')" style="border-color: rgba(239, 68, 68, 0.4);">
+                    <h3>💀 阅读同义错题本复仇 <span class="tag" id="syn538-tag-mistakes" style="background: rgba(239, 68, 68, 0.22); color: #fca5a5;">0 组待复仇</span></h3>
+                    <p>专门狙击曾经选错的死穴同义替换，一次选对即刻销号</p>
+                </div>
+            </div>
+
+            <div class="syn-settings-strip">
+                <div class="syn-size-group">
+                    <span style="color: #94a3b8; font-weight: 700;">每局题量：</span>
+                    <button type="button" class="syn-size-pill" id="synSize-10" onclick="selectSyn538Size(10)">10 题</button>
+                    <button type="button" class="syn-size-pill active" id="synSize-20" onclick="selectSyn538Size(20)">20 题 (推荐)</button>
+                    <button type="button" class="syn-size-pill" id="synSize-30" onclick="selectSyn538Size(30)">30 题</button>
+                    <button type="button" class="syn-size-pill" id="synSize-999" onclick="selectSyn538Size(999)">本类全部</button>
+                </div>
+                <label style="display: inline-flex; align-items: center; gap: 6px; color: #e2e8f0; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="syn538HideCnToggle" checked style="accent-color: #f43f5e; width: 15px; height: 15px;">
+                    <span>答题时隐藏中文（纯英英实战）</span>
+                </label>
+            </div>
+
+            <button class="btn" style="width: 100%; padding: 16px; font-size: 17px; background: linear-gradient(135deg, #e11d48, #f97316); color: #fff; box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);" onclick="startSyn538Session()">
+                🚀 开始阅读同义替换四选一特训
+            </button>
+        </div>
+
+        <!-- 2. 阅读同义替换专注刷题界面 -->
+        <div id="syn538TrainingScreen" style="display: none;">
+            <div class="session-top-bar" style="margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span class="mode-badge" id="syn538ModeTitleBadge" style="background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45);">第 1 类超高频</span>
+                    <span class="rank-badge" id="syn538DirBadge" style="background: rgba(56, 189, 248, 0.18); color: #7dd3fc;">📘 正向</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-sub);">
+                    <span>进度 <b style="color: #fff;" id="syn538ProgressCounter">1 / 20</b></span>
+                    <span>⚡ 连对 <b style="color: #fbbf24;" id="syn538StreakCounter">0</b></span>
+                    <button type="button" class="btn btn-quit" style="padding: 5px 12px; font-size: 12px;" onclick="returnSyn538ToHome()">返回主页</button>
+                </div>
+            </div>
+
+            <!-- 胶囊进度条 -->
+            <div class="capsules-grid" id="syn538CapsulesGrid" style="margin-bottom: 14px;"></div>
+
+            <!-- 题干卡片 -->
+            <div class="syn-prompt-box">
+                <div class="syn-prompt-meta">
+                    <span class="syn-tier-tag t1" id="syn538TierBadge">👑 第 1 类 · No.1</span>
+                    <span class="srs-chip" id="syn538SrsBadge">🆕 新词</span>
+                    <span class="srs-chip" id="syn538PosBadge" style="color: #cbd5e1;">v.</span>
+                </div>
+                <div class="syn-prompt-sub" id="syn538PromptInstruction">请选出该考点词在雅思阅读真题中最对应的同义替换：</div>
+                <div class="syn-prompt-word-row">
+                    <span class="syn-prompt-word" id="syn538PromptWord">resemble</span>
+                    <button type="button" class="btn btn-audio-slow" style="padding: 6px 12px; font-size: 13px; border-radius: 999px;" onclick="playSyn538PromptAudio()" title="点击朗读题干单词 (快捷键 R)">🔊 朗读</button>
+                </div>
+                <div id="syn538HintArea" style="min-height: 30px; margin-top: 6px;">
+                    <button type="button" class="btn btn-audio-slow" id="syn538PeekCnBtn" style="padding: 4px 12px; font-size: 12px; border-radius: 999px; border-color: rgba(245, 158, 11, 0.4); color: #fcd34d;" onclick="peekSyn538Chinese()">
+                        💡 偷看中文释义 (H)
+                    </button>
+                    <span class="syn-hint-reveal" id="syn538ChineseHintText" style="display: none;"></span>
+                </div>
+            </div>
+
+            <!-- 四选一选项网格 -->
+            <div class="syn-opt-grid" id="syn538OptionsGrid"></div>
+
+            <!-- 答题解析与完整同义替换链反馈框 -->
+            <div class="feedback-box" id="syn538FeedbackBox" style="margin-bottom: 14px;"></div>
+
+            <!-- 底部操作栏 -->
+            <div class="action-row" style="flex-wrap: wrap;">
+                <button type="button" class="btn btn-submit" id="syn538NextBtn" style="display: none; background: linear-gradient(135deg, #e11d48, #f97316);" onclick="nextSyn538Question()">
+                    ➡️ 下一题 (Enter / 空格)
+                </button>
+                <button type="button" class="btn btn-audio-slow" onclick="playSyn538PromptAudio()">
+                    🔊 朗读题干 (R)
+                </button>
+                <button type="button" class="btn btn-quit" onclick="returnSyn538ToHome()">
+                    返回主页
+                </button>
+            </div>
+
+            <div class="shortcut-tip">
+                快捷键：<span class="kbd">1</span>~<span class="kbd">4</span> 或 <span class="kbd">A</span>~<span class="kbd">D</span> 秒选选项 &nbsp;|&nbsp; <span class="kbd">Enter</span>/<span class="kbd">Space</span> 下一题 &nbsp;|&nbsp; <span class="kbd">R</span> 朗读 &nbsp;|&nbsp; <span class="kbd">H</span> 提示中文
+            </div>
+        </div>
+
+        <!-- 3. 本局结算与错题复盘界面 -->
+        <div id="syn538SummaryScreen" style="display: none; text-align: center;">
+            <div style="font-size: 40px; margin-bottom: 6px;" id="syn538SummaryEmoji">🏆</div>
+            <h2 style="font-size: 22px; font-weight: 900; margin-bottom: 6px; color: #fff;" id="syn538SummaryTitle">本局特训完成！</h2>
+            <p style="font-size: 13.5px; color: var(--text-sub); margin-bottom: 16px;" id="syn538SummarySub"></p>
+
+            <div class="stats-pills" style="justify-content: center; margin-bottom: 14px;" id="syn538SummaryStats"></div>
+
+            <div id="syn538SummaryWrongWrap" style="display: none;">
+                <div style="font-size: 14px; font-weight: 800; color: #fca5a5; text-align: left; margin-bottom: 8px;">
+                    💀 本局错题同义替换链复盘（已自动收入阅读错题本）：
+                </div>
+                <div class="syn-summary-list" id="syn538SummaryWrongList"></div>
+            </div>
+
+            <div class="action-row" style="justify-content: center; flex-wrap: wrap; margin-top: 14px;">
+                <button type="button" class="btn btn-submit" id="syn538RetryWrongBtn" style="display: none; background: linear-gradient(135deg, #dc2626, #f97316);" onclick="retrySyn538RoundMistakes()">
+                    🔥 立即复仇本局错题
+                </button>
+                <button type="button" class="btn btn-submit" style="background: linear-gradient(135deg, #e11d48, #f97316);" onclick="startSyn538Session()">
+                    🎲 再刷一局
+                </button>
+                <button type="button" class="btn btn-quit" onclick="returnSyn538ToHome()">
+                    返回主页
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- 手机端使用 & 云端同步设置弹窗 -->
@@ -2844,6 +3449,14 @@
     const HF_WORD_TO_IDX = {};
     hfWordList.forEach((w, idx) => {
         HF_WORD_TO_IDX[w.word.toLowerCase()] = idx;
+    });
+
+    // 雅思阅读考点词 538 完整同义替换库（全 3 类共 376 组，含 151 个核心彩色同义替换）
+    const syn538WordList = [{"id":1,"tier":1,"word":"resemble","pos":"v","meaning":"v.像，与……相似","syns":["like","look like","be similar to"],"core":["be similar to"]},{"id":2,"tier":1,"word":"recognize","pos":"v","meaning":"v.认出，识别；承认","syns":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend","understand","know"],"core":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend"]},{"id":3,"tier":1,"word":"adjust","pos":"v","meaning":"v.调整，使适合","syns":["change","modify","shift","alter"],"core":["change","modify","shift","alter"]},{"id":4,"tier":1,"word":"approach","pos":"n","meaning":"n.方法","syns":["method","way"]},{"id":5,"tier":1,"word":"fundamental","pos":"adj","meaning":"adj.基本的，基础的","syns":["rudimentary","preliminary","basic"],"core":["rudimentary","preliminary"]},{"id":6,"tier":1,"word":"rely on","pos":"phrase","meaning":"依靠，依赖","syns":["depend on"],"core":["depend on"]},{"id":7,"tier":1,"word":"domestic","pos":"adj","meaning":"adj.家庭的；国内的","syns":["home","local","national"]},{"id":8,"tier":1,"word":"measure","pos":"v","meaning":"v.测量","syns":["calculate","assess","evaluate"],"core":["calculate","assess","evaluate"]},{"id":9,"tier":1,"word":"trait","pos":"n","meaning":"n.特性，特征","syns":["characteristic","feature","property"]},{"id":10,"tier":1,"word":"coin","pos":"v","meaning":"v.创造","syns":["first used","invent"]},{"id":11,"tier":1,"word":"artificial","pos":"adj","meaning":"adj.人造的，仿造的","syns":["synthetic","man-made"],"core":["synthetic"]},{"id":12,"tier":1,"word":"prompt","pos":"v","meaning":"v.促进，激起","syns":["initiate","immediately"]},{"id":13,"tier":1,"word":"exchange","pos":"v","meaning":"v.交换","syns":["share","apply A to B"],"core":["apply A to B"]},{"id":14,"tier":1,"word":"underlie","pos":"v","meaning":"v.成为……基础","syns":["based on","ground","root"],"core":["based on"]},{"id":15,"tier":1,"word":"ignore","pos":"v","meaning":"v.忽视，不顾","syns":["neglect","overlook","underestimate"],"core":["neglect","overlook","underestimate"]},{"id":16,"tier":1,"word":"fertiliser","pos":"n","meaning":"n.化肥，肥料","syns":["chemical","toxic","unnatural"],"core":["toxic"]},{"id":17,"tier":1,"word":"that*","pos":"func","meaning":"pron.那；那个","syns":["this","it","they","those","these","such"],"note":"指代是雅思阅读的重要考点"},{"id":18,"tier":1,"word":"and*","pos":"func","meaning":"conj.和，而且","syns":["or","as well as","both...and","not only...but also...","other than","in addition","besides","on the one hand...on the other hand...","neither...nor..."],"note":"并列结构是雅思阅读的重要考点"},{"id":19,"tier":1,"word":"rather than*","pos":"func","meaning":"而非，不是","syns":["but","yet","however","whereas","nonetheless","nevertheless","although","notwithstanding","though","instead"],"note":"转折结构是雅思阅读的重要考点"},{"id":20,"tier":1,"word":"thanks to*","pos":"func","meaning":"由于，幸亏","syns":["stem from","derive","owing to","due to","according to","because of","on account of","as a result of","leading to","because","since","for","in that","as","therefore","hence"],"core":["stem from","derive","owing to"],"note":"因果关系是雅思阅读重要考点"},{"id":21,"tier":2,"word":"diversity","pos":"n","meaning":"n.多样性，差异","syns":["variety","difference"],"core":["variety"]},{"id":22,"tier":2,"word":"detect","pos":"v","meaning":"v.查明，发现","syns":["find","look for","seek","search"],"core":["seek"]},{"id":23,"tier":2,"word":"isolate","pos":"v","meaning":"v.使隔离，使孤立","syns":["inaccessible"],"core":["inaccessible"]},{"id":24,"tier":2,"word":"avoid","pos":"v","meaning":"v.避免","syns":["escape","evitable"],"core":["escape","evitable"]},{"id":25,"tier":2,"word":"budget","pos":"n","meaning":"n.预算","syns":["fund","financial"],"core":["fund","financial"]},{"id":26,"tier":2,"word":"adapt to","pos":"phrase","meaning":"使适应","syns":["fit","suit"]},{"id":27,"tier":2,"word":"alternative","pos":"adj","meaning":"adj.供替代的，供选择的；n.替代品","syns":["substitute"],"core":["substitute"]},{"id":28,"tier":2,"word":"compensate","pos":"v","meaning":"v./n.补偿，赔偿","syns":["make up","offset"],"core":["make up","offset"]},{"id":29,"tier":2,"word":"component","pos":"n","meaning":"n.成分，要素","syns":["proportion"],"core":["proportion"]},{"id":30,"tier":2,"word":"military","pos":"adj","meaning":"adj.军事的","syns":["weapon","army"]},{"id":31,"tier":2,"word":"criteria","pos":"n","meaning":"n.标准","syns":["standard"],"core":["standard"]},{"id":32,"tier":2,"word":"curriculum","pos":"n","meaning":"n.课程","syns":["syllabus","course of study"],"core":["syllabus"]},{"id":33,"tier":2,"word":"feasible","pos":"adj","meaning":"adj.可行的","syns":["realistic","viable"],"core":["realistic","viable"]},{"id":34,"tier":2,"word":"constrain","pos":"v","meaning":"v.束缚，限制","syns":["stop","control"]},{"id":35,"tier":2,"word":"deficiency","pos":"n","meaning":"n.缺陷，缺点","syns":["shortage","defect","weakness"],"core":["defect"]},{"id":36,"tier":2,"word":"supplement","pos":"v","meaning":"v.补充","syns":["provision"],"core":["provision"]},{"id":37,"tier":2,"word":"distinguish","pos":"v","meaning":"v.区别，辨别","syns":["separate","differentiate"],"core":["differentiate"]},{"id":38,"tier":2,"word":"analyze","pos":"v","meaning":"v.分析，解释","syns":["examine","diagnose"],"core":["diagnose"]},{"id":39,"tier":2,"word":"emphasize","pos":"v","meaning":"v.强调，着重","syns":["focus on","stress"],"core":["focus on","stress"]},{"id":40,"tier":2,"word":"enormous","pos":"adj","meaning":"adj.庞大的，巨大的","syns":["massive","large"],"core":["massive"]},{"id":41,"tier":2,"word":"imitate","pos":"v","meaning":"v.模仿","syns":["mimic","copy"],"core":["mimic"]},{"id":42,"tier":2,"word":"impair","pos":"v","meaning":"v.削弱，减少","syns":["damage","diminish","decrease"],"core":["diminish"]},{"id":43,"tier":2,"word":"hinder","pos":"v","meaning":"v.阻碍","syns":["impede","prevent","deter","obstacle"],"core":["impede","prevent","deter","obstacle"]},{"id":44,"tier":2,"word":"legitimate","pos":"adj","meaning":"adj.合法的","syns":["legal"],"core":["legal"]},{"id":45,"tier":2,"word":"limitation","pos":"n","meaning":"n.限制","syns":["restriction"],"core":["restriction"]},{"id":46,"tier":2,"word":"convention","pos":"n","meaning":"n.手法；习俗","syns":["method","tradition"]},{"id":47,"tier":2,"word":"demanding","pos":"adj","meaning":"adj.苛求的","syns":["troublesome"]},{"id":48,"tier":2,"word":"determine","pos":"v","meaning":"v.决定","syns":["decide"]},{"id":49,"tier":2,"word":"accelerate","pos":"v","meaning":"v.加速，促进；强调","syns":["speed up"]},{"id":50,"tier":2,"word":"ancient","pos":"adj","meaning":"adj.古代的；古老的","syns":["aged","old"]},{"id":51,"tier":2,"word":"beneficial","pos":"adj","meaning":"adj.有益的","syns":["helpful","advantageous","wholesome"],"core":["wholesome"]},{"id":52,"tier":2,"word":"chronic","pos":"adj","meaning":"adj.慢性的，长期性的","syns":["lasting"]},{"id":53,"tier":2,"word":"conscious","pos":"adj","meaning":"adj.有意识的，神志清醒的","syns":["aware","knowing"],"core":["aware"]},{"id":54,"tier":2,"word":"minimize","pos":"v","meaning":"v.最小化，使……减少到最少","syns":["reduce","lessen"]},{"id":55,"tier":2,"word":"immunity","pos":"n","meaning":"n.免疫力","syns":["resistance"],"core":["resistance"]},{"id":56,"tier":2,"word":"imperative","pos":"adj","meaning":"adj.必要的，紧急的","syns":["compelling","necessary","urgent"],"core":["necessary"]},{"id":57,"tier":2,"word":"secrete","pos":"v","meaning":"v.分泌","syns":["discharge","exude"],"core":["discharge","exude"]},{"id":58,"tier":2,"word":"exaggerate","pos":"v","meaning":"v.夸大，夸张","syns":["overstate"]},{"id":59,"tier":2,"word":"transmit","pos":"v","meaning":"v.传达，传输","syns":["pass","send","transfer"]},{"id":60,"tier":2,"word":"extinct","pos":"adj","meaning":"adj./v.灭绝","syns":["die out","lost"]},{"id":61,"tier":2,"word":"exclusive","pos":"adj","meaning":"adj.独有的；排外的；专一的","syns":["only"],"core":["only"]},{"id":62,"tier":2,"word":"guarantee","pos":"v","meaning":"v.保证，担保","syns":["assure"],"core":["assure"]},{"id":63,"tier":2,"word":"inherit","pos":"v","meaning":"v.继承","syns":["receive"]},{"id":64,"tier":2,"word":"witness","pos":"n","meaning":"n.见证，证据；目击者","syns":["view","see"]},{"id":65,"tier":2,"word":"magnetic","pos":"adj","meaning":"adj.有磁性的","syns":["attractive"]},{"id":66,"tier":2,"word":"loss","pos":"n","meaning":"n.减少；亏损；失败；遗失","syns":["waste","gone"]},{"id":67,"tier":2,"word":"option","pos":"n","meaning":"n.选择","syns":["choice"]},{"id":68,"tier":2,"word":"prefer to","pos":"phrase","meaning":"更喜欢","syns":["rather"],"core":["rather"]},{"id":69,"tier":2,"word":"priority","pos":"n","meaning":"n.优先权","syns":["preference","preferential"],"core":["preference"]},{"id":70,"tier":2,"word":"primary","pos":"adj","meaning":"adj.主要的","syns":["principle","main"],"core":["principle","main"]},{"id":71,"tier":2,"word":"principle","pos":"n","meaning":"n.原理","syns":["rule"]},{"id":72,"tier":2,"word":"potential","pos":"n","meaning":"n.潜能；adj.潜在的","syns":["possibility"]},{"id":73,"tier":2,"word":"quantity","pos":"n","meaning":"n.量，数量","syns":["number"]},{"id":74,"tier":2,"word":"settle","pos":"v","meaning":"v.解决；定居，稳定","syns":["fix","figure out"]},{"id":75,"tier":2,"word":"sophisticate","pos":"v","meaning":"v.使复杂","syns":["complicate"],"core":["complicate"]},{"id":76,"tier":2,"word":"specific","pos":"adj","meaning":"adj.明确的；特殊的","syns":["detailed","particular"],"core":["detailed","particular"]},{"id":77,"tier":2,"word":"survive","pos":"v","meaning":"v.存活，幸存","syns":["remain"]},{"id":78,"tier":2,"word":"swift","pos":"adj","meaning":"adj.迅速的，敏捷的，立刻的","syns":["quick","rapid"]},{"id":79,"tier":2,"word":"unexpectedly","pos":"adv","meaning":"adv.出乎意料地","syns":["surprising"]},{"id":80,"tier":2,"word":"surrounding","pos":"n","meaning":"n.环境","syns":["setting","environment"],"core":["setting","environment"]},{"id":81,"tier":2,"word":"attempt","pos":"n","meaning":"n.试图，尝试","syns":["try","test"]},{"id":82,"tier":2,"word":"expertise","pos":"n","meaning":"n.专门技术","syns":["knowledge","skill"]},{"id":83,"tier":2,"word":"faculty","pos":"n","meaning":"n.能力，才能；全体教员","syns":["ability"]},{"id":84,"tier":2,"word":"donate","pos":"v","meaning":"v.捐赠","syns":["contribute"],"core":["contribute"]},{"id":85,"tier":2,"word":"dynamics","pos":"n","meaning":"n.动力学","syns":["energy","force","move"]},{"id":86,"tier":2,"word":"incentive","pos":"n","meaning":"n.刺激，鼓励；动机","syns":["motive","stimulus"],"core":["motive","stimulus"]},{"id":87,"tier":2,"word":"mortality","pos":"n","meaning":"n.死亡率","syns":["death"]},{"id":88,"tier":2,"word":"peripheral","pos":"adj","meaning":"adj.外围的，次要的","syns":["unimportant","minor"]},{"id":89,"tier":2,"word":"vicinity","pos":"n","meaning":"n.邻近，附近","syns":["neighbourhood","nearby"]},{"id":90,"tier":2,"word":"threaten","pos":"v","meaning":"v.威胁，危及","syns":["endanger","jeopardize","risk","hazard"],"core":["endanger","jeopardize","risk","hazard"]},{"id":91,"tier":2,"word":"practice","pos":"n","meaning":"n.实行；练习","syns":["method","exercise"]},{"id":92,"tier":2,"word":"bacteria","pos":"n","meaning":"n.细菌","syns":["virus","germ","microbe"],"core":["virus","germ","microbe"]},{"id":93,"tier":2,"word":"be subject to","pos":"phrase","meaning":"受……支配","syns":["face"]},{"id":94,"tier":2,"word":"be liable to","pos":"phrase","meaning":"易于……","syns":["potential"]},{"id":95,"tier":2,"word":"innate","pos":"adj","meaning":"adj.天生的；内在的，直觉的","syns":["built-in","inborn"]},{"id":96,"tier":2,"word":"pattern","pos":"n","meaning":"n.模式","syns":["formation"],"core":["formation"]},{"id":97,"tier":2,"word":"therapy","pos":"n","meaning":"n.治疗，理疗","syns":["treatment"]},{"id":98,"tier":2,"word":"original","pos":"adj","meaning":"adj.原始的，最初的","syns":["initial","first"],"core":["initial","first"]},{"id":99,"tier":2,"word":"confidential","pos":"adj","meaning":"adj.机密的，秘密的","syns":["undisclosed","secret","hidden"]},{"id":100,"tier":2,"word":"cognitive","pos":"adj","meaning":"adj.认知的","syns":["mental"]},{"id":101,"tier":2,"word":"comply with","pos":"phrase","meaning":"照做，遵守","syns":["obey"],"core":["obey"]},{"id":102,"tier":2,"word":"consult","pos":"v","meaning":"v.查阅，商量，请教，咨询","syns":["ask for advice"]},{"id":103,"tier":2,"word":"superior","pos":"adj","meaning":"adj.上级的；优秀的","syns":["higher","upper"]},{"id":104,"tier":2,"word":"co-operation","pos":"n","meaning":"n.合作，协作","syns":["support","work together"]},{"id":105,"tier":2,"word":"co-ordinate","pos":"v","meaning":"v.使……协调","syns":["organize","harmonize"],"core":["organize","harmonize"]},{"id":106,"tier":2,"word":"differ","pos":"v","meaning":"v.使……相异；使……不同","syns":["vary"],"core":["vary"]},{"id":107,"tier":2,"word":"cue","pos":"n","meaning":"n.线索","syns":["hint","clue"],"core":["hint","clue"]},{"id":108,"tier":2,"word":"signal","pos":"n","meaning":"n.信号","syns":["symbol","mark","sign"],"core":["symbol"]},{"id":109,"tier":2,"word":"abandon","pos":"v","meaning":"v.放弃，遗弃","syns":["quit","give up","forsake","derelict"]},{"id":110,"tier":2,"word":"halt","pos":"n","meaning":"n./v.停止","syns":["stop","quit"]},{"id":111,"tier":2,"word":"fragile","pos":"adj","meaning":"adj.脆弱的","syns":["vulnerable"],"core":["vulnerable"]},{"id":112,"tier":2,"word":"retain","pos":"v","meaning":"v.记住，保留","syns":["maintain"]},{"id":113,"tier":2,"word":"vanish","pos":"v","meaning":"v.消失，绝迹","syns":["disappear"]},{"id":114,"tier":2,"word":"delivery","pos":"n","meaning":"n.递送","syns":["send"]},{"id":115,"tier":2,"word":"erode","pos":"v","meaning":"v.侵蚀","syns":["rust","damage"]},{"id":116,"tier":2,"word":"induce","pos":"v","meaning":"v.引起，引诱","syns":["cause","lead to"]},{"id":117,"tier":2,"word":"stable","pos":"adj","meaning":"adj.稳定的","syns":["constant","unchanged"]},{"id":118,"tier":2,"word":"integrate","pos":"v","meaning":"v.使……成整体","syns":["combine","whole"]},{"id":119,"tier":2,"word":"equal","pos":"adj","meaning":"adj.平等的；相等的；胜任的","syns":["fair","even"],"core":["fair","even"]},{"id":120,"tier":2,"word":"grant","pos":"v","meaning":"v.拨款；授予","syns":["offer"]},{"id":121,"tier":3,"word":"accumulate","pos":"v","meaning":"v.积累，积聚","syns":["gather"]},{"id":122,"tier":3,"word":"addictive","pos":"adj","meaning":"adj.上瘾的","syns":["habit"]},{"id":123,"tier":3,"word":"adversity","pos":"n","meaning":"n.逆境，不幸","syns":["trouble"]},{"id":124,"tier":3,"word":"aggression","pos":"n","meaning":"n.侵犯，侵害","syns":["attack"]},{"id":125,"tier":3,"word":"agreeable","pos":"adj","meaning":"adj.令人愉快的；合适的；和蔼可亲的","syns":["pleasant"]},{"id":126,"tier":3,"word":"aid","pos":"n","meaning":"n.援助，帮助","syns":["help"]},{"id":127,"tier":3,"word":"allergic","pos":"adj","meaning":"adj.过敏的；对……极讨厌的","syns":["irritate"]},{"id":128,"tier":3,"word":"altitude","pos":"n","meaning":"n.高度，海拔","syns":["height"]},{"id":129,"tier":3,"word":"application","pos":"n","meaning":"n.应用","syns":["utilization"],"core":["utilization"]},{"id":130,"tier":3,"word":"approve","pos":"v","meaning":"v.批准","syns":["agree"]},{"id":131,"tier":3,"word":"array","pos":"n","meaning":"n.排列，大批","syns":["order"]},{"id":132,"tier":3,"word":"assign","pos":"v","meaning":"v.分配，指派","syns":["allocate"],"core":["allocate"]},{"id":133,"tier":3,"word":"association","pos":"n","meaning":"n.协会，联盟；联系","syns":["union"]},{"id":134,"tier":3,"word":"attitude","pos":"n","meaning":"n.看法，态度","syns":["opinion"]},{"id":135,"tier":3,"word":"authority","pos":"n","meaning":"n.当局，权威","syns":["government"]},{"id":136,"tier":3,"word":"be consistent with","pos":"phrase","meaning":"与……一致","syns":["compatible"],"core":["compatible"]},{"id":137,"tier":3,"word":"bear","pos":"v","meaning":"v.承担；忍受","syns":["tolerate"],"core":["tolerate"]},{"id":138,"tier":3,"word":"blight","pos":"v","meaning":"v.损害；枯萎","syns":["destroy"]},{"id":139,"tier":3,"word":"boundary","pos":"n","meaning":"n.边界；底线","syns":["barrier"],"core":["barrier"]},{"id":140,"tier":3,"word":"bungle","pos":"v","meaning":"v.搞糟，拙劣地工作","syns":["mishandle"]},{"id":141,"tier":3,"word":"burden","pos":"n","meaning":"n.负担","syns":["load"]},{"id":142,"tier":3,"word":"calamity","pos":"n","meaning":"n.灾难","syns":["disaster"],"core":["disaster"]},{"id":143,"tier":3,"word":"capacity","pos":"n","meaning":"n.容量","syns":["volume"]},{"id":144,"tier":3,"word":"catastrophic","pos":"adj","meaning":"adj.灾难的","syns":["disastrous"]},{"id":145,"tier":3,"word":"cater","pos":"v","meaning":"v.迎合；满足需求","syns":["serve"]},{"id":146,"tier":3,"word":"certify","pos":"v","meaning":"v.证明，保证","syns":["verify"]},{"id":147,"tier":3,"word":"civic","pos":"adj","meaning":"adj.市民的，城市的","syns":["municipal"],"core":["municipal"]},{"id":148,"tier":3,"word":"comment","pos":"n","meaning":"n.评论；意见；v.评论","syns":["remark"]},{"id":149,"tier":3,"word":"commitment","pos":"n","meaning":"n.承诺，许诺，义务；致力","syns":["engagement"],"core":["engagement"]},{"id":150,"tier":3,"word":"communal","pos":"adj","meaning":"adj.公共的，公社的","syns":["public"]},{"id":151,"tier":3,"word":"commute","pos":"v","meaning":"v.通勤；用……交换","syns":["travel"]},{"id":152,"tier":3,"word":"compare","pos":"v","meaning":"v.与……相比较","syns":["contrast"],"core":["contrast"]},{"id":153,"tier":3,"word":"conceal","pos":"v","meaning":"v.隐藏；隐瞒","syns":["hide"]},{"id":154,"tier":3,"word":"concentrate","pos":"v","meaning":"v.专心于；集中","syns":["focus"]},{"id":155,"tier":3,"word":"concur","pos":"v","meaning":"v.同意","syns":["agree"]},{"id":156,"tier":3,"word":"confer","pos":"v","meaning":"v.授予，给予","syns":["grant"]},{"id":157,"tier":3,"word":"conflict","pos":"n","meaning":"n.冲突，矛盾","syns":["unharmonious"]},{"id":158,"tier":3,"word":"confuse","pos":"v","meaning":"v.使混乱，使迷惑","syns":["puzzle"],"core":["puzzle"]},{"id":159,"tier":3,"word":"conservative","pos":"adj","meaning":"adj.保守的","syns":["traditional"]},{"id":160,"tier":3,"word":"considerable","pos":"adj","meaning":"adj.相当大的，重要的","syns":["significant"]},{"id":161,"tier":3,"word":"contingent","pos":"adj","meaning":"adj.因情况而异的","syns":["uncertain"]},{"id":162,"tier":3,"word":"controversial","pos":"adj","meaning":"adj.有争论的","syns":["disputable"]},{"id":163,"tier":3,"word":"correlation","pos":"n","meaning":"n.相关，关联","syns":["link"],"core":["link"]},{"id":164,"tier":3,"word":"courtship","pos":"n","meaning":"n.求爱（时期）","syns":["mate"]},{"id":165,"tier":3,"word":"crash","pos":"n","meaning":"n.碰撞","syns":["collapse"],"core":["collapse"]},{"id":166,"tier":3,"word":"credibility","pos":"n","meaning":"n.可信性","syns":["reliance"],"core":["reliance"]},{"id":167,"tier":3,"word":"criminal","pos":"n","meaning":"n.罪犯，犯人","syns":["conviction"],"core":["conviction"]},{"id":168,"tier":3,"word":"crisis","pos":"n","meaning":"n.危机","syns":["risk"]},{"id":169,"tier":3,"word":"criticism","pos":"n","meaning":"n.评论，批评","syns":["condemn"],"core":["condemn"]},{"id":170,"tier":3,"word":"curb","pos":"v","meaning":"v.限制，抑制","syns":["restrict"]},{"id":171,"tier":3,"word":"damp","pos":"adj","meaning":"adj.潮湿的","syns":["wet"]},{"id":172,"tier":3,"word":"dazzle","pos":"v","meaning":"v.使目眩；使……眼花","syns":["flash"]},{"id":173,"tier":3,"word":"deadline","pos":"n","meaning":"n.最后期限","syns":["limit"]},{"id":174,"tier":3,"word":"delay","pos":"n","meaning":"n.延期，耽搁","syns":["postpone"],"core":["postpone"]},{"id":175,"tier":3,"word":"democratic","pos":"adj","meaning":"adj.民主的","syns":["republic"]},{"id":176,"tier":3,"word":"demographic","pos":"adj","meaning":"adj.人口统计学的；人口学","syns":["population statistic"]},{"id":177,"tier":3,"word":"dental","pos":"adj","meaning":"adj.牙科的，牙齿的","syns":["teeth"]},{"id":178,"tier":3,"word":"depression","pos":"n","meaning":"n.抑郁，沮丧","syns":["frustration"],"core":["frustration"]},{"id":179,"tier":3,"word":"designate","pos":"v","meaning":"v.指定；指派，标出","syns":["appoint"]},{"id":180,"tier":3,"word":"detain","pos":"v","meaning":"v.留住","syns":["hold"]},{"id":181,"tier":3,"word":"devastate","pos":"v","meaning":"v.毁坏，毁灭","syns":["wreck"],"core":["wreck"]},{"id":182,"tier":3,"word":"disclose","pos":"v","meaning":"v.公开；揭露","syns":["expose"],"core":["expose"]},{"id":183,"tier":3,"word":"disparate","pos":"adj","meaning":"adj.不同的","syns":["different"]},{"id":184,"tier":3,"word":"display","pos":"n","meaning":"n./v.显示","syns":["show"]},{"id":185,"tier":3,"word":"disrupt","pos":"v","meaning":"v.破坏","syns":["destroy"]},{"id":186,"tier":3,"word":"distract","pos":"v","meaning":"v.转移，分心","syns":["divert"],"core":["divert"]},{"id":187,"tier":3,"word":"distribute","pos":"v","meaning":"v.分配，分发","syns":["spread"]},{"id":188,"tier":3,"word":"documentation","pos":"n","meaning":"n.文件；文献","syns":["record"],"core":["record"]},{"id":189,"tier":3,"word":"domain","pos":"n","meaning":"n.领域","syns":["field"]},{"id":190,"tier":3,"word":"dominant","pos":"adj","meaning":"adj.占优势的，占支配地位的","syns":["overbearing"]},{"id":191,"tier":3,"word":"dramatic","pos":"adj","meaning":"adj.戏剧化的；激动人心的，引人注意的","syns":["striking"]},{"id":192,"tier":3,"word":"drought","pos":"n","meaning":"n.干旱","syns":["dry"]},{"id":193,"tier":3,"word":"durable","pos":"adj","meaning":"adj.持久的","syns":["lasting"]},{"id":194,"tier":3,"word":"eco-friendly","pos":"adj","meaning":"adj.生态友好的，环保的","syns":["environmentally-friendly"]},{"id":195,"tier":3,"word":"elaborate","pos":"v","meaning":"v.详细阐述，详细叙述","syns":["illustrate"],"core":["illustrate"]},{"id":196,"tier":3,"word":"elderly","pos":"adj","meaning":"adj.高龄的","syns":["aged"]},{"id":197,"tier":3,"word":"eliminate","pos":"v","meaning":"v.消除，排除","syns":["dispose"]},{"id":198,"tier":3,"word":"elusive","pos":"adj","meaning":"adj.难懂的，难捉摸的；行踪隐秘的","syns":["hard"]},{"id":199,"tier":3,"word":"encyclopaedia","pos":"n","meaning":"n.百科全书","syns":["entire range of knowledge"]},{"id":200,"tier":3,"word":"entrepreneur","pos":"n","meaning":"n.企业家","syns":["boss"]},{"id":201,"tier":3,"word":"equator","pos":"n","meaning":"n.赤道","syns":["geography"]},{"id":202,"tier":3,"word":"erratically","pos":"adv","meaning":"adv.不定地，无规律地","syns":["unpredictably"]},{"id":203,"tier":3,"word":"established","pos":"adj","meaning":"adj.确定的；已制定的，已建立的","syns":["built"]},{"id":204,"tier":3,"word":"estate","pos":"n","meaning":"n.房地产","syns":["property"]},{"id":205,"tier":3,"word":"ethical","pos":"adj","meaning":"adj.道德的","syns":["moral"],"core":["moral"]},{"id":206,"tier":3,"word":"eventually","pos":"adv","meaning":"adv.最后，终于","syns":["finally"]},{"id":207,"tier":3,"word":"evidence","pos":"n","meaning":"n.迹象；证据","syns":["proof"],"core":["proof"]},{"id":208,"tier":3,"word":"evolve","pos":"v","meaning":"v.进化，发展；逐渐形成","syns":["develop"]},{"id":209,"tier":3,"word":"exhausted","pos":"adj","meaning":"adj.疲惫的，耗尽的","syns":["fatigue"],"core":["fatigue"]},{"id":210,"tier":3,"word":"experiment","pos":"n","meaning":"n.试验，实验","syns":["test"]},{"id":211,"tier":3,"word":"exceptional","pos":"adj","meaning":"adj.异常的，特别出色的","syns":["extreme","utmost"],"core":["extreme"]},{"id":212,"tier":3,"word":"explicit","pos":"adj","meaning":"adj.明确的","syns":["clear"]},{"id":213,"tier":3,"word":"exploit","pos":"v","meaning":"v.开发，利用","syns":["use"]},{"id":214,"tier":3,"word":"extend","pos":"v","meaning":"v.扩展，延伸，推广","syns":["expand"]},{"id":215,"tier":3,"word":"extract","pos":"n","meaning":"n.摘录；v.提取","syns":["quotation"],"core":["quotation"]},{"id":216,"tier":3,"word":"famine","pos":"n","meaning":"n.饥荒","syns":["hunger"]},{"id":217,"tier":3,"word":"finite","pos":"adj","meaning":"adj.有限的","syns":["limited"]},{"id":218,"tier":3,"word":"fitness","pos":"n","meaning":"n.健康","syns":["health"]},{"id":219,"tier":3,"word":"foe","pos":"n","meaning":"n.敌人，危害物","syns":["enemy"]},{"id":220,"tier":3,"word":"format","pos":"n","meaning":"n.格式","syns":["structure"]},{"id":221,"tier":3,"word":"fragment","pos":"n","meaning":"n.碎片","syns":["piece"]},{"id":222,"tier":3,"word":"freeze","pos":"n","meaning":"n./v.冰冻，冻结","syns":["chill"]},{"id":223,"tier":3,"word":"fulfill","pos":"v","meaning":"v.满足，实现","syns":["execute"],"core":["execute"]},{"id":224,"tier":3,"word":"gene","pos":"n","meaning":"n.基因","syns":["factor"]},{"id":225,"tier":3,"word":"gifted","pos":"adj","meaning":"adj.有天赋的，有才华的","syns":["talented"],"core":["talented"]},{"id":226,"tier":3,"word":"graphic","pos":"adj","meaning":"adj.形象的；图解的","syns":["picture"]},{"id":227,"tier":3,"word":"habitat","pos":"n","meaning":"n.栖息地，住所","syns":["residence"]},{"id":228,"tier":3,"word":"harbor","pos":"v","meaning":"v.怀有；n.海港","syns":["hold"]},{"id":229,"tier":3,"word":"hardship","pos":"n","meaning":"n.困苦；苦难","syns":["difficult"]},{"id":230,"tier":3,"word":"harsh","pos":"adj","meaning":"adj.艰难的；严酷的","syns":["rough"]},{"id":231,"tier":3,"word":"hypothesis","pos":"n","meaning":"n.假设","syns":["assumption"],"core":["assumption"]},{"id":232,"tier":3,"word":"impact","pos":"n","meaning":"n.影响","syns":["influence"]},{"id":233,"tier":3,"word":"impressive","pos":"adj","meaning":"adj.感人的；给人深刻印象的","syns":["touching"]},{"id":234,"tier":3,"word":"in accordance with","pos":"phrase","meaning":"依照；与……一致","syns":["conform"],"core":["conform"]},{"id":235,"tier":3,"word":"inaccurate","pos":"adj","meaning":"adj.错误的","syns":["incorrect"]},{"id":236,"tier":3,"word":"inactive","pos":"adj","meaning":"adj.不活跃的，不活动的","syns":["passive"]},{"id":237,"tier":3,"word":"inappropriate","pos":"adj","meaning":"adj.不适当的","syns":["hard"]},{"id":238,"tier":3,"word":"indulge","pos":"v","meaning":"v.沉溺（于）","syns":["spoil"],"core":["spoil"]},{"id":239,"tier":3,"word":"infest","pos":"v","meaning":"v.侵害；寄生于","syns":["plague"],"core":["plague"]},{"id":240,"tier":3,"word":"installment","pos":"n","meaning":"n.安装；分期付款","syns":["payment on its completion"]},{"id":241,"tier":3,"word":"intelligence","pos":"n","meaning":"n.智力","syns":["mind"]},{"id":242,"tier":3,"word":"intense","pos":"adj","meaning":"adj.强烈的；紧张的；热情的","syns":["strong"]},{"id":243,"tier":3,"word":"interaction","pos":"n","meaning":"n.相互作用，交流互动","syns":["social activities"]},{"id":244,"tier":3,"word":"interference","pos":"n","meaning":"n.干涉","syns":["interdependence"]},{"id":245,"tier":3,"word":"interior","pos":"n","meaning":"n.内部；adj.内部的","syns":["inner"]},{"id":246,"tier":3,"word":"interrupt","pos":"v","meaning":"v.中断","syns":["stop"]},{"id":247,"tier":3,"word":"introverted","pos":"adj","meaning":"adj.内向的，含蓄的","syns":["shyness"]},{"id":248,"tier":3,"word":"involve","pos":"v","meaning":"v.包含，牵涉","syns":["associate"]},{"id":249,"tier":3,"word":"keen","pos":"adj","meaning":"adj.热切的；强烈的","syns":["strong"]},{"id":250,"tier":3,"word":"label","pos":"v","meaning":"v.打上标签","syns":["display"]},{"id":251,"tier":3,"word":"lack","pos":"v","meaning":"v.缺乏；不足","syns":["shortage"]},{"id":252,"tier":3,"word":"landscape","pos":"n","meaning":"n.风景","syns":["scene"]},{"id":253,"tier":3,"word":"likelihood","pos":"n","meaning":"n.可能性","syns":["chance"]},{"id":254,"tier":3,"word":"limb","pos":"n","meaning":"n.四肢","syns":["arm or leg"]},{"id":255,"tier":3,"word":"linguistic","pos":"adj","meaning":"adj.语言（学）的","syns":["language"]},{"id":256,"tier":3,"word":"log","pos":"v","meaning":"v.记录；n.原木","syns":["record"]},{"id":257,"tier":3,"word":"look-in","pos":"n","meaning":"n.成功的机会","syns":["opportunity","chance"],"core":["opportunity"]},{"id":258,"tier":3,"word":"lopsided","pos":"adj","meaning":"adj.不平衡的","syns":["uneven"]},{"id":259,"tier":3,"word":"mainly","pos":"adv","meaning":"adv.主要地，大体地","syns":["primarily"]},{"id":260,"tier":3,"word":"malfunction","pos":"v","meaning":"v.发生故障；不起作用","syns":["breakdown"]},{"id":261,"tier":3,"word":"mammal","pos":"n","meaning":"n.哺乳动物","syns":["creature"]},{"id":262,"tier":3,"word":"manage to do","pos":"phrase","meaning":"设法完成某事","syns":["success"]},{"id":263,"tier":3,"word":"manifest","pos":"v","meaning":"v.出现，表现","syns":["obvious"]},{"id":264,"tier":3,"word":"manufacture","pos":"n","meaning":"n./v.生产","syns":["produce"]},{"id":265,"tier":3,"word":"marine","pos":"adj","meaning":"adj.海产的；航海的；海运的","syns":["sea"]},{"id":266,"tier":3,"word":"mate","pos":"n","meaning":"n.配偶","syns":["spouse"],"core":["spouse"]},{"id":267,"tier":3,"word":"mechanism","pos":"n","meaning":"n.机制，原理","syns":["method"]},{"id":268,"tier":3,"word":"mental","pos":"adj","meaning":"adj.精神的，心理的","syns":["intelligent"]},{"id":269,"tier":3,"word":"mercury","pos":"n","meaning":"n.汞，水银","syns":["liquid metal"]},{"id":270,"tier":3,"word":"meteorological","pos":"adj","meaning":"adj.气象学的","syns":["weather"]},{"id":271,"tier":3,"word":"migrate","pos":"v","meaning":"v.转移，迁移","syns":["move"]},{"id":272,"tier":3,"word":"moisture","pos":"n","meaning":"n.水分，湿度","syns":["humidity"]},{"id":273,"tier":3,"word":"monitor","pos":"v","meaning":"v.监控","syns":["surveillance"],"core":["surveillance"]},{"id":274,"tier":3,"word":"motif","pos":"n","meaning":"n.主题；图形","syns":["theme"],"core":["theme"]},{"id":275,"tier":3,"word":"mould","pos":"v","meaning":"v.模压，塑造；塑造成","syns":["form"]},{"id":276,"tier":3,"word":"native","pos":"adj","meaning":"adj.本国的，土著的；天然的；天赋的","syns":["original"]},{"id":277,"tier":3,"word":"nocturnal","pos":"adj","meaning":"adj.夜间的，夜间发生的","syns":["night"]},{"id":278,"tier":3,"word":"norm","pos":"n","meaning":"n.规范","syns":["regulation"],"core":["regulation"]},{"id":279,"tier":3,"word":"notoriety","pos":"n","meaning":"n.名声","syns":["famous"]},{"id":280,"tier":3,"word":"objective","pos":"n","meaning":"n.目标，目的；adj.客观的","syns":["goal"]},{"id":281,"tier":3,"word":"obligation","pos":"n","meaning":"n.义务","syns":["responsibility"]},{"id":282,"tier":3,"word":"obscure","pos":"v","meaning":"v.掩盖，使模糊不清","syns":["hide"]},{"id":283,"tier":3,"word":"obtain","pos":"v","meaning":"v.获得","syns":["get"]},{"id":284,"tier":3,"word":"odd","pos":"adj","meaning":"adj.古怪的","syns":["strange"]},{"id":285,"tier":3,"word":"odour","pos":"n","meaning":"n.气味","syns":["smell"]},{"id":286,"tier":3,"word":"offensive","pos":"adj","meaning":"adj.冒犯的，无礼的","syns":["hostile"],"core":["hostile"]},{"id":287,"tier":3,"word":"official","pos":"n","meaning":"n.官员；adj.官方的","syns":["authority"]},{"id":288,"tier":3,"word":"optimum","pos":"n","meaning":"n.最佳效果；adj.最适宜的","syns":["best"]},{"id":289,"tier":3,"word":"ordinary","pos":"adj","meaning":"adj.普通的；平凡的；平常的","syns":["common"]},{"id":290,"tier":3,"word":"organ","pos":"n","meaning":"n.器官；机构","syns":["a part of a body"]},{"id":291,"tier":3,"word":"out of the question","pos":"phrase","meaning":"不可能","syns":["impossible"]},{"id":292,"tier":3,"word":"overcome","pos":"v","meaning":"v.克服","syns":["defeat"],"core":["defeat"]},{"id":293,"tier":3,"word":"overtake","pos":"v","meaning":"v.赶上","syns":["surpass"],"core":["surpass"]},{"id":294,"tier":3,"word":"paralyse","pos":"v","meaning":"v.使……麻痹；使……瘫痪","syns":["cannot move"]},{"id":295,"tier":3,"word":"paramount","pos":"adj","meaning":"adj.最重要的，主要的","syns":["principal"]},{"id":296,"tier":3,"word":"participate","pos":"v","meaning":"v.参加","syns":["join"]},{"id":297,"tier":3,"word":"patient","pos":"adj","meaning":"adj.有耐性的，能容忍的；n.病人；患者","syns":["repetitive"]},{"id":298,"tier":3,"word":"peak","pos":"n","meaning":"n.最高峰，顶点；v.使……达到顶峰","syns":["top"]},{"id":299,"tier":3,"word":"permit","pos":"v","meaning":"n.许可证，执照；v.许可","syns":["allow"]},{"id":300,"tier":3,"word":"persuade","pos":"v","meaning":"v.说服，劝说","syns":["influence"]},{"id":301,"tier":3,"word":"pessimistic","pos":"adj","meaning":"adj.悲观的","syns":["negative"]},{"id":302,"tier":3,"word":"phase","pos":"n","meaning":"n.阶段","syns":["process"]},{"id":303,"tier":3,"word":"physical","pos":"adj","meaning":"adj.身体上的；物质的","syns":["body"]},{"id":304,"tier":3,"word":"plagiarise","pos":"v","meaning":"v.抄袭","syns":["copy"]},{"id":305,"tier":3,"word":"plenty of","pos":"phrase","meaning":"大量的","syns":["many"]},{"id":306,"tier":3,"word":"plot","pos":"v","meaning":"v.密谋","syns":["plan"]},{"id":307,"tier":3,"word":"pose","pos":"v","meaning":"v.提出，造成，形成","syns":["cause"]},{"id":308,"tier":3,"word":"portable","pos":"adj","meaning":"adj.可携带的","syns":["conveyable"]},{"id":309,"tier":3,"word":"poverty","pos":"n","meaning":"n.贫穷","syns":["poor"]},{"id":310,"tier":3,"word":"praise","pos":"n","meaning":"n.赞扬","syns":["commend"]},{"id":311,"tier":3,"word":"predict","pos":"v","meaning":"v.预测，预知","syns":["expect"],"core":["expect"]},{"id":312,"tier":3,"word":"pressing","pos":"adj","meaning":"adj.迫切的","syns":["urgent"]},{"id":313,"tier":3,"word":"private","pos":"adj","meaning":"adj.私人的；私有的；私下的","syns":["personal"]},{"id":314,"tier":3,"word":"prohibit","pos":"v","meaning":"v.禁止","syns":["not allowed"]},{"id":315,"tier":3,"word":"prolong","pos":"v","meaning":"v.拉长，延长","syns":["extend"]},{"id":316,"tier":3,"word":"promote","pos":"v","meaning":"v.促进，推销","syns":["improve"]},{"id":317,"tier":3,"word":"prosper","pos":"v","meaning":"v.使成功，使繁荣","syns":["success"]},{"id":318,"tier":3,"word":"purify","pos":"v","meaning":"v.净化","syns":["clean"]},{"id":319,"tier":3,"word":"qualify","pos":"v","meaning":"v.取得资格","syns":["fulfill"]},{"id":320,"tier":3,"word":"radical","pos":"adj","meaning":"adj.彻底的，根本的","syns":["utmost"]},{"id":321,"tier":3,"word":"range","pos":"n","meaning":"n.范围；幅度","syns":["scope"],"core":["scope"]},{"id":322,"tier":3,"word":"rare","pos":"adj","meaning":"adj.稀有的","syns":["unusual"]},{"id":323,"tier":3,"word":"rate","pos":"n","meaning":"n.等级；v.评估","syns":["rank","measure"]},{"id":324,"tier":3,"word":"react","pos":"v","meaning":"v.反应","syns":["respond"],"core":["respond"]},{"id":325,"tier":3,"word":"recreation","pos":"n","meaning":"n.娱乐，消遣","syns":["entertainment"],"core":["entertainment"]},{"id":326,"tier":3,"word":"reduction","pos":"n","meaning":"n.下降，减少","syns":["decrease"]},{"id":327,"tier":3,"word":"refer to","pos":"phrase","meaning":"指（的是），涉及，提及","syns":["talk about"]},{"id":328,"tier":3,"word":"rehearsal","pos":"n","meaning":"n.排演；预演；练习","syns":["preparation"]},{"id":329,"tier":3,"word":"reject","pos":"v","meaning":"v.拒绝，排斥，丢弃","syns":["exclude"],"core":["exclude"]},{"id":330,"tier":3,"word":"relevant","pos":"adj","meaning":"adj.相关的","syns":["relative"],"core":["relative"]},{"id":331,"tier":3,"word":"religious","pos":"adj","meaning":"adj.宗教的；虔诚的","syns":["sacred"]},{"id":332,"tier":3,"word":"reluctant","pos":"adj","meaning":"adj.不情愿的","syns":["unwilling"]},{"id":333,"tier":3,"word":"reproduce","pos":"v","meaning":"v.繁殖","syns":["breed"]},{"id":334,"tier":3,"word":"responsible","pos":"adj","meaning":"adj.负责的，可靠的；有责任的","syns":["liable"]},{"id":335,"tier":3,"word":"revision","pos":"n","meaning":"n.修正","syns":["editing"]},{"id":336,"tier":3,"word":"revive","pos":"v","meaning":"v.使复苏，恢复","syns":["renaissance"]},{"id":337,"tier":3,"word":"ruin","pos":"v","meaning":"v.毁灭","syns":["destroy"]},{"id":338,"tier":3,"word":"scenic","pos":"adj","meaning":"adj.风景优美的","syns":["beautiful"]},{"id":339,"tier":3,"word":"shade","pos":"n","meaning":"n.遮阳；阴影","syns":["shelter"],"core":["shelter"]},{"id":340,"tier":3,"word":"skepticism","pos":"n","meaning":"n.怀疑","syns":["doubt"]},{"id":341,"tier":3,"word":"soar","pos":"v","meaning":"v.激增","syns":["increase"]},{"id":342,"tier":3,"word":"solely","pos":"adv","meaning":"adv.唯一地","syns":["alone"]},{"id":343,"tier":3,"word":"solicitor","pos":"n","meaning":"n.律师","syns":["lawyer"]},{"id":344,"tier":3,"word":"steer","pos":"v","meaning":"v.控制，引导","syns":["manage"]},{"id":345,"tier":3,"word":"stimulate","pos":"v","meaning":"v.刺激，激励","syns":["motivate"],"core":["motivate"]},{"id":346,"tier":3,"word":"stride","pos":"n","meaning":"n.进展","syns":["progress"]},{"id":347,"tier":3,"word":"succumb","pos":"v","meaning":"vi.屈服","syns":["yield"]},{"id":348,"tier":3,"word":"subdivide","pos":"v","meaning":"v.把……细分","syns":["break down"]},{"id":349,"tier":3,"word":"subtle","pos":"adj","meaning":"adj.微妙的","syns":["delicate"],"core":["delicate"]},{"id":350,"tier":3,"word":"substance","pos":"n","meaning":"n.物质；实质","syns":["matter"]},{"id":351,"tier":3,"word":"sufficiency","pos":"n","meaning":"n.足量，充足","syns":["enough"]},{"id":352,"tier":3,"word":"supersede","pos":"v","meaning":"v.取代，代替","syns":["replace"],"core":["replace"]},{"id":353,"tier":3,"word":"suppress","pos":"v","meaning":"v.抑制，隐瞒","syns":["hold"]},{"id":354,"tier":3,"word":"supremacy","pos":"n","meaning":"n.至高无上，很高的地位","syns":["priority"]},{"id":355,"tier":3,"word":"suspicious","pos":"adj","meaning":"adj.可疑的","syns":["odd"]},{"id":356,"tier":3,"word":"sustainable","pos":"adj","meaning":"adj.可持续的","syns":["long-term"]},{"id":357,"tier":3,"word":"symptom","pos":"n","meaning":"n.症状，征兆","syns":["sign"]},{"id":358,"tier":3,"word":"tension","pos":"n","meaning":"n.紧张，不安","syns":["upset"]},{"id":359,"tier":3,"word":"term","pos":"n","meaning":"n.术语","syns":["word"]},{"id":360,"tier":3,"word":"throughout","pos":"adv","meaning":"adv.自始至终，到处；全部","syns":["anywhere"]},{"id":361,"tier":3,"word":"toll","pos":"n","meaning":"n.通行费；v.征收","syns":["charge"]},{"id":362,"tier":3,"word":"trace","pos":"n","meaning":"n.追溯；痕迹","syns":["track"],"core":["track"]},{"id":363,"tier":3,"word":"transcend","pos":"v","meaning":"v.胜过，超越","syns":["excel"],"core":["excel"]},{"id":364,"tier":3,"word":"transit","pos":"n","meaning":"n.运输；经过；v.运送","syns":["send"]},{"id":365,"tier":3,"word":"tremendous","pos":"adj","meaning":"adj.巨大的，惊人的","syns":["vast"]},{"id":366,"tier":3,"word":"trigger","pos":"n","meaning":"n./v.触发，引发，引起","syns":["begin"]},{"id":367,"tier":3,"word":"tropical","pos":"adj","meaning":"adj.热带的","syns":["hot"]},{"id":368,"tier":3,"word":"unbiased","pos":"adj","meaning":"adj.公正的，无偏见的","syns":["fair"]},{"id":369,"tier":3,"word":"uniform","pos":"adj","meaning":"adj.始终如一的","syns":["consistent"]},{"id":370,"tier":3,"word":"valuable","pos":"adj","meaning":"adj.宝贵的，有价值的","syns":["benefit"]},{"id":371,"tier":3,"word":"versatile","pos":"adj","meaning":"adj.多功能的","syns":["all-around"]},{"id":372,"tier":3,"word":"view","pos":"v","meaning":"v.看","syns":["overlook"]},{"id":373,"tier":3,"word":"violent","pos":"adj","meaning":"adj.暴力的；猛烈的","syns":["fierce"]},{"id":374,"tier":3,"word":"visible","pos":"adj","meaning":"adj.明显的，看得见的","syns":["see"]},{"id":375,"tier":3,"word":"visual","pos":"adj","meaning":"adj.视觉的","syns":["image"]},{"id":376,"tier":3,"word":"well-being","pos":"n","meaning":"n.健康，康乐","syns":["health"]}];
+
+    const SYN538_WORD_TO_IDX = {};
+    syn538WordList.forEach((w, idx) => {
+        SYN538_WORD_TO_IDX[w.word.toLowerCase()] = idx;
     });
 
     const STORAGE_KEY = 'ielts_807_mastery_v2';
@@ -2947,6 +3560,9 @@
         writingMastered: {},
         task1Mastered: {},
         grammarMastered: {},
+        synMastered: {},
+        synMistakes: {},
+        synSrs: {},
         bestStreak: 0,
         todayDate: new Date().toDateString(),
         todayCount: 0,
@@ -3009,6 +3625,7 @@
     function ensureSrsMigration() {
         if (!state.srs || typeof state.srs !== 'object') state.srs = {};
         if (!state.hfSrs || typeof state.hfSrs !== 'object') state.hfSrs = {};
+        if (!state.synSrs || typeof state.synSrs !== 'object') state.synSrs = {};
         let changed = false;
 
         for (const [key, tsVal] of Object.entries(state.mastered || {})) {
@@ -3024,6 +3641,14 @@
                 const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
                 const lDay = getLocalDayNum(ts);
                 state.hfSrs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
+                changed = true;
+            }
+        }
+        for (const [key, tsVal] of Object.entries(state.synMastered || {})) {
+            if (!normalizeSrsRecord(state.synSrs[key])) {
+                const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
+                const lDay = getLocalDayNum(ts);
+                state.synSrs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
                 changed = true;
             }
         }
@@ -3349,6 +3974,7 @@
         initWritingTrainer();
         initTask1Trainer();
         initGrammarTrainer();
+        initSyn538Trainer();
         initAudioPrefsAndUnlock();
         updateVoiceStatusLabel();
         updateDashboard();
@@ -3705,6 +4331,24 @@
                 hfSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
             }
         }
+        const smIndices = [];
+        for (const w of Object.keys(state.synMastered || {})) {
+            if (SYN538_WORD_TO_IDX[w] !== undefined) smIndices.push(SYN538_WORD_TO_IDX[w]);
+        }
+        const seMap = {};
+        for (const [w, cnt] of Object.entries(state.synMistakes || {})) {
+            if (!(state.synMastered && state.synMastered[w]) && SYN538_WORD_TO_IDX[w] !== undefined) {
+                seMap[SYN538_WORD_TO_IDX[w]] = cnt;
+            }
+        }
+        const synSrsMap = {};
+        for (const [w, rawRec] of Object.entries(state.synSrs || {})) {
+            const idx = SYN538_WORD_TO_IDX[w];
+            const rec = normalizeSrsRecord(rawRec);
+            if (idx !== undefined && rec) {
+                synSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
+            }
+        }
         return {
             v: 2,
             t: Date.now(),
@@ -3717,6 +4361,9 @@
             wm: Object.keys(state.writingMastered || {}).filter(k => state.writingMastered[k]),
             t1m: Object.keys(state.task1Mastered || {}).filter(k => state.task1Mastered[k]),
             gm: Object.keys(state.grammarMastered || {}).filter(k => state.grammarMastered[k]),
+            sm: smIndices,
+            se: seMap,
+            ssrs: synSrsMap,
             c: state.calendar || {},
             bs: state.bestStreak || 0,
             ms: state.maxDayStreak || 0
@@ -3733,7 +4380,9 @@
                 Object.keys(localP.hfe || {}).length > 0 ||
                 (localP.wm && localP.wm.length > 0) ||
                 (localP.t1m && localP.t1m.length > 0) ||
-                (localP.gm && localP.gm.length > 0)
+                (localP.gm && localP.gm.length > 0) ||
+                (localP.sm && localP.sm.length > 0) ||
+                Object.keys(localP.se || {}).length > 0
             );
         }
         const cloudMSet = new Set(Array.isArray(cloudP.m) ? cloudP.m : []);
@@ -3785,6 +4434,21 @@
         const cloudHfSrs = cloudP.hfsrs || {};
         for (const [idxStr, recArr] of Object.entries(localP.hfsrs || {})) {
             if (isSrsRecordNewer(recArr, cloudHfSrs[idxStr])) return true;
+        }
+        const cloudSmSet = new Set(Array.isArray(cloudP.sm) ? cloudP.sm : []);
+        for (const idx of (localP.sm || [])) {
+            if (!cloudSmSet.has(idx)) return true;
+        }
+        const cloudSe = cloudP.se || {};
+        for (const [idxStr, cnt] of Object.entries(localP.se || {})) {
+            if ((cloudSe[idxStr] || 0) < cnt) return true;
+        }
+        for (const idxStr of Object.keys(cloudSe)) {
+            if ((localP.se || {})[idxStr] === undefined) return true;
+        }
+        const cloudSynSrs = cloudP.ssrs || {};
+        for (const [idxStr, recArr] of Object.entries(localP.ssrs || {})) {
+            if (isSrsRecordNewer(recArr, cloudSynSrs[idxStr])) return true;
         }
         if ((localP.bs || 0) > (cloudP.bs || 0) || (localP.ms || 0) > (cloudP.ms || 0)) return true;
         return false;
@@ -3987,6 +4651,76 @@
             } else if (localRec && cloudRec.f > localRec.f) {
                 localRec.f = cloudRec.f;
                 state.hfSrs[key] = localRec;
+                changed = true;
+            }
+        }
+        if (!state.synMastered) state.synMastered = {};
+        if (!state.synMistakes) state.synMistakes = {};
+        if (!state.synSrs) state.synSrs = {};
+        const cloudSynSrsObj = (payload.ssrs && typeof payload.ssrs === 'object') ? payload.ssrs : {};
+        if (Array.isArray(payload.sm)) {
+            payload.sm.forEach(idx => {
+                const wObj = syn538WordList[idx];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    const localSrs = normalizeSrsRecord(state.synSrs[key]);
+                    const cloudSrs = normalizeSrsRecord(cloudSynSrsObj[idx]);
+                    if (localSrs && localSrs.s === 0) {
+                        if (cloudSrs && isSrsRecordNewer(localSrs, cloudSrs)) return;
+                        if (!cloudSrs && localSrs.l >= getLocalDayNum(payload.t || 0)) return;
+                    }
+                    if (!state.synMastered[key]) {
+                        state.synMastered[key] = payload.t || Date.now();
+                        changed = true;
+                    }
+                    if (state.synMistakes[key]) {
+                        delete state.synMistakes[key];
+                        changed = true;
+                    }
+                }
+            });
+        }
+        if (payload.se && typeof payload.se === 'object') {
+            for (const [idxStr, cnt] of Object.entries(payload.se)) {
+                const wObj = syn538WordList[parseInt(idxStr, 10)];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    if (!state.synMastered[key]) {
+                        const oldCnt = state.synMistakes[key] || 0;
+                        if (cnt > oldCnt) {
+                            state.synMistakes[key] = cnt;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+        }
+        for (const [idxStr, rawRec] of Object.entries(cloudSynSrsObj)) {
+            const wObj = syn538WordList[parseInt(idxStr, 10)];
+            const cloudRec = normalizeSrsRecord(rawRec);
+            if (!wObj || !cloudRec) continue;
+            const key = wObj.word.toLowerCase();
+            const localRec = normalizeSrsRecord(state.synSrs[key]);
+            if (isSrsRecordNewer(cloudRec, localRec)) {
+                state.synSrs[key] = {
+                    s: cloudRec.s,
+                    d: cloudRec.d,
+                    l: cloudRec.l,
+                    f: Math.max(localRec ? localRec.f : 0, cloudRec.f),
+                    r: cloudRec.r
+                };
+                if (cloudRec.s >= 1) {
+                    if (!state.synMastered[key]) state.synMastered[key] = payload.t || Date.now();
+                    if (state.synMistakes[key]) delete state.synMistakes[key];
+                } else if (cloudRec.s === 0) {
+                    if (state.synMastered[key]) delete state.synMastered[key];
+                    const cloudErrCnt = (payload.se && payload.se[idxStr]) ? payload.se[idxStr] : Math.max(1, cloudRec.f);
+                    state.synMistakes[key] = Math.max(state.synMistakes[key] || 0, cloudErrCnt);
+                }
+                changed = true;
+            } else if (localRec && cloudRec.f > localRec.f) {
+                localRec.f = cloudRec.f;
+                state.synSrs[key] = localRec;
                 changed = true;
             }
         }
@@ -4475,6 +5209,9 @@
                 if (!state.writingMastered) state.writingMastered = {};
                 if (!state.task1Mastered) state.task1Mastered = {};
                 if (!state.grammarMastered) state.grammarMastered = {};
+                if (!state.synMastered) state.synMastered = {};
+                if (!state.synMistakes) state.synMistakes = {};
+                if (!state.synSrs) state.synSrs = {};
                 ensureSrsMigration();
                 if (state.todayDate !== new Date().toDateString()) {
                     state.todayDate = new Date().toDateString();
@@ -4890,6 +5627,8 @@
         if (gCardCnt) gCardCnt.innerText = `${doneGItems} / ${totalGItems}`;
         if (typeof renderGrammarSelector === 'function') renderGrammarSelector();
 
+        if (typeof updateSyn538Dashboard === 'function') updateSyn538Dashboard();
+
         const rankEl = document.getElementById('rankBadge');
         if (masteredTotal >= 1600) rankEl.innerText = '👑 Lv.6 雅思807战神';
         else if (masteredTotal >= 1000) rankEl.innerText = '💎 Lv.5 听写宗师';
@@ -5018,6 +5757,7 @@
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'block';
         document.getElementById('calendarSection').style.display = 'none';
         document.getElementById('modeTitleBadge').innerText = modeTitle;
@@ -5556,6 +6296,9 @@
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarCardHeader').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
         document.getElementById('trainingScreen').style.display = 'none';
         document.getElementById('summaryScreen').style.display = 'none';
         document.getElementById('calendarSection').style.display = 'block';
@@ -5613,6 +6356,9 @@
                 writingMastered: {},
                 task1Mastered: {},
                 grammarMastered: {},
+                synMastered: {},
+                synMistakes: {},
+                synSrs: {},
                 bestStreak: 0,
                 todayDate: new Date().toDateString(),
                 todayCount: 0,
@@ -5780,6 +6526,7 @@
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
         document.getElementById('hfCardHeader').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '0';
@@ -6120,6 +6867,9 @@
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarCardHeader').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
         document.getElementById('hfTrainingScreen').style.display = 'none';
         document.getElementById('hfSummaryScreen').style.display = 'none';
         document.getElementById('hfStartScreen').style.display = 'block';
@@ -6237,6 +6987,7 @@
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
         document.getElementById('writingCardHeader').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '0';
@@ -6532,6 +7283,9 @@
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarCardHeader').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
 
         document.getElementById('writingPracticeScreen').style.display = 'none';
         document.getElementById('writingStartScreen').style.display = 'block';
@@ -6817,6 +7571,7 @@
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
         document.getElementById('task1CardHeader').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'block';
         document.getElementById('task1MainCard').style.marginTop = '0';
@@ -7081,6 +7836,9 @@
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarCardHeader').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
 
         document.getElementById('task1PracticeScreen').style.display = 'none';
         document.getElementById('task1StartScreen').style.display = 'block';
@@ -7748,6 +8506,7 @@
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
         document.getElementById('grammarCardHeader').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '0';
@@ -7990,10 +8749,821 @@
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarCardHeader').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
 
         document.getElementById('grammarPracticeScreen').style.display = 'none';
         document.getElementById('grammarStartScreen').style.display = 'block';
         updateDashboard();
+    }
+
+
+    // ==================== 雅思阅读核心同义替换 538 四选一特训系统 ====================
+    let syn538Mode = 'tier1';      // 'srs' | 'tier1' | 'tier2' | 'tier3' | 'all' | 'mistakes'
+    let syn538Direction = 'mixed'; // 'mixed' | 'fwd' | 'rev'
+    let syn538RoundSize = 20;
+    let syn538DrawerFilter = 'all';
+
+    let syn538SessionQueue = [];      // array of question objects
+    let syn538SessionResults = [];    // 'pending' | 'correct' | 'wrong'
+    let syn538SessionWrongItems = []; // items missed in current round
+    let syn538SessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+    let syn538CurrentIndex = 0;
+    let syn538CurrentStreak = 0;
+    let syn538AnsweredCurrent = false;
+
+    // 预计算每个词条的英文语义集合 + 中文核心词义集合 + 高频语义簇，确保干扰项绝对不与正确答案撞义
+    const SYN538_META = new Map();
+    const SYN538_SYN_FREQ = {};
+    const SYN538_SEMANTIC_CLUSTERS = [
+        ['hinder', 'constrain', 'curb', 'limitation', 'suppress', 'prohibit', 'halt', 'interrupt', 'detain'],
+        ['destroy', 'devastate', 'disrupt', 'ruin', 'blight', 'impair', 'erode'],
+        ['minimize', 'reduction', 'impair', 'loss'],
+        ['accelerate', 'soar', 'extend', 'prolong', 'promote', 'stimulate', 'prompt'],
+        ['enormous', 'tremendous', 'considerable', 'plenty of'],
+        ['fundamental', 'imperative', 'paramount', 'primary', 'pressing', 'supremacy'],
+        ['conceal', 'obscure', 'confidential', 'suppress'],
+        ['induce', 'pose', 'trigger', 'prompt', 'thanks to*'],
+        ['approve', 'concur', 'comply with', 'in accordance with', 'be consistent with'],
+        ['display', 'manifest', 'disclose', 'elaborate', 'visible'],
+        ['threaten', 'crisis', 'calamity', 'catastrophic', 'adversity', 'foe'],
+        ['ancient', 'elderly', 'original', 'native'],
+        ['chronic', 'durable', 'sustainable', 'stable', 'retain'],
+        ['imitate', 'plagiarise', 'resemble'],
+        ['abandon', 'reject', 'eliminate', 'ignore', 'avoid'],
+        ['detect', 'analyze', 'witness', 'view', 'monitor'],
+        ['predict', 'potential', 'likelihood'],
+        ['lack', 'deficiency', 'famine', 'poverty'],
+        ['allocate', 'assign', 'distribute', 'grant', 'confer', 'donate', 'supplement'],
+        ['equal', 'unbiased', 'uniform'],
+        ['intense', 'keen', 'violent', 'harsh', 'dramatic', 'exceptional', 'radical'],
+        ['rare', 'odd', 'suspicious', 'elusive'],
+        ['approach', 'convention', 'practice', 'mechanism', 'pattern'],
+        ['transmit', 'delivery', 'transit', 'migrate', 'commute'],
+        ['swift', 'pressing', 'imperative'],
+        ['agreeable', 'beneficial', 'impressive', 'scenic', 'valuable', 'optimum', 'superior'],
+        ['pessimistic', 'depression', 'tension', 'exhausted', 'allergic', 'offensive'],
+        ['rely on', 'be subject to', 'be liable to', 'responsible'],
+        ['distinguish', 'differ', 'disparate', 'compare', 'diversity']
+    ];
+    const SYN538_CLUSTER_MAP = new Map();
+    SYN538_SEMANTIC_CLUSTERS.forEach((group, gIdx) => {
+        group.forEach(w => {
+            const k = w.toLowerCase();
+            if (!SYN538_CLUSTER_MAP.has(k)) SYN538_CLUSTER_MAP.set(k, new Set());
+            SYN538_CLUSTER_MAP.get(k).add(gIdx);
+        });
+    });
+
+    function cleanSynDisplayWord(w) {
+        return (w || '').replace(/\*+$/g, '').trim();
+    }
+
+    function extractCnTokens(meaning) {
+        const cleaned = (meaning || '')
+            .replace(/[a-zA-Z.\/]+/g, ' ')
+            .replace(/[（）()……\s]+/g, ' ');
+        const parts = cleaned.split(/[；，,;、。：:]+/).map(s => s.trim()).filter(Boolean);
+        const tokens = new Set();
+        parts.forEach(p => {
+            if (p.length >= 1) tokens.add(p);
+            const stripped = p.replace(/^使|的$|地$/g, '').trim();
+            if (stripped.length >= 2) tokens.add(stripped);
+        });
+        return tokens;
+    }
+
+    function buildSyn538Indices() {
+        SYN538_META.clear();
+        for (const k of Object.keys(SYN538_SYN_FREQ)) delete SYN538_SYN_FREQ[k];
+
+        syn538WordList.forEach(it => {
+            const engSet = new Set();
+            const baseW = cleanSynDisplayWord(it.word).toLowerCase();
+            engSet.add(baseW);
+            baseW.split(/[\s\-\/]+/).forEach(tok => { if (tok.length >= 4) engSet.add(tok); });
+
+            (it.syns || []).forEach(s => {
+                const sl = s.toLowerCase().trim();
+                engSet.add(sl);
+                SYN538_SYN_FREQ[sl] = (SYN538_SYN_FREQ[sl] || 0) + 1;
+                sl.split(/[\s\-\/]+/).forEach(tok => { if (tok.length >= 4) engSet.add(tok); });
+            });
+
+            SYN538_META.set(it.id, {
+                engSet,
+                cnSet: extractCnTokens(it.meaning)
+            });
+        });
+    }
+
+    function areSynItemsConflicting(itemA, itemB) {
+        if (!itemA || !itemB) return true;
+        if (itemA.id === itemB.id) return true;
+        const cA = SYN538_CLUSTER_MAP.get(itemA.word.toLowerCase());
+        const cB = SYN538_CLUSTER_MAP.get(itemB.word.toLowerCase());
+        if (cA && cB) {
+            for (const g of cA) {
+                if (cB.has(g)) return true;
+            }
+        }
+        const mA = SYN538_META.get(itemA.id);
+        const mB = SYN538_META.get(itemB.id);
+        if (!mA || !mB) return false;
+        for (const t of mA.engSet) {
+            if (mB.engSet.has(t)) return true;
+        }
+        for (const c of mA.cnSet) {
+            if (c.length >= 2 && mB.cnSet.has(c)) return true;
+        }
+        return false;
+    }
+
+    function pickBestSynonymForItem(item, preferUnique = false) {
+        const syns = (item.syns || []).filter(Boolean);
+        if (syns.length === 0) return '';
+        const coreSet = new Set((item.core || []).map(x => x.toLowerCase()));
+        // 优先挑选：唯一性高 + 红色核心词 + 长度适中（不超过 28 字符，避免长连词短语影响选项排版）
+        const scored = syns.map(s => {
+            const sl = s.toLowerCase();
+            const freq = SYN538_SYN_FREQ[sl] || 1;
+            const isCore = coreSet.has(sl);
+            let score = Math.random() * 1.5;
+            if (isCore) score += 2.2;
+            if (preferUnique && freq === 1) score += 4.0;
+            else if (freq === 1) score += 1.2;
+            if (s.length <= 24) score += 1.0;
+            if (s.includes('...')) score -= 1.2;
+            return { s, score };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        return scored[0].s;
+    }
+
+    function buildSyn538Question(item, directionPref) {
+        let dir = directionPref;
+        if (dir === 'mixed') {
+            dir = Math.random() < 0.55 ? 'fwd' : 'rev';
+        }
+        // func 类（17-20）反向可能太泛（如 "as" / "it"），优先用正向或独特替换词
+        if (item.pos === 'func' && dir === 'rev') {
+            const uniqueSyns = (item.syns || []).filter(s => (SYN538_SYN_FREQ[s.toLowerCase()] || 1) === 1 && s.length >= 4 && s.length <= 24);
+            if (uniqueSyns.length === 0) dir = 'fwd';
+        }
+
+        const correctSyn = pickBestSynonymForItem(item, dir === 'rev');
+        const displayWord = cleanSynDisplayWord(item.word);
+
+        // 筛选合法干扰项池：严格排除语义/词形冲突，同词性优先
+        const nonConflict = syn538WordList.filter(cand => !areSynItemsConflicting(item, cand));
+        const samePos = nonConflict.filter(cand => cand.pos === item.pos);
+        const otherPos = nonConflict.filter(cand => cand.pos !== item.pos);
+
+        const shuffle = (arr) => {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        };
+
+        const orderedPool = [...shuffle(samePos), ...shuffle(otherPos)];
+        const pickedDistractors = [];
+        const usedOptionTexts = new Set([
+            (dir === 'fwd' ? correctSyn : displayWord).toLowerCase()
+        ]);
+
+        for (const cand of orderedPool) {
+            if (pickedDistractors.length >= 3) break;
+            // 干扰项之间也尽量不互相撞义
+            if (pickedDistractors.some(d => areSynItemsConflicting(d.item, cand))) continue;
+
+            const optText = dir === 'fwd'
+                ? pickBestSynonymForItem(cand, true)
+                : cleanSynDisplayWord(cand.word);
+
+            if (!optText) continue;
+            const normText = optText.toLowerCase();
+            if (usedOptionTexts.has(normText)) continue;
+            // 确保该干扰项文本不是题干的同义词
+            if ((item.syns || []).some(s => s.toLowerCase() === normText)) continue;
+            if (dir === 'rev' && (cand.syns || []).some(s => s.toLowerCase() === correctSyn.toLowerCase())) continue;
+
+            usedOptionTexts.add(normText);
+            pickedDistractors.push({
+                text: optText,
+                isCorrect: false,
+                item: cand
+            });
+        }
+
+        const options = shuffle([
+            {
+                text: dir === 'fwd' ? correctSyn : displayWord,
+                isCorrect: true,
+                item: item
+            },
+            ...pickedDistractors
+        ]);
+
+        return {
+            item,
+            dir,
+            promptText: dir === 'fwd' ? displayWord : correctSyn,
+            correctText: dir === 'fwd' ? correctSyn : displayWord,
+            options
+        };
+    }
+
+    function escapeSynHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function buildSynChainHtml(item, highlightText = '') {
+        const coreSet = new Set((item.core || []).map(x => x.toLowerCase()));
+        const hl = (highlightText || '').toLowerCase();
+        return (item.syns || []).map(s => {
+            const isCore = coreSet.has(s.toLowerCase());
+            const isTarget = hl && s.toLowerCase() === hl;
+            const cls = isCore ? 'syn-core-pill' : 'syn-norm-pill';
+            const extraStyle = isTarget ? ' style="box-shadow: 0 0 0 1.5px #34d399; border-color: #34d399;"' : '';
+            const safeAudioArg = s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `<span class="${cls}"${extraStyle}>${escapeSynHtml(s)}${isCore ? ' ★' : ''}<button type="button" class="link-btn" style="padding:0 2px;font-size:11px;" onclick="playWordAudio('${safeAudioArg}', 0.92)" title="朗读">🔊</button></span>`;
+        }).join('');
+    }
+
+    function initSyn538Trainer() {
+        buildSyn538Indices();
+        updateSyn538Dashboard();
+        bindSyn538KeyboardShortcuts();
+    }
+
+    function updateSyn538Dashboard() {
+        if (!state.synMastered) state.synMastered = {};
+        if (!state.synMistakes) state.synMistakes = {};
+        if (!state.synSrs) state.synSrs = {};
+
+        const total = syn538WordList.length;
+        const masteredCount = syn538WordList.filter(w => state.synMastered[w.word.toLowerCase()]).length;
+        const pct = total > 0 ? ((masteredCount / total) * 100).toFixed(1) : '0.0';
+        const mistakeCount = Object.keys(state.synMistakes).filter(k => SYN538_WORD_TO_IDX[k] !== undefined && !state.synMastered[k]).length;
+
+        const topText = document.getElementById('syn538TopProgressText');
+        const topBar = document.getElementById('syn538TopProgressBar');
+        const cardMastered = document.getElementById('syn538MasteredCountText');
+        const cardMistakes = document.getElementById('syn538MistakeCountText');
+
+        if (topText) topText.innerText = `${masteredCount} / ${total} 组 (${pct}%)`;
+        if (topBar) topBar.style.width = `${pct}%`;
+        if (cardMastered) cardMastered.innerText = `${masteredCount} / ${total}`;
+        if (cardMistakes) cardMistakes.innerText = mistakeCount;
+
+        const t1Rem = syn538WordList.filter(w => w.tier === 1 && !state.synMastered[w.word.toLowerCase()]).length;
+        const t2Rem = syn538WordList.filter(w => w.tier === 2 && !state.synMastered[w.word.toLowerCase()]).length;
+        const t3Rem = syn538WordList.filter(w => w.tier === 3 && !state.synMastered[w.word.toLowerCase()]).length;
+        const dueList = getSrsDueWords(syn538WordList, state.synSrs);
+
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+        setTxt('syn538-tag-srs', `${dueList.length} 组到期`);
+        setTxt('syn538-tag-tier1', t1Rem > 0 ? `剩 ${t1Rem} 组` : '✅ 已全通');
+        setTxt('syn538-tag-tier2', t2Rem > 0 ? `剩 ${t2Rem} 组` : '✅ 已全通');
+        setTxt('syn538-tag-tier3', t3Rem > 0 ? `剩 ${t3Rem} 组` : '✅ 已全通');
+        setTxt('syn538-tag-all', `剩 ${total - masteredCount} 组`);
+        setTxt('syn538-tag-mistakes', `${mistakeCount} 组待复仇`);
+
+        const drawer = document.getElementById('syn538HandbookDrawer');
+        if (drawer && drawer.style.display !== 'none') {
+            renderSyn538CheatSheet();
+        }
+    }
+
+    function selectSyn538Direction(dir) {
+        syn538Direction = dir;
+        ['mixed', 'fwd', 'rev'].forEach(d => {
+            const el = document.getElementById('synDir-' + d);
+            if (el) el.classList.toggle('active', d === dir);
+        });
+    }
+
+    function selectSyn538Mode(mode) {
+        syn538Mode = mode;
+        ['srs', 'tier1', 'tier2', 'tier3', 'all', 'mistakes'].forEach(m => {
+            const el = document.getElementById('syn538-mode-' + m);
+            if (el) el.classList.toggle('selected', m === mode);
+        });
+    }
+
+    function selectSyn538Size(size) {
+        syn538RoundSize = size;
+        [10, 20, 30, 999].forEach(s => {
+            const el = document.getElementById('synSize-' + s);
+            if (el) el.classList.toggle('active', s === size);
+        });
+    }
+
+    function toggleSyn538Drawer() {
+        const drawer = document.getElementById('syn538HandbookDrawer');
+        const arrow = document.getElementById('syn538DrawerArrow');
+        if (!drawer) return;
+        const isOpen = drawer.style.display !== 'none';
+        drawer.style.display = isOpen ? 'none' : 'block';
+        if (arrow) arrow.innerText = isOpen ? '▾ 展开速查表' : '▴ 收起速查表';
+        if (!isOpen) renderSyn538CheatSheet();
+    }
+
+    function setSyn538DrawerFilter(filterKey) {
+        syn538DrawerFilter = filterKey;
+        ['all', '1', '2', '3', 'mistakes', 'unmastered'].forEach(k => {
+            const el = document.getElementById('synFilter-' + k);
+            if (el) el.classList.toggle('active', k === filterKey);
+        });
+        renderSyn538CheatSheet();
+    }
+
+    function renderSyn538CheatSheet() {
+        const tbody = document.getElementById('syn538CheatTbody');
+        const countEl = document.getElementById('syn538CheatCount');
+        const q = ((document.getElementById('syn538SearchInput') || {}).value || '').trim().toLowerCase();
+        if (!tbody) return;
+
+        const filtered = syn538WordList.filter(it => {
+            const key = it.word.toLowerCase();
+            if (syn538DrawerFilter === '1' && it.tier !== 1) return false;
+            if (syn538DrawerFilter === '2' && it.tier !== 2) return false;
+            if (syn538DrawerFilter === '3' && it.tier !== 3) return false;
+            if (syn538DrawerFilter === 'mistakes' && !(state.synMistakes && state.synMistakes[key])) return false;
+            if (syn538DrawerFilter === 'unmastered' && (state.synMastered && state.synMastered[key])) return false;
+
+            if (q) {
+                const hay = (it.word + ' ' + it.meaning + ' ' + (it.syns || []).join(' ') + ' ' + (it.note || '')).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        if (countEl) {
+            countEl.innerHTML = `显示 <b>${filtered.length}</b> / ${syn538WordList.length} 组（<span style="color:#fda4af;">玫红色 ★</span> = 原书彩色核心同义替换词）`;
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:18px;">没有匹配到符合条件的词条</td></tr>`;
+            return;
+        }
+
+        const rowsHtml = filtered.map(it => {
+            const key = it.word.toLowerCase();
+            const isMastered = !!(state.synMastered && state.synMastered[key]);
+            const isMistake = !!(state.synMistakes && state.synMistakes[key]);
+            const statusIcon = isMastered ? '✅' : (isMistake ? '💀' : '⬜');
+            const tierBadge = it.tier === 1 ? '👑1' : (it.tier === 2 ? '🔥2' : '📚3');
+            const safeW = cleanSynDisplayWord(it.word).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const coreSet = new Set((it.core || []).map(x => x.toLowerCase()));
+            const synsHtml = (it.syns || []).map(s => {
+                const isCore = coreSet.has(s.toLowerCase());
+                return isCore
+                    ? `<span style="color:#fda4af;font-weight:800;">${escapeSynHtml(s)} ★</span>`
+                    : `<span>${escapeSynHtml(s)}</span>`;
+            }).join(', ');
+            const noteHtml = it.note ? `<div style="font-size:11px;color:#fbbf24;margin-top:3px;">${escapeSynHtml(it.note)}</div>` : '';
+            return `<tr>
+                <td style="white-space:nowrap;">${statusIcon} <span style="font-size:11px;color:#94a3b8;">#${it.id} ${tierBadge}</span></td>
+                <td><b>${escapeSynHtml(it.word)}</b> <button type="button" class="link-btn" onclick="playWordAudio('${safeW}', 0.92)">🔊</button></td>
+                <td style="color:#cbd5e1;">${escapeSynHtml(it.meaning)}</td>
+                <td>${synsHtml}${noteHtml}</td>
+            </tr>`;
+        }).join('');
+
+        tbody.innerHTML = rowsHtml;
+    }
+
+    function startSyn538Session(customItems = null, customTitle = null) {
+        if (!state.synMastered) state.synMastered = {};
+        if (!state.synMistakes) state.synMistakes = {};
+        if (!state.synSrs) state.synSrs = {};
+        ensureSrsMigration();
+
+        let pool = [];
+        let title = customTitle || '';
+
+        if (Array.isArray(customItems) && customItems.length > 0) {
+            pool = customItems.slice();
+            title = title || `🔥 错题复仇 (${pool.length} 组)`;
+        } else {
+            const shuffle = (arr) => {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            };
+
+            const pickWithUnmasteredPriority = (list, limit) => {
+                const unmastered = shuffle(list.filter(w => !state.synMastered[w.word.toLowerCase()]));
+                const mastered = shuffle(list.filter(w => state.synMastered[w.word.toLowerCase()]));
+                const combined = [...unmastered, ...mastered];
+                return limit >= combined.length ? combined : combined.slice(0, limit);
+            };
+
+            if (syn538Mode === 'srs') {
+                const due = getSrsDueWords(syn538WordList, state.synSrs);
+                if (due.length === 0) {
+                    const fallback = getSrsUpcomingWords(syn538WordList, state.synSrs, Math.min(20, syn538RoundSize));
+                    if (fallback.length === 0) {
+                        alert('🎉 目前还没有进入艾宾浩斯复习队列的词组，请先从「第 1 类超高频」开始刷一局！');
+                        return;
+                    }
+                    pool = fallback;
+                    title = '🧠 阅读同义·提前巩固复习';
+                } else {
+                    pool = due.slice(0, syn538RoundSize);
+                    title = '🧠 阅读同义·艾宾浩斯到期复习';
+                }
+            } else if (syn538Mode === 'tier1') {
+                pool = pickWithUnmasteredPriority(syn538WordList.filter(w => w.tier === 1), syn538RoundSize);
+                title = '👑 第 1 类超高频（20 词）';
+            } else if (syn538Mode === 'tier2') {
+                pool = pickWithUnmasteredPriority(syn538WordList.filter(w => w.tier === 2), syn538RoundSize);
+                title = '🔥 第 2 类重要高频（100 词）';
+            } else if (syn538Mode === 'tier3') {
+                pool = pickWithUnmasteredPriority(syn538WordList.filter(w => w.tier === 3), syn538RoundSize);
+                title = '📚 第 3 类真题全覆盖（256 词）';
+            } else if (syn538Mode === 'mistakes') {
+                const mList = syn538WordList.filter(w => state.synMistakes[w.word.toLowerCase()]);
+                if (mList.length === 0) {
+                    alert('🎉 太棒了！阅读同义错题本目前空空如也！');
+                    return;
+                }
+                pool = shuffle(mList).slice(0, syn538RoundSize);
+                title = '💀 阅读同义错题本复仇';
+            } else {
+                pool = pickWithUnmasteredPriority(syn538WordList, syn538RoundSize);
+                title = '🎲 全库 376 组随机突击';
+            }
+        }
+
+        if (pool.length === 0) {
+            alert('当前筛选条件下没有可练习的词组。');
+            return;
+        }
+
+        syn538SessionQueue = pool.map(it => buildSyn538Question(it, syn538Direction));
+        syn538SessionResults = new Array(syn538SessionQueue.length).fill('pending');
+        syn538SessionWrongItems = [];
+        syn538SessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+        syn538CurrentIndex = 0;
+        syn538CurrentStreak = 0;
+        syn538AnsweredCurrent = false;
+
+        stopAllAudio();
+        document.body.dataset.activeMode = 'syn538';
+        document.getElementById('dashboardCard').style.display = 'none';
+        document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('hfMainCard').style.display = 'none';
+        document.getElementById('writingMainCard').style.display = 'none';
+        document.getElementById('task1MainCard').style.display = 'none';
+        document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538CardHeader').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '0';
+
+        document.getElementById('syn538ModeTitleBadge').innerText = title;
+        document.getElementById('syn538StartScreen').style.display = 'none';
+        document.getElementById('syn538SummaryScreen').style.display = 'none';
+        document.getElementById('syn538TrainingScreen').style.display = 'block';
+
+        unlockAudioFromGesture({ primeSpeech: false });
+        renderSyn538Question();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSyn538Capsules() {
+        const grid = document.getElementById('syn538CapsulesGrid');
+        if (!grid) return;
+        grid.innerHTML = syn538SessionResults.map((res, idx) => {
+            let cls = 'capsule';
+            if (idx === syn538CurrentIndex) cls += ' current';
+            else if (res === 'correct') cls += ' done-perfect';
+            else if (res === 'wrong') cls += ' done-error';
+            return `<div class="${cls}" title="第 ${idx + 1} 题"></div>`;
+        }).join('');
+    }
+
+    function renderSyn538Question() {
+        const q = syn538SessionQueue[syn538CurrentIndex];
+        if (!q) {
+            showSyn538Summary();
+            return;
+        }
+        syn538AnsweredCurrent = false;
+        renderSyn538Capsules();
+
+        document.getElementById('syn538ProgressCounter').innerText = `${syn538CurrentIndex + 1} / ${syn538SessionQueue.length}`;
+        document.getElementById('syn538StreakCounter').innerText = syn538CurrentStreak;
+
+        const dirBadge = document.getElementById('syn538DirBadge');
+        const instrEl = document.getElementById('syn538PromptInstruction');
+        if (q.dir === 'fwd') {
+            dirBadge.innerText = '📘 正向：考点词 → 真题替换';
+            dirBadge.style.background = 'rgba(56, 189, 248, 0.18)';
+            dirBadge.style.color = '#7dd3fc';
+            instrEl.innerText = '请选出该考点词在雅思阅读真题中最对应的「同义替换」：';
+        } else {
+            dirBadge.innerText = '📗 反向：真题替换 → 原考点词';
+            dirBadge.style.background = 'rgba(16, 185, 129, 0.2)';
+            dirBadge.style.color = '#6ee7b7';
+            instrEl.innerText = '真题原文/题目中出现该表达时，对应《考点词 538》中的哪一个考点词？';
+        }
+
+        const tierEl = document.getElementById('syn538TierBadge');
+        const tierLabels = { 1: `👑 第 1 类超高频 · No.${q.item.id}`, 2: `🔥 第 2 类高频 · No.${q.item.id}`, 3: `📚 第 3 类真题 · #${q.item.id}` };
+        tierEl.className = `syn-tier-tag t${q.item.tier}`;
+        tierEl.innerText = tierLabels[q.item.tier] || `#${q.item.id}`;
+
+        const srsRec = normalizeSrsRecord(state.synSrs && state.synSrs[q.item.word.toLowerCase()]);
+        const srsBadge = document.getElementById('syn538SrsBadge');
+        if (srsRec && srsRec.s > 0) {
+            srsBadge.innerText = `🧠 记忆 Lv.${srsRec.s}`;
+            srsBadge.style.color = srsRec.s >= SRS_LONG_TERM_STAGE ? '#6ee7b7' : '#fcd34d';
+        } else if (state.synMistakes && state.synMistakes[q.item.word.toLowerCase()]) {
+            srsBadge.innerText = `💀 错题回炉 (错${state.synMistakes[q.item.word.toLowerCase()]}次)`;
+            srsBadge.style.color = '#fca5a5';
+        } else {
+            srsBadge.innerText = '🆕 首次挑战';
+            srsBadge.style.color = '#94a3b8';
+        }
+
+        const posLabels = { v: '动词 v.', n: '名词 n.', adj: '形容词 adj.', adv: '副词 adv.', phrase: '短语搭配', func: '逻辑关系词' };
+        document.getElementById('syn538PosBadge').innerText = posLabels[q.item.pos] || q.item.pos;
+        document.getElementById('syn538PromptWord').innerText = q.promptText;
+
+        const hideCn = document.getElementById('syn538HideCnToggle') && document.getElementById('syn538HideCnToggle').checked;
+        const peekBtn = document.getElementById('syn538PeekCnBtn');
+        const cnHint = document.getElementById('syn538ChineseHintText');
+        cnHint.innerText = q.item.meaning;
+        if (hideCn) {
+            peekBtn.style.display = 'inline-flex';
+            cnHint.style.display = 'none';
+        } else {
+            peekBtn.style.display = 'none';
+            cnHint.style.display = 'inline-block';
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const optGrid = document.getElementById('syn538OptionsGrid');
+        optGrid.innerHTML = q.options.map((opt, idx) => `
+            <button type="button" class="syn-opt-btn" id="synOptBtn-${idx}" onclick="chooseSyn538Option(${idx})">
+                <span class="syn-opt-key">${letters[idx]}</span>
+                <span class="syn-opt-body">
+                    <span>${escapeSynHtml(opt.text)}</span>
+                    <span class="syn-opt-sub" id="synOptSub-${idx}" style="display:none;"></span>
+                </span>
+            </button>
+        `).join('');
+
+        const fb = document.getElementById('syn538FeedbackBox');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+        document.getElementById('syn538NextBtn').style.display = 'none';
+    }
+
+    function peekSyn538Chinese() {
+        const peekBtn = document.getElementById('syn538PeekCnBtn');
+        const cnHint = document.getElementById('syn538ChineseHintText');
+        if (peekBtn) peekBtn.style.display = 'none';
+        if (cnHint) cnHint.style.display = 'inline-block';
+    }
+
+    function playSyn538PromptAudio() {
+        const q = syn538SessionQueue[syn538CurrentIndex];
+        if (!q || !q.promptText) return;
+        playWordAudio(q.promptText, 0.92, { isUserGesture: true });
+    }
+
+    function chooseSyn538Option(optIdx) {
+        if (syn538AnsweredCurrent) return;
+        const q = syn538SessionQueue[syn538CurrentIndex];
+        if (!q || !q.options[optIdx]) return;
+
+        syn538AnsweredCurrent = true;
+        peekSyn538Chinese();
+
+        const chosen = q.options[optIdx];
+        const isRight = !!chosen.isCorrect;
+        const key = q.item.word.toLowerCase();
+
+        q.options.forEach((opt, idx) => {
+            const btn = document.getElementById('synOptBtn-' + idx);
+            const sub = document.getElementById('synOptSub-' + idx);
+            if (!btn) return;
+            btn.disabled = true;
+            if (opt.isCorrect) {
+                btn.classList.add('opt-correct');
+                if (sub) {
+                    sub.style.display = 'block';
+                    sub.style.color = '#6ee7b7';
+                    sub.innerText = `✓ ${cleanSynDisplayWord(opt.item.word)} · ${opt.item.meaning}`;
+                }
+            } else if (idx === optIdx) {
+                btn.classList.add('opt-wrong');
+                if (sub) {
+                    sub.style.display = 'block';
+                    sub.style.color = '#fca5a5';
+                    sub.innerText = `✗ 实际词义：${cleanSynDisplayWord(opt.item.word)}（${opt.item.meaning}）`;
+                }
+            } else {
+                btn.classList.add('opt-dim');
+                if (sub) {
+                    sub.style.display = 'block';
+                    sub.innerText = `${cleanSynDisplayWord(opt.item.word)} · ${opt.item.meaning}`;
+                }
+            }
+        });
+
+        const srsOutcome = recordSrsResult(state.synSrs, key, isRight);
+        if (srsOutcome.isUpgrade) syn538SessionSrsStats.upgraded++;
+        if (!isRight && srsOutcome.prevStage > 0) syn538SessionSrsStats.lapsed++;
+        if (srsOutcome.isEarlyReview) syn538SessionSrsStats.early++;
+        if (srsOutcome.isLongTerm) syn538SessionSrsStats.longTerm++;
+
+        if (isRight) {
+            syn538SessionResults[syn538CurrentIndex] = 'correct';
+            syn538CurrentStreak++;
+            if (syn538CurrentStreak > (state.bestStreak || 0)) {
+                state.bestStreak = syn538CurrentStreak;
+            }
+            state.synMastered[key] = Date.now();
+            if (state.synMistakes[key]) delete state.synMistakes[key];
+            recordDailyActivity(true, false);
+        } else {
+            syn538SessionResults[syn538CurrentIndex] = 'wrong';
+            syn538CurrentStreak = 0;
+            if (state.synMastered[key]) delete state.synMastered[key];
+            state.synMistakes[key] = (state.synMistakes[key] || 0) + 1;
+            if (!syn538SessionWrongItems.some(it => it.id === q.item.id)) {
+                syn538SessionWrongItems.push(q.item);
+            }
+            recordDailyActivity(false, false);
+        }
+
+        saveState();
+        renderSyn538Capsules();
+        document.getElementById('syn538StreakCounter').innerText = syn538CurrentStreak;
+
+        const fb = document.getElementById('syn538FeedbackBox');
+        const chainHtml = buildSynChainHtml(q.item, q.dir === 'fwd' ? q.correctText : q.promptText);
+        const noteLine = q.item.note
+            ? `<div style="margin-top:8px;font-size:12.5px;color:#fde68a;font-weight:700;">📌 考点提示：${escapeSynHtml(q.item.note)}</div>`
+            : '';
+        const wrongExplain = !isRight
+            ? `<div style="margin-top:6px;font-size:13px;color:#fca5a5;">⚠️ 你误选的 <b>${escapeSynHtml(chosen.text)}</b> 来自考点词 <b>${escapeSynHtml(cleanSynDisplayWord(chosen.item.word))}</b>（${escapeSynHtml(chosen.item.meaning)}）</div>`
+            : '';
+
+        fb.className = isRight ? 'feedback-box show-success' : 'feedback-box show-error';
+        fb.innerHTML = `
+            <div style="font-weight: 800; font-size: 15px; color: ${isRight ? '#34d399' : '#f87171'};">
+                ${isRight ? '✅ 精准命中！' : '❌ 选错啦！已加入阅读同义错题本'}
+                <span style="font-size:12.5px;font-weight:600;color:#cbd5e1;margin-left:6px;">
+                    ${escapeSynHtml(cleanSynDisplayWord(q.item.word))} = ${escapeSynHtml(q.item.meaning)}
+                </span>
+            </div>
+            ${wrongExplain}
+            <div style="margin-top: 8px; font-size: 12.5px; color: #94a3b8;">完整真题同义替换链（<span style="color:#fda4af;">★ 彩色高频考点词</span>）：</div>
+            <div class="syn-chain-wrap">${chainHtml}</div>
+            ${noteLine}
+        `;
+
+        const nextBtn = document.getElementById('syn538NextBtn');
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.innerText = syn538CurrentIndex < syn538SessionQueue.length - 1
+            ? '➡️ 下一题 (Enter / 空格)'
+            : '🏁 查看本局战绩 (Enter / 空格)';
+    }
+
+    function nextSyn538Question() {
+        if (!syn538AnsweredCurrent) return;
+        stopAllAudio();
+        if (syn538CurrentIndex < syn538SessionQueue.length - 1) {
+            syn538CurrentIndex++;
+            renderSyn538Question();
+        } else {
+            showSyn538Summary();
+        }
+    }
+
+    function showSyn538Summary() {
+        recordDailyActivity(true, true);
+        saveState();
+
+        const total = syn538SessionQueue.length;
+        const rightCnt = syn538SessionResults.filter(r => r === 'correct').length;
+        const wrongCnt = total - rightCnt;
+        const acc = total > 0 ? Math.round((rightCnt / total) * 100) : 0;
+
+        document.getElementById('syn538TrainingScreen').style.display = 'none';
+        document.getElementById('syn538SummaryScreen').style.display = 'block';
+
+        document.getElementById('syn538SummaryEmoji').innerText = acc === 100 ? '👑' : (acc >= 80 ? '🔥' : '💪');
+        document.getElementById('syn538SummaryTitle').innerText = acc === 100 ? '满分通杀！阅读同义定位炉火纯青！' : `本局完成 · 正确率 ${acc}%`;
+        document.getElementById('syn538SummarySub').innerText = `共刷 ${total} 题，答对 ${rightCnt} 题，答错 ${wrongCnt} 题；进度已自动存入本地与云端同步队列。`;
+
+        document.getElementById('syn538SummaryStats').innerHTML = `
+            <div class="stat-pill">🎯 正确率: <b style="color:#34d399;">${acc}%</b></div>
+            <div class="stat-pill">✅ 命中: <b>${rightCnt} / ${total}</b></div>
+            <div class="stat-pill">🧠 艾宾浩斯升级: <b style="color:#7dd3fc;">+${syn538SessionSrsStats.upgraded}</b></div>
+            <div class="stat-pill">💀 本局错题: <b style="color:#fca5a5;">${wrongCnt}</b></div>
+        `;
+
+        const wrongWrap = document.getElementById('syn538SummaryWrongWrap');
+        const wrongListEl = document.getElementById('syn538SummaryWrongList');
+        const retryBtn = document.getElementById('syn538RetryWrongBtn');
+
+        if (syn538SessionWrongItems.length > 0) {
+            wrongWrap.style.display = 'block';
+            retryBtn.style.display = 'inline-flex';
+            retryBtn.innerText = `🔥 立即复仇本局错题 (${syn538SessionWrongItems.length} 题)`;
+            wrongListEl.innerHTML = syn538SessionWrongItems.map(it => `
+                <div class="syn-summary-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:16px;font-weight:800;color:#fff;">
+                            ${escapeSynHtml(cleanSynDisplayWord(it.word))}
+                            <span style="font-size:13px;font-weight:600;color:#cbd5e1;margin-left:6px;">${escapeSynHtml(it.meaning)}</span>
+                        </span>
+                        <span class="syn-tier-tag t${it.tier}">第${it.tier}类 #${it.id}</span>
+                    </div>
+                    <div class="syn-chain-wrap">${buildSynChainHtml(it)}</div>
+                </div>
+            `).join('');
+        } else {
+            wrongWrap.style.display = 'none';
+            retryBtn.style.display = 'none';
+        }
+    }
+
+    function retrySyn538RoundMistakes() {
+        if (syn538SessionWrongItems.length === 0) return;
+        const targets = syn538SessionWrongItems.slice();
+        startSyn538Session(targets, `🔥 本局错题闪电复仇 (${targets.length} 题)`);
+    }
+
+    function returnSyn538ToHome() {
+        stopAllAudio();
+        delete document.body.dataset.activeMode;
+        document.getElementById('dashboardCard').style.display = 'block';
+        document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('hfMainCard').style.display = 'block';
+        document.getElementById('hfCardHeader').style.display = 'block';
+        document.getElementById('hfMainCard').style.marginTop = '20px';
+        document.getElementById('writingMainCard').style.display = 'block';
+        document.getElementById('writingCardHeader').style.display = 'block';
+        document.getElementById('writingMainCard').style.marginTop = '20px';
+        document.getElementById('task1MainCard').style.display = 'block';
+        document.getElementById('task1CardHeader').style.display = 'block';
+        document.getElementById('task1MainCard').style.marginTop = '20px';
+        document.getElementById('grammarMainCard').style.display = 'block';
+        document.getElementById('grammarCardHeader').style.display = 'block';
+        document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
+
+        document.getElementById('syn538TrainingScreen').style.display = 'none';
+        document.getElementById('syn538SummaryScreen').style.display = 'none';
+        document.getElementById('syn538StartScreen').style.display = 'block';
+        updateDashboard();
+    }
+
+    function bindSyn538KeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+            if (document.body.dataset.activeMode !== 'syn538') return;
+            const trainScreen = document.getElementById('syn538TrainingScreen');
+            if (!trainScreen || trainScreen.style.display === 'none') return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            const k = e.key.toLowerCase();
+            const mapIdx = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+            if (!syn538AnsweredCurrent && mapIdx[k] !== undefined) {
+                e.preventDefault();
+                chooseSyn538Option(mapIdx[k]);
+            } else if (syn538AnsweredCurrent && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                nextSyn538Question();
+            } else if (k === 'r') {
+                e.preventDefault();
+                playSyn538PromptAudio();
+            } else if (k === 'h' && !syn538AnsweredCurrent) {
+                e.preventDefault();
+                peekSyn538Chinese();
+            }
+        });
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
