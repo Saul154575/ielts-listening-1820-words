@@ -1802,7 +1802,7 @@
             <div style="text-align: left; margin-bottom: 14px;">
                 <h2 style="font-size: 17px; margin-bottom: 6px;">🎯 选择本局特训模式（20 词 / 局 · 约 5 分钟）</h2>
                 <p style="font-size: 13px; color: var(--text-sub);">
-                    专为雅思听力 Part 1 & Part 4 填空题打造：<b>强制遮挡拼写 + 词典原声优先发音 (支持澳洲口音) + 拼错逐字母标红 & 强制罚写肌肉记忆</b>。
+                    专为雅思听力 Part 1 & Part 4 填空题打造：<b>强制遮挡拼写 + 词典原声发音 + 拼错逐字母标红 & 强制罚写肌肉记忆</b>。
                 </p>
             </div>
 
@@ -1873,10 +1873,6 @@
                     <input type="checkbox" id="srsMixToggle" checked onchange="setSrsMixPref(false, this.checked)">
                     <span>🧠 刷词优先穿插到期复习词</span>
                 </label>
-                <label class="toggle-label" title="默认优先使用在线词典真人原声发音（失败时自动回退澳洲口音）；取消勾选则切回澳洲口音 (en-AU) 优先">
-                    <input type="checkbox" id="dictAutoPlayToggle" checked onchange="setDictAutoPlayPref(this.checked)">
-                    <span>🎵 词典原声优先发音 (防iPad静音无声)</span>
-                </label>
             </div>
 
             <button class="btn btn-start-main" onclick="startSession()">
@@ -1884,7 +1880,7 @@
             </button>
 
             <div class="footer-tools">
-                <span id="voiceStatusText">🔊 正在就绪语音引擎...</span>
+                <span id="voiceStatusText">🎵 已就绪：词典原声发音（全站统一 · iPad 静音也可播）</span>
                 <div style="display: flex; gap: 12px;">
                     <button class="link-btn" onclick="openSyncModal()">📱 手机端与多端云同步</button>
                     <button class="link-btn" onclick="exportProgress()">导出备份</button>
@@ -1919,9 +1915,6 @@
                     </button>
                     <button class="btn btn-audio-slow" type="button" onclick="playCurrentAudio(0.62, { isUserGesture: true })">
                         🐢 慢速 (0.6x)
-                    </button>
-                    <button class="btn btn-audio-slow" id="altAudioBtn" type="button" onclick="playAltCurrentAudio()" title="切换使用澳洲口音 (en-AU) 朗读当前单词">
-                        🦘 澳洲口音
                     </button>
                 </div>
                 <div id="audioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
@@ -2109,10 +2102,6 @@
                     <input type="checkbox" id="hfSrsMixToggle" checked onchange="setSrsMixPref(true, this.checked)">
                     <span>🧠 刷词优先穿插到期复习词</span>
                 </label>
-                <label class="toggle-label" title="默认优先使用在线词典真人原声发音（失败时自动回退澳洲口音）；取消勾选则切回澳洲口音 (en-AU) 优先">
-                    <input type="checkbox" id="hfDictAutoPlayToggle" checked onchange="setDictAutoPlayPref(this.checked)">
-                    <span>🎵 词典原声优先发音 (防iPad静音无声)</span>
-                </label>
             </div>
 
             <button class="btn btn-start-hf" onclick="startHfSession()">
@@ -2143,9 +2132,6 @@
                     </button>
                     <button class="btn btn-audio-slow" type="button" onclick="playHfCurrentAudio(0.62, { isUserGesture: true })">
                         🐢 慢速 (0.6x)
-                    </button>
-                    <button class="btn btn-audio-slow" id="hfAltAudioBtn" type="button" onclick="playHfAltCurrentAudio()" title="切换使用澳洲口音 (en-AU) 朗读当前单词">
-                        🦘 澳洲口音
                     </button>
                 </div>
                 <div id="hfAudioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
@@ -2323,7 +2309,7 @@
                 <button class="btn btn-audio-slow" type="button" onclick="fillCurrentSlotHint()" title="实在想不起当前光标所在这句时，点此偷看/填入标准句">
                     💡 提示当前空
                 </button>
-                <button class="btn btn-audio-slow" type="button" onclick="speakWritingParagraph()" title="用澳洲口音朗读整段固定模板句，边听边记">
+                <button class="btn btn-audio-slow" type="button" onclick="speakWritingParagraph()" title="用词典原声朗读整段固定模板句，边听边记">
                     🔊 朗读本段模板
                 </button>
                 <button class="btn btn-quit" onclick="returnWritingToHome()">
@@ -2521,7 +2507,7 @@
                 <button class="btn btn-audio-slow" type="button" onclick="fillCurrentTask1SlotHint()" title="实在想不起当前光标所在这句时，点此偷看/填入标准句">
                     💡 提示当前空
                 </button>
-                <button class="btn btn-audio-slow" type="button" onclick="speakTask1Paragraph()" title="用澳洲口音朗读整段固定模板句，边听边记">
+                <button class="btn btn-audio-slow" type="button" onclick="speakTask1Paragraph()" title="用词典原声朗读整段固定模板句，边听边记">
                     🔊 朗读本段模板
                 </button>
                 <button class="btn btn-quit" onclick="returnTask1ToHome()">
@@ -2758,7 +2744,7 @@
                 <button class="btn btn-audio-slow" type="button" onclick="fillCurrentGrammarHint()" title="点此查看当前光标所在句子的标准写法">
                     💡 提示当前句
                 </button>
-                <button class="btn btn-audio-slow" type="button" onclick="speakGrammarGroup()" title="用澳洲口音连读本组全部保命例句">
+                <button class="btn btn-audio-slow" type="button" onclick="speakGrammarGroup()" title="用词典原声连读本组全部保命例句">
                     🔊 朗读本组例句
                 </button>
                 <button class="btn btn-quit" onclick="returnGrammarToHome()">
@@ -3292,10 +3278,6 @@
     let isPenaltyMode = false;
     let hadErrorOnCurrentWord = false;
     let isTransitioning = false;
-    let selectedVoice = null;
-    const IS_IOS_OR_IPAD = /iPad|iPhone|iPod/.test(navigator.userAgent || '')
-        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const DICT_AUTOPLAY_PREF_KEY = 'ielts_dict_autoplay_v2';
     const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
     const sharedHtmlAudio = (typeof Audio !== 'undefined') ? new Audio() : null;
     if (sharedHtmlAudio) {
@@ -3308,15 +3290,8 @@
     }
     let htmlAudioUnlocked = false;
     let htmlAudioUnlocking = false;
-    let speechUnlocked = false;
     let htmlAudioToken = 0;
-    let currentUtterance = null;
     let audioPlaySeq = 0;
-    let speechWatchdogTimer = null;
-    let speechDelayTimer = null;
-    let speechFailStreak = 0;
-    let preferOnlineAudioForWords = false;
-    let dictAutoPlayPref = true;
     let pendingAutoPlay = null;
     const prefetchedAudioUrls = new Set();
 
@@ -3375,7 +3350,7 @@
         initTask1Trainer();
         initGrammarTrainer();
         initAudioPrefsAndUnlock();
-        initVoiceEngine();
+        updateVoiceStatusLabel();
         updateDashboard();
 
         pullFromCloud(!justBoundGistFromLink).then(() => {
@@ -3388,9 +3363,6 @@
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
                 pullFromCloud(true);
-                if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-                    try { window.speechSynthesis.resume(); } catch (e) {}
-                }
             } else if (document.visibilityState === 'hidden' && syncTimer) {
                 clearTimeout(syncTimer);
                 syncTimer = null;
@@ -4713,94 +4685,14 @@
         document.getElementById('customRemainCount').innerText = remain;
     }
 
-    function syncAudioControlLabels() {
-        const mainText = dictAutoPlayPref ? '🎵 词典原声 (Tab)' : '🦘 澳洲发音 (Tab)';
-        const altText = dictAutoPlayPref ? '🦘 澳洲口音' : '🎵 词典原声';
-        const altTitle = dictAutoPlayPref
-            ? '切换使用澳洲口音 (en-AU) 朗读当前单词'
-            : '手机静音或无澳洲语音包时可点此播放词典原声';
-        ['mainAudioBtn', 'hfMainAudioBtn'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.innerText = mainText;
-        });
-        ['altAudioBtn', 'hfAltAudioBtn'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                el.innerText = altText;
-                el.title = altTitle;
-            }
-        });
-    }
-
     function updateVoiceStatusLabel() {
-        syncAudioControlLabels();
         const statusEl = document.getElementById('voiceStatusText');
         if (!statusEl) return;
-        if (dictAutoPlayPref) {
-            statusEl.innerText = '🎵 当前优先发音：词典原声（失败时自动回退澳洲口音）';
-            return;
-        }
-        if (selectedVoice) {
-            const isAU = (selectedVoice.lang || '').toLowerCase().replace('_', '-').includes('au');
-            statusEl.innerText = isAU
-                ? `🦘 已就绪澳洲语音: ${selectedVoice.name}`
-                : `🔊 已就绪语音: ${selectedVoice.name}`;
-        } else if (IS_IOS_OR_IPAD) {
-            statusEl.innerText = '🔊 已就绪 iPad 自动发音（词典原声 + 澳洲语音双兜底）';
-        }
+        statusEl.innerText = '🎵 已就绪：词典原声发音（全站统一 · iPad 静音也可播）';
     }
 
-    function pickVoice() {
-        const voices = (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function')
-            ? window.speechSynthesis.getVoices()
-            : [];
-        if (!voices || voices.length === 0) {
-            updateVoiceStatusLabel();
-            return null;
-        }
-        const normLang = v => (v.lang || '').toLowerCase().replace('_', '-');
-        const isLocal = v => v.localService !== false;
-        selectedVoice = voices.find(v => normLang(v) === 'en-au' && v.name && v.name.includes('Natural'))
-                     || (IS_IOS_OR_IPAD && voices.find(v => normLang(v) === 'en-au' && isLocal(v)))
-                     || voices.find(v => normLang(v) === 'en-au')
-                     || voices.find(v => normLang(v).includes('en-au'))
-                     || (IS_IOS_OR_IPAD && voices.find(v => normLang(v) === 'en-gb' && isLocal(v)))
-                     || voices.find(v => normLang(v) === 'en-gb')
-                     || (IS_IOS_OR_IPAD && voices.find(v => normLang(v).startsWith('en') && isLocal(v)))
-                     || voices.find(v => normLang(v).startsWith('en'))
-                     || null;
-        updateVoiceStatusLabel();
-        return selectedVoice;
-    }
-
-    function initVoiceEngine() {
-        if ('speechSynthesis' in window) {
-            pickVoice();
-            try {
-                window.speechSynthesis.onvoiceschanged = pickVoice;
-            } catch (e) {}
-        } else {
-            updateVoiceStatusLabel();
-        }
-    }
-
-    function setDictAutoPlayPref(enabled) {
-        dictAutoPlayPref = !!enabled;
-        try {
-            localStorage.setItem(DICT_AUTOPLAY_PREF_KEY, dictAutoPlayPref ? '1' : '0');
-        } catch (e) {}
-        const t1 = document.getElementById('dictAutoPlayToggle');
-        const t2 = document.getElementById('hfDictAutoPlayToggle');
-        if (t1) t1.checked = dictAutoPlayPref;
-        if (t2) t2.checked = dictAutoPlayPref;
-        updateVoiceStatusLabel();
-    }
-
-    function unlockAudioFromGesture(options = {}) {
-        const primeSpeech = !!options.primeSpeech;
-        if (!selectedVoice) pickVoice();
-
-        // 1. 永久解锁复用 HTMLAudioElement（iPadOS Safari 需在用户手势内播放一次非静音无声 WAV）
+    function unlockAudioFromGesture() {
+        // 永久解锁复用 HTMLAudioElement（iPadOS Safari 需在用户手势内播放一次非静音无声 WAV）
         if (sharedHtmlAudio && !htmlAudioUnlocked && !htmlAudioUnlocking) {
             const isPlayingReal = !sharedHtmlAudio.paused && sharedHtmlAudio.src && !sharedHtmlAudio.src.startsWith('data:audio/wav');
             if (!isPlayingReal) {
@@ -4830,40 +4722,17 @@
                 }
             }
         }
-
-        // 2. 预热 Web Speech 引擎（仅在非开始/发声按钮的首次触控时执行，避免与真实朗读冲突）
-        if (primeSpeech && !speechUnlocked && 'speechSynthesis' in window) {
-            try {
-                if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-                    const silentUtter = new SpeechSynthesisUtterance('');
-                    silentUtter.volume = 0;
-                    silentUtter.lang = 'en-AU';
-                    window.speechSynthesis.speak(silentUtter);
-                    speechUnlocked = true;
-                }
-            } catch (e) {}
-        }
     }
 
     function initAudioPrefsAndUnlock() {
-        try {
-            const savedPref = localStorage.getItem(DICT_AUTOPLAY_PREF_KEY);
-            dictAutoPlayPref = savedPref === null ? true : savedPref === '1';
-        } catch (e) {
-            dictAutoPlayPref = true;
-        }
-        const t1 = document.getElementById('dictAutoPlayToggle');
-        const t2 = document.getElementById('hfDictAutoPlayToggle');
-        if (t1) t1.checked = dictAutoPlayPref;
-        if (t2) t2.checked = dictAutoPlayPref;
-        syncAudioControlLabels();
+        updateVoiceStatusLabel();
 
         const onUserGesture = (ev) => {
             const target = ev && ev.target;
             const isAudioOrStartTrigger = !!(target && target.closest && target.closest(
                 '.btn-start-main, .btn-start-hf, .btn-audio-main, .btn-audio-slow, .audio-unlock-banner'
             ));
-            unlockAudioFromGesture({ primeSpeech: !isAudioOrStartTrigger });
+            unlockAudioFromGesture();
             if (pendingAutoPlay && !isAudioOrStartTrigger) {
                 resumePendingAutoPlay();
             }
@@ -5266,19 +5135,62 @@
         else if (mode === 'hf') playHfCurrentAudio(0.9, { isUserGesture: true });
     }
 
-    function canUseOnlineDictForText(text) {
-        const cleaned = (text || '').trim();
-        return cleaned.length > 0 && cleaned.length <= 100;
-    }
-
     function buildDictAudioUrl(word, type = 1) {
         return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word.trim())}&type=${type}`;
     }
 
+    function splitDictAudioChunks(text, maxLen = 100) {
+        const cleaned = (text || '').trim().replace(/\s+/g, ' ');
+        if (!cleaned) return [];
+        if (cleaned.length <= maxLen) return [cleaned];
+        const rawParts = cleaned.match(/[^.!?]+[.!?]*/g) || [cleaned];
+        const parts = [];
+        for (const raw of rawParts) {
+            const t = raw.trim();
+            if (!t) continue;
+            if (t.length <= maxLen) {
+                parts.push(t);
+            } else {
+                const subParts = t.match(/[^,;:]+[,;:]*/g) || [t];
+                for (const sp of subParts) {
+                    const s = sp.trim();
+                    if (!s) continue;
+                    if (s.length <= maxLen) {
+                        parts.push(s);
+                    } else {
+                        const words = s.split(/\s+/);
+                        let line = '';
+                        for (const w of words) {
+                            if ((line + ' ' + w).trim().length > maxLen && line) {
+                                parts.push(line.trim());
+                                line = w;
+                            } else {
+                                line = (line ? line + ' ' : '') + w;
+                            }
+                        }
+                        if (line.trim()) parts.push(line.trim());
+                    }
+                }
+            }
+        }
+        const chunks = [];
+        let buf = '';
+        for (const p of parts) {
+            if ((buf + ' ' + p).trim().length > maxLen && buf) {
+                chunks.push(buf.trim());
+                buf = p;
+            } else {
+                buf = (buf ? buf + ' ' : '') + p;
+            }
+        }
+        if (buf.trim()) chunks.push(buf.trim());
+        return chunks.length > 0 ? chunks : [cleaned];
+    }
+
     function prefetchDictAudio(word) {
-        if (!canUseOnlineDictForText(word)) return;
-        if (!IS_IOS_OR_IPAD && !dictAutoPlayPref && !preferOnlineAudioForWords) return;
-        const url = buildDictAudioUrl(word, 1);
+        const cleaned = (word || '').trim();
+        if (!cleaned || cleaned.length > 100) return;
+        const url = buildDictAudioUrl(cleaned, 1);
         if (prefetchedAudioUrls.has(url)) return;
         if (prefetchedAudioUrls.size > 80) prefetchedAudioUrls.clear();
         prefetchedAudioUrls.add(url);
@@ -5287,33 +5199,10 @@
         } catch (e) {}
     }
 
-    function clearSpeechTimers() {
-        if (speechWatchdogTimer) {
-            clearTimeout(speechWatchdogTimer);
-            speechWatchdogTimer = null;
-        }
-        if (speechDelayTimer) {
-            clearTimeout(speechDelayTimer);
-            speechDelayTimer = null;
-        }
-    }
-
     function stopAllAudio(invalidateSeq = true) {
         if (invalidateSeq) audioPlaySeq++;
-        clearSpeechTimers();
         pendingAutoPlay = null;
         hideAudioUnlockBanner();
-        let wasSpeechActive = false;
-        if ('speechSynthesis' in window) {
-            try {
-                // iPadOS/iOS Safari 避坑：空闲时切勿调用 cancel()，否则紧接着的 speak() 会被异步吞掉无声
-                wasSpeechActive = !!(window.speechSynthesis.speaking || window.speechSynthesis.pending);
-                if (wasSpeechActive) {
-                    window.speechSynthesis.cancel();
-                }
-            } catch (e) {}
-        }
-        currentUtterance = null;
         if (sharedHtmlAudio) {
             try {
                 htmlAudioToken++;
@@ -5324,7 +5213,6 @@
                 sharedHtmlAudio.onerror = null;
             } catch (e) {}
         }
-        return wasSpeechActive;
     }
 
     function playOnlineDictAudio(customWord, rate = 1.0, options = {}) {
@@ -5340,127 +5228,73 @@
             stopAllAudio(false);
         }
 
-        const myToken = ++htmlAudioToken;
-        const playType = options.dictType || 1;
+        const chunks = splitDictAudioChunks(w, 100);
+        if (chunks.length === 0) return;
+
         const targetPlaybackRate = rate <= 0.72 ? 0.72 : 1.0;
 
-        try {
-            sharedHtmlAudio.muted = false;
-            sharedHtmlAudio.volume = 1;
-            sharedHtmlAudio.src = buildDictAudioUrl(w, playType);
-            sharedHtmlAudio.playbackRate = targetPlaybackRate;
-            sharedHtmlAudio.onended = () => {
-                if (htmlAudioToken !== myToken) return;
-                hideAudioUnlockBanner();
-            };
-            sharedHtmlAudio.onerror = () => {
-                if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
-                if (playType === 1) {
-                    playOnlineDictAudio(w, rate, {
-                        seq,
-                        dictType: 2,
-                        keepFocus: false,
-                        allowSpeechFallback: !!options.allowSpeechFallback
-                    });
-                } else if (options.allowSpeechFallback && 'speechSynthesis' in window) {
-                    playWordAudio(w, rate, { forceSpeech: true, noDictFallback: true, keepFocus: false });
-                }
-            };
-            const playPromise = sharedHtmlAudio.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-                playPromise.then(() => {
-                    htmlAudioUnlocked = true;
-                    if (htmlAudioToken === myToken) {
-                        try { sharedHtmlAudio.playbackRate = targetPlaybackRate; } catch (e) {}
-                        pendingAutoPlay = null;
-                        hideAudioUnlockBanner();
-                    }
-                }).catch((err) => {
-                    if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
-                    if (err && err.name === 'NotAllowedError') {
-                        pendingAutoPlay = { word: w, rate };
-                        showAudioUnlockBanner();
-                    } else if (playType === 1) {
-                        playOnlineDictAudio(w, rate, {
-                            seq,
-                            dictType: 2,
-                            keepFocus: false,
-                            allowSpeechFallback: !!options.allowSpeechFallback
-                        });
-                    } else if (options.allowSpeechFallback && 'speechSynthesis' in window) {
-                        playWordAudio(w, rate, { forceSpeech: true, noDictFallback: true, keepFocus: false });
-                    }
-                });
-            } else {
-                htmlAudioUnlocked = true;
-                pendingAutoPlay = null;
-                hideAudioUnlockBanner();
+        const playChunk = (idx, playType = 1) => {
+            if (seq !== audioPlaySeq || idx >= chunks.length) return;
+            const chunkText = chunks[idx];
+            const myToken = ++htmlAudioToken;
+
+            if (idx + 1 < chunks.length) {
+                prefetchDictAudio(chunks[idx + 1]);
             }
-        } catch (e) {}
+
+            try {
+                sharedHtmlAudio.muted = false;
+                sharedHtmlAudio.volume = 1;
+                sharedHtmlAudio.src = buildDictAudioUrl(chunkText, playType);
+                sharedHtmlAudio.playbackRate = targetPlaybackRate;
+                sharedHtmlAudio.onended = () => {
+                    if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
+                    hideAudioUnlockBanner();
+                    if (idx + 1 < chunks.length) {
+                        playChunk(idx + 1, 1);
+                    }
+                };
+                sharedHtmlAudio.onerror = () => {
+                    if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
+                    if (playType === 1) {
+                        playChunk(idx, 2);
+                    } else if (idx + 1 < chunks.length) {
+                        playChunk(idx + 1, 1);
+                    }
+                };
+                const playPromise = sharedHtmlAudio.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        htmlAudioUnlocked = true;
+                        if (htmlAudioToken === myToken) {
+                            try { sharedHtmlAudio.playbackRate = targetPlaybackRate; } catch (e) {}
+                            pendingAutoPlay = null;
+                            hideAudioUnlockBanner();
+                        }
+                    }).catch((err) => {
+                        if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
+                        if (err && err.name === 'NotAllowedError') {
+                            pendingAutoPlay = { word: w, rate };
+                            showAudioUnlockBanner();
+                        } else if (playType === 1) {
+                            playChunk(idx, 2);
+                        } else if (idx + 1 < chunks.length) {
+                            playChunk(idx + 1, 1);
+                        }
+                    });
+                } else {
+                    htmlAudioUnlocked = true;
+                    pendingAutoPlay = null;
+                    hideAudioUnlockBanner();
+                }
+            } catch (e) {}
+        };
+
+        playChunk(0, options.dictType || 1);
 
         if (options.keepFocus !== false) {
             focusActiveSpellInput();
         }
-    }
-
-    function handleSpeechFailure(text, rate, seq, noDictFallback = false) {
-        if (seq !== audioPlaySeq) return;
-        clearSpeechTimers();
-        currentUtterance = null;
-        speechFailStreak++;
-        if (IS_IOS_OR_IPAD && speechFailStreak >= 2) {
-            preferOnlineAudioForWords = true;
-        }
-        if (!noDictFallback && sharedHtmlAudio && canUseOnlineDictForText(text)) {
-            if ('speechSynthesis' in window) {
-                try {
-                    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-                        window.speechSynthesis.cancel();
-                    }
-                } catch (e) {}
-            }
-            playOnlineDictAudio(text, rate, { seq, keepFocus: false, allowSpeechFallback: false });
-        } else {
-            pendingAutoPlay = { word: text, rate };
-            showAudioUnlockBanner();
-        }
-    }
-
-    function splitLongSpeechText(text) {
-        if (text.length <= 180) return [text];
-        const rawParts = text.match(/[^.!?]+[.!?]*/g) || [text];
-        const parts = [];
-        for (const raw of rawParts) {
-            const t = raw.trim();
-            if (!t) continue;
-            if (t.length <= 180) {
-                parts.push(t);
-            } else {
-                const words = t.split(/\s+/);
-                let line = '';
-                for (const w of words) {
-                    if ((line + ' ' + w).trim().length > 180 && line) {
-                        parts.push(line.trim());
-                        line = w;
-                    } else {
-                        line = (line ? line + ' ' : '') + w;
-                    }
-                }
-                if (line.trim()) parts.push(line.trim());
-            }
-        }
-        const chunks = [];
-        let buf = '';
-        for (const p of parts) {
-            if ((buf + ' ' + p).trim().length > 180 && buf) {
-                chunks.push(buf.trim());
-                buf = p;
-            } else {
-                buf = (buf ? buf + ' ' : '') + p;
-            }
-        }
-        if (buf.trim()) chunks.push(buf.trim());
-        return chunks.length > 0 ? chunks : [text];
     }
 
     function playWordAudio(wordText, rate = 0.88, options = {}) {
@@ -5468,107 +5302,12 @@
         if (!text) return;
 
         if (options.isUserGesture) {
-            unlockAudioFromGesture({ primeSpeech: false });
+            unlockAudioFromGesture();
         }
 
         const seq = ++audioPlaySeq;
-        const wasSpeechActive = stopAllAudio(false);
-
-        const useDictDirectly = !!sharedHtmlAudio && canUseOnlineDictForText(text) && !options.forceSpeech && (
-            !('speechSynthesis' in window)
-            || dictAutoPlayPref
-            || (IS_IOS_OR_IPAD && preferOnlineAudioForWords)
-        );
-        if (useDictDirectly) {
-            playOnlineDictAudio(text, rate, {
-                seq,
-                keepFocus: false,
-                allowSpeechFallback: !options.noSpeechFallback && ('speechSynthesis' in window)
-            });
-            return;
-        }
-
-        if (!selectedVoice) pickVoice();
-        const chunks = splitLongSpeechText(text);
-
-        const speakChunk = (idx) => {
-            if (seq !== audioPlaySeq || idx >= chunks.length) return;
-            const chunkText = chunks[idx];
-            try {
-                const utter = new SpeechSynthesisUtterance(chunkText);
-                utter.lang = (selectedVoice && selectedVoice.lang)
-                    ? selectedVoice.lang.replace('_', '-')
-                    : 'en-AU';
-                if (selectedVoice) utter.voice = selectedVoice;
-                utter.rate = rate;
-                utter.volume = 1.0;
-
-                // 保持全局强引用，防止 Safari/WebKit 垃圾回收导致中途静音
-                currentUtterance = utter;
-                let started = false;
-
-                utter.onstart = () => {
-                    if (seq !== audioPlaySeq) return;
-                    started = true;
-                    speechUnlocked = true;
-                    speechFailStreak = 0;
-                    if (options.forceSpeech) preferOnlineAudioForWords = false;
-                    pendingAutoPlay = null;
-                    hideAudioUnlockBanner();
-                    clearSpeechTimers();
-                };
-
-                utter.onend = () => {
-                    if (seq !== audioPlaySeq) return;
-                    clearSpeechTimers();
-                    if (currentUtterance === utter) currentUtterance = null;
-                    if (idx + 1 < chunks.length) {
-                        speakChunk(idx + 1);
-                    }
-                };
-
-                utter.onerror = (ev) => {
-                    if (seq !== audioPlaySeq) return;
-                    clearSpeechTimers();
-                    if (currentUtterance === utter) currentUtterance = null;
-                    const errCode = ev && ev.error;
-                    if (errCode === 'canceled' || errCode === 'interrupted') return;
-                    handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
-                };
-
-                if (window.speechSynthesis.paused) {
-                    try { window.speechSynthesis.resume(); } catch (e) {}
-                }
-                window.speechSynthesis.speak(utter);
-
-                // 看门狗：捕获 iPadOS Safari 静默拦截/丢弃 speak()（既不触发 onstart 也不触发 onerror）
-                if (idx === 0) {
-                    const watchdogMs = IS_IOS_OR_IPAD ? 550 : 1200;
-                    speechWatchdogTimer = setTimeout(() => {
-                        if (seq !== audioPlaySeq || started) return;
-                        if (window.speechSynthesis && window.speechSynthesis.speaking) {
-                            speechWatchdogTimer = setTimeout(() => {
-                                if (seq !== audioPlaySeq || started) return;
-                                if (!window.speechSynthesis.speaking) {
-                                    handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
-                                }
-                            }, 550);
-                            return;
-                        }
-                        handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
-                    }, watchdogMs);
-                }
-            } catch (e) {
-                handleSpeechFailure(text, rate, seq, !!options.noDictFallback);
-            }
-        };
-
-        // 若 iPadOS 刚刚执行了 cancel()，留 60ms 给 AVSpeechSynthesizer 完成清理，防止新语音被吞
-        if (wasSpeechActive && IS_IOS_OR_IPAD) {
-            speechDelayTimer = setTimeout(() => speakChunk(0), 60);
-        } else {
-            speakChunk(0);
-        }
+        stopAllAudio(false);
+        playOnlineDictAudio(text, rate, { seq, keepFocus: false });
     }
 
     function playCurrentAudio(rate = 0.88, options = {}) {
@@ -5576,15 +5315,6 @@
         playWordAudio(sessionWords[currentIndex].word, rate, options);
         if (options.keepFocus !== false) {
             focusActiveSpellInput();
-        }
-    }
-
-    function playAltCurrentAudio() {
-        if (!sessionWords[currentIndex]) return;
-        if (dictAutoPlayPref) {
-            playCurrentAudio(0.9, { isUserGesture: true, forceSpeech: true });
-        } else {
-            playOnlineDictAudio(sessionWords[currentIndex].word, 1.0, { keepFocus: true });
         }
     }
 
@@ -6144,15 +5874,6 @@
     function playHfOnlineDictAudio() {
         if (!hfSessionWords[hfCurrentIndex]) return;
         playOnlineDictAudio(hfSessionWords[hfCurrentIndex].word, 1.0, { keepFocus: true });
-    }
-
-    function playHfAltCurrentAudio() {
-        if (!hfSessionWords[hfCurrentIndex]) return;
-        if (dictAutoPlayPref) {
-            playHfCurrentAudio(0.9, { isUserGesture: true, forceSpeech: true });
-        } else {
-            playHfOnlineDictAudio();
-        }
     }
 
     function buildHfCharDiffHtml(userInput, targetWord) {
