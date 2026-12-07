@@ -17,7 +17,8 @@
         body[data-active-mode="1820"] #writingMainCard,
         body[data-active-mode="1820"] #task1MainCard,
         body[data-active-mode="1820"] #grammarMainCard,
-        body[data-active-mode="1820"] #syn538MainCard {
+        body[data-active-mode="1820"] #syn538MainCard,
+        body[data-active-mode="1820"] #speakingMainCard {
             display: none !important;
         }
         body[data-active-mode="hf"] #dashboardCard,
@@ -26,7 +27,8 @@
         body[data-active-mode="hf"] #writingMainCard,
         body[data-active-mode="hf"] #task1MainCard,
         body[data-active-mode="hf"] #grammarMainCard,
-        body[data-active-mode="hf"] #syn538MainCard {
+        body[data-active-mode="hf"] #syn538MainCard,
+        body[data-active-mode="hf"] #speakingMainCard {
             display: none !important;
         }
         body[data-active-mode="writing"] #dashboardCard,
@@ -35,7 +37,8 @@
         body[data-active-mode="writing"] #writingCardHeader,
         body[data-active-mode="writing"] #task1MainCard,
         body[data-active-mode="writing"] #grammarMainCard,
-        body[data-active-mode="writing"] #syn538MainCard {
+        body[data-active-mode="writing"] #syn538MainCard,
+        body[data-active-mode="writing"] #speakingMainCard {
             display: none !important;
         }
         body[data-active-mode="task1"] #dashboardCard,
@@ -44,7 +47,8 @@
         body[data-active-mode="task1"] #writingMainCard,
         body[data-active-mode="task1"] #task1CardHeader,
         body[data-active-mode="task1"] #grammarMainCard,
-        body[data-active-mode="task1"] #syn538MainCard {
+        body[data-active-mode="task1"] #syn538MainCard,
+        body[data-active-mode="task1"] #speakingMainCard {
             display: none !important;
         }
         body[data-active-mode="grammar"] #dashboardCard,
@@ -53,7 +57,8 @@
         body[data-active-mode="grammar"] #writingMainCard,
         body[data-active-mode="grammar"] #task1MainCard,
         body[data-active-mode="grammar"] #grammarCardHeader,
-        body[data-active-mode="grammar"] #syn538MainCard {
+        body[data-active-mode="grammar"] #syn538MainCard,
+        body[data-active-mode="grammar"] #speakingMainCard {
             display: none !important;
         }
         body[data-active-mode="syn538"] #dashboardCard,
@@ -62,7 +67,18 @@
         body[data-active-mode="syn538"] #writingMainCard,
         body[data-active-mode="syn538"] #task1MainCard,
         body[data-active-mode="syn538"] #grammarMainCard,
-        body[data-active-mode="syn538"] #syn538CardHeader {
+        body[data-active-mode="syn538"] #syn538CardHeader,
+        body[data-active-mode="syn538"] #speakingMainCard {
+            display: none !important;
+        }
+        body[data-active-mode="speaking"] #dashboardCard,
+        body[data-active-mode="speaking"] #mainCard1820,
+        body[data-active-mode="speaking"] #hfMainCard,
+        body[data-active-mode="speaking"] #writingMainCard,
+        body[data-active-mode="speaking"] #task1MainCard,
+        body[data-active-mode="speaking"] #grammarMainCard,
+        body[data-active-mode="speaking"] #syn538MainCard,
+        body[data-active-mode="speaking"] #speakingCardHeader {
             display: none !important;
         }
         :root {
@@ -2045,6 +2061,373 @@
             border-radius: 12px;
             padding: 12px 14px;
         }
+
+        /* ==================== 雅思口语地道表达 & 固定搭配听读模块 ==================== */
+        .speaking-card {
+            margin-top: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.45);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(20, 184, 166, 0.14);
+        }
+
+        .bar-fill-speaking {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #14b8a6, #10b981);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .spk-topic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .spk-topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .spk-mode-btn {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .spk-mode-btn:hover {
+            border-color: rgba(20, 184, 166, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .spk-mode-btn.selected {
+            border-color: #2dd4bf;
+            background: rgba(20, 184, 166, 0.16);
+            box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 6px 18px rgba(20, 184, 166, 0.18);
+        }
+
+        .spk-mode-btn h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+        .spk-mode-btn p {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+
+        .spk-mode-btn .tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(20, 184, 166, 0.2);
+            color: #5eead4;
+        }
+
+        .spk-pill-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .spk-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.78);
+            color: #cbd5e1;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .spk-pill:hover {
+            border-color: rgba(45, 212, 191, 0.65);
+            color: #fff;
+        }
+
+        .spk-pill.active {
+            background: linear-gradient(135deg, #0891b2, #10b981);
+            border-color: #2dd4bf;
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(20, 184, 166, 0.3);
+        }
+
+        .spk-settings-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(51, 65, 85, 0.85);
+            margin-bottom: 14px;
+            font-size: 12.5px;
+        }
+
+        .spk-flashcard {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(19, 36, 56, 0.92));
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 14px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .spk-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .spk-type-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+        }
+
+        .spk-type-badge.idiom {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .spk-type-badge.collocation {
+            background: rgba(6, 182, 212, 0.2);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.4);
+        }
+
+        .spk-type-badge.phrasal {
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .spk-phrase-main {
+            font-size: 30px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            line-height: 1.25;
+            margin: 6px 0 10px;
+            cursor: pointer;
+            transition: opacity 0.2s ease, filter 0.2s ease;
+        }
+
+        @media (max-width: 520px) {
+            .spk-phrase-main {
+                font-size: 24px;
+            }
+        }
+
+        .spk-blurred {
+            filter: blur(10px);
+            user-select: none;
+            opacity: 0.65;
+        }
+
+        .spk-meaning-box {
+            margin: 12px auto 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(45, 212, 191, 0.28);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .spk-meaning-cn {
+            font-size: 19px;
+            font-weight: 800;
+            color: #5eead4;
+            margin-bottom: 4px;
+        }
+
+        .spk-nuance-tip {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .spk-example-box {
+            margin-top: 12px;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            text-align: left;
+        }
+
+        .spk-example-en {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.55;
+            margin-bottom: 4px;
+        }
+
+        .spk-example-en mark {
+            background: rgba(20, 184, 166, 0.26);
+            color: #99f6e4;
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+
+        .spk-example-cn {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .spk-audio-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .spk-audio-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            background: rgba(15, 23, 42, 0.85);
+            color: #ccfbf1;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .spk-audio-btn:hover {
+            border-color: #2dd4bf;
+            background: rgba(20, 184, 166, 0.2);
+            color: #fff;
+        }
+
+        .spk-audio-btn.primary {
+            background: linear-gradient(135deg, #0891b2, #10b981);
+            border-color: #2dd4bf;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(20, 184, 166, 0.32);
+        }
+
+        .spk-audio-btn.playing-auto {
+            background: linear-gradient(135deg, #d97706, #ea580c);
+            border-color: #fbbf24;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        .spk-star-btn {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid #475569;
+            color: #94a3b8;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .spk-star-btn.starred {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #fbbf24;
+            color: #fde68a;
+        }
+
+        .spk-list-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 12px 13px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .spk-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .spk-list-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .spk-mini-btn {
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: rgba(30, 41, 59, 0.85);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .spk-mini-btn:hover {
+            border-color: #2dd4bf;
+            color: #fff;
+        }
+
+        .spk-mini-btn.done {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: #34d399;
+            color: #6ee7b7;
+        }
+
+        .spk-mini-btn.starred {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: #fbbf24;
+            color: #fde68a;
+        }
+
+        .spk-auto-status {
+            display: none;
+            margin: 10px 0 0;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
     </style>
 </head>
 <body>
@@ -2155,6 +2538,16 @@
                 </div>
                 <div class="bar-track">
                     <div class="bar-fill-syn538" id="syn538TopProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="progress-box" style="border-color: rgba(20, 184, 166, 0.45);">
+                <div class="progress-label-row">
+                    <span style="color: #5eead4;">🎙️ 雅思口语地道表达 & 固定搭配进度</span>
+                    <span id="speakingTopProgressText">0 / 120 条 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-speaking" id="speakingTopProgressBar"></div>
                 </div>
             </div>
         </div>
@@ -3362,6 +3755,211 @@
             </div>
         </div>
     </div>
+
+    <!-- ==================== 雅思口语地道表达 & 固定搭配 · 磨耳跟读舱 ==================== -->
+    <div class="main-card speaking-card" id="speakingMainCard">
+        <div id="speakingCardHeader">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <h2 style="font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #22d3ee, #2dd4bf, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        🎙️ 雅思口语地道表达 & 固定搭配 · 磨耳跟读舱
+                    </h2>
+                    <span class="rank-badge" style="background: linear-gradient(135deg, #0891b2, #10b981);">Band 7.5~8.5 实战高频 · 120条</span>
+                </div>
+                <div style="display: flex; gap: 12px; font-size: 12.5px; color: var(--text-sub); flex-wrap: wrap;">
+                    <span>✅ 会说了: <b style="color: #5eead4;" id="speakingMasteredCountText">0 / 120</b> 条</span>
+                    <span>⭐ 收藏本: <b style="color: #fcd34d;" id="speakingFavCountText">0</b> 条</span>
+                </div>
+            </div>
+
+            <div class="hf-banner" style="background: linear-gradient(90deg, rgba(6, 182, 212, 0.14), rgba(16, 185, 129, 0.12)); border-color: rgba(20, 184, 166, 0.4); color: #ccfbf1;">
+                🎧 <b>零拼写压力 · 专攻意思 + 音频跟读</b>：精选雅思口语 8 大必考主题共 <b>120 条自然短语动词、固定搭配与日常习语</b>（拒绝生硬老旧俚语）。每条自带<b>原声短语朗读 + 真实口语例句朗读 + 0.7x 慢速跟读 + 自动连播磨耳模式</b>，听熟就能直接开口用！
+            </div>
+
+            <!-- 可折叠 & 可直接点读的 120 条口语表达速查清单 -->
+            <div style="margin-bottom: 14px;">
+                <button type="button" class="btn btn-audio-slow" style="width: 100%; justify-content: space-between; padding: 10px 14px; font-size: 13px; border-color: rgba(20, 184, 166, 0.45); color: #99f6e4; background: rgba(15, 23, 42, 0.65);" onclick="toggleSpeakingDrawer()">
+                    <span>📚 点击展开/收起 120 条口语地道表达清单（随时搜索 · 一键点读短语 & 例句）</span>
+                    <span id="speakingDrawerArrow">▾ 展开清单</span>
+                </button>
+                <div id="speakingHandbookDrawer" style="display: none; margin-top: 10px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(20, 184, 166, 0.35); border-radius: 12px; padding: 14px;">
+                    <div class="syn-search-bar">
+                        <input type="text" id="speakingSearchInput" class="syn-search-input" placeholder="🔍 搜英文表达、中文意思或场景（如 放松 / wind down / 压力 / 朋友）..." oninput="renderSpeakingList()">
+                    </div>
+                    <div class="spk-pill-bar" style="margin-bottom: 10px;" id="speakingDrawerFilters"></div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #94a3b8; margin-bottom: 8px;">
+                        <span id="speakingListCount">显示 120 / 120 条</span>
+                        <span>点击 🔊 听短语 · 点击 🗣️ 听口语例句</span>
+                    </div>
+                    <div class="syn-table-scroll" style="max-height: 440px;" id="speakingListContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. 口语表达待机选主题界面 -->
+        <div id="speakingStartScreen">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <div style="font-size: 13.5px; font-weight: 700; color: #cbd5e1;">
+                    第一步：选择想磨耳跟读的口语主题
+                </div>
+                <div class="spk-pill-bar">
+                    <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">发音口音：</span>
+                    <button type="button" class="spk-pill active" id="spkAccent-1" onclick="setSpeakingAccent(1)">🇬🇧 英音</button>
+                    <button type="button" class="spk-pill" id="spkAccent-2" onclick="setSpeakingAccent(2)">🇺🇸 美音</button>
+                </div>
+            </div>
+
+            <div class="spk-topic-grid" id="speakingModeGrid"></div>
+
+            <div class="spk-settings-strip">
+                <div class="spk-pill-bar">
+                    <span style="color: #94a3b8; font-weight: 700;">本局条数：</span>
+                    <button type="button" class="spk-pill" id="spkSize-10" onclick="selectSpeakingSize(10)">10 条</button>
+                    <button type="button" class="spk-pill active" id="spkSize-15" onclick="selectSpeakingSize(15)">15 条 (推荐)</button>
+                    <button type="button" class="spk-pill" id="spkSize-30" onclick="selectSpeakingSize(30)">30 条</button>
+                    <button type="button" class="spk-pill" id="spkSize-999" onclick="selectSpeakingSize(999)">本类全部</button>
+                </div>
+                <div class="spk-pill-bar">
+                    <span style="color: #94a3b8; font-weight: 700;">学习方式：</span>
+                    <button type="button" class="spk-pill active" id="spkView-show" onclick="selectSpeakingViewMode('show')">👁️ 直接看意思跟读</button>
+                    <button type="button" class="spk-pill" id="spkView-hideCn" onclick="selectSpeakingViewMode('hideCn')">👂 听音猜中文</button>
+                    <button type="button" class="spk-pill" id="spkView-hideEn" onclick="selectSpeakingViewMode('hideEn')">💬 看中文说英文</button>
+                </div>
+            </div>
+
+            <button class="btn btn-start-speaking" style="width: 100%; padding: 16px; font-size: 17px; background: linear-gradient(135deg, #0891b2, #10b981); color: #fff; box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);" onclick="startSpeakingSession()">
+                🎙️ 开始口语地道表达 · 听读特训
+            </button>
+        </div>
+
+        <!-- 2. 口语表达专注听读卡片界面 -->
+        <div id="speakingTrainingScreen" style="display: none;">
+            <div class="session-top-bar" style="margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span class="mode-badge" id="speakingModeTitleBadge" style="background: rgba(20, 184, 166, 0.2); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.45);">全部口语表达</span>
+                    <button type="button" class="spk-pill" id="spkTrainAccentBtn" style="padding: 4px 10px; font-size: 11.5px;" onclick="toggleSpeakingAccentInSession()">🇬🇧 英音</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-sub);">
+                    <span>进度 <b style="color: #fff;" id="speakingProgressCounter">1 / 15</b></span>
+                    <button type="button" class="btn btn-quit" style="padding: 5px 12px; font-size: 12px;" onclick="returnSpeakingToHome()">返回主页</button>
+                </div>
+            </div>
+
+            <!-- 胶囊进度条 -->
+            <div class="capsules-grid" id="speakingCapsulesGrid" style="margin-bottom: 14px;"></div>
+
+            <!-- 音频解锁兜底条（兼容 iPadOS/iOS Safari） -->
+            <div style="text-align: center; margin-bottom: 8px;">
+                <div id="speakingAudioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
+                    🔊 点击此处开启音频自动播放
+                </div>
+            </div>
+
+            <!-- 核心口语听读大卡片 -->
+            <div class="spk-flashcard">
+                <div class="spk-card-meta">
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <span class="spk-type-badge collocation" id="speakingTypeBadge">固定搭配</span>
+                        <span class="srs-chip" id="speakingTopicBadge" style="color: #cbd5e1;">🎭 情绪与压力放松</span>
+                        <span class="srs-chip" id="speakingSrsBadge">🆕 新表达</span>
+                    </div>
+                    <button type="button" class="spk-star-btn" id="speakingStarBtn" onclick="toggleCurrentSpeakingStar()">☆ 收藏常练</button>
+                </div>
+
+                <!-- 英文表达 -->
+                <div class="spk-phrase-main" id="speakingPhraseMain" onclick="handleSpeakingPhraseClick()" title="点击朗读 / 取消遮挡">
+                    wind down
+                </div>
+                <div id="speakingRevealHint" style="font-size: 12px; color: #94a3b8; margin-bottom: 6px; display: none;">
+                    👆 点击模糊区域即可揭晓答案
+                </div>
+
+                <!-- 中文意思 + 口语使用贴士 -->
+                <div class="spk-meaning-box" id="speakingMeaningBox" onclick="revealSpeakingCard()">
+                    <div class="spk-meaning-cn" id="speakingMeaningCn">放松下来、卸下疲惫</div>
+                    <div class="spk-nuance-tip" id="speakingNuanceTip">💡 下班放学后放松最地道，直接代替 relax</div>
+                </div>
+
+                <!-- 真实雅思口语例句 -->
+                <div class="spk-example-box" id="speakingExampleBox" onclick="revealSpeakingCard()">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+                        <span style="font-size: 11.5px; font-weight: 800; color: #5eead4;">🗣️ 雅思口语实战例句（可直接套用）：</span>
+                        <button type="button" class="spk-mini-btn" onclick="event.stopPropagation(); playCurrentSpeakingExample(1.0, { isUserGesture: true })">🔊 读例句</button>
+                    </div>
+                    <div class="spk-example-en" id="speakingExampleEn">I usually listen to soft music to wind down after work.</div>
+                    <div class="spk-example-cn" id="speakingExampleCn">下班后我通常会听点轻音乐放松一下。</div>
+                </div>
+
+                <!-- 音频控制区：短语原声 / 慢速跟读 / 完整例句 / 自动连播磨耳 -->
+                <div class="spk-audio-bar">
+                    <button type="button" class="spk-audio-btn primary" onclick="playCurrentSpeakingPhrase(1.0, { isUserGesture: true })">
+                        🔊 读短语 (R)
+                    </button>
+                    <button type="button" class="spk-audio-btn" onclick="playCurrentSpeakingPhrase(0.72, { isUserGesture: true })">
+                        🐢 0.7x 慢读短语 (S)
+                    </button>
+                    <button type="button" class="spk-audio-btn" onclick="playCurrentSpeakingExample(1.0, { isUserGesture: true })">
+                        🗣️ 读例句 (E)
+                    </button>
+                    <button type="button" class="spk-audio-btn" onclick="playCurrentSpeakingExample(0.72, { isUserGesture: true })">
+                        🐢 慢读例句
+                    </button>
+                    <button type="button" class="spk-audio-btn" id="speakingAutoLoopBtn" onclick="toggleSpeakingAutoShadow()">
+                        🎧 自动连播磨耳 (A)
+                    </button>
+                </div>
+
+                <div class="spk-auto-status" id="speakingAutoStatus">
+                    🎧 自动磨耳跟读中：短语 → 跟读停顿 → 例句 → 自动下一条...
+                </div>
+            </div>
+
+            <!-- 底部操作栏（零拼写，只需反馈“会说了”或“再记记”） -->
+            <div class="action-row" style="flex-wrap: wrap;">
+                <button type="button" class="btn btn-quit" id="speakingPrevBtn" style="flex: 0.7;" onclick="prevSpeakingCard()">
+                    ⬅️ 上一条
+                </button>
+                <button type="button" class="btn btn-audio-slow" style="flex: 1.2; border-color: rgba(245, 158, 11, 0.55); color: #fde68a;" onclick="markSpeakingCard(false)">
+                    🔁 还没熟，再记一记
+                </button>
+                <button type="button" class="btn btn-submit" style="flex: 1.5; background: linear-gradient(135deg, #0891b2, #10b981);" onclick="markSpeakingCard(true)">
+                    ✅ 懂了会读，下一条 (Enter)
+                </button>
+            </div>
+
+            <div class="shortcut-tip">
+                快捷键：<span class="kbd">R</span>/<span class="kbd">Space</span> 读短语 &nbsp;|&nbsp; <span class="kbd">E</span> 读例句 &nbsp;|&nbsp; <span class="kbd">S</span> 慢速 &nbsp;|&nbsp; <span class="kbd">Enter</span> 会了下一条 &nbsp;|&nbsp; <span class="kbd">F</span> 收藏 &nbsp;|&nbsp; <span class="kbd">A</span> 自动连播
+            </div>
+        </div>
+
+        <!-- 3. 本局口语听读结算界面 -->
+        <div id="speakingSummaryScreen" style="display: none; text-align: center;">
+            <div style="font-size: 40px; margin-bottom: 6px;" id="speakingSummaryEmoji">🎙️</div>
+            <h2 style="font-size: 22px; font-weight: 900; margin-bottom: 6px; color: #fff;" id="speakingSummaryTitle">本轮磨耳跟读完成！</h2>
+            <p style="font-size: 13.5px; color: var(--text-sub); margin-bottom: 16px;" id="speakingSummarySub"></p>
+
+            <div class="stats-pills" style="justify-content: center; margin-bottom: 14px;" id="speakingSummaryStats"></div>
+
+            <div id="speakingSummaryReviewWrap" style="display: none;">
+                <div style="font-size: 14px; font-weight: 800; color: #fde68a; text-align: left; margin-bottom: 8px;">
+                    🔁 本轮标记“再记一记”的表达（点击喇叭随时重听）：
+                </div>
+                <div class="syn-summary-list" id="speakingSummaryReviewList"></div>
+            </div>
+
+            <div class="action-row" style="justify-content: center; flex-wrap: wrap; margin-top: 14px;">
+                <button type="button" class="btn btn-submit" id="speakingRetryReviewBtn" style="display: none; background: linear-gradient(135deg, #d97706, #ea580c);" onclick="retrySpeakingRoundReview()">
+                    🔁 立即重听没熟的表达
+                </button>
+                <button type="button" class="btn btn-submit" style="background: linear-gradient(135deg, #0891b2, #10b981);" onclick="startSpeakingSession()">
+                    🎲 再听一轮
+                </button>
+                <button type="button" class="btn btn-quit" onclick="returnSpeakingToHome()">
+                    返回主页
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- 手机端使用 & 云端同步设置弹窗 -->
@@ -3457,6 +4055,161 @@
     const SYN538_WORD_TO_IDX = {};
     syn538WordList.forEach((w, idx) => {
         SYN538_WORD_TO_IDX[w.word.toLowerCase()] = idx;
+    });
+
+    // 雅思口语地道表达 & 固定搭配库（8 大必考话题 × 15 条 = 120 条 Band 7.5~8.5 高频表达）
+    const SPEAKING_TOPICS = [
+        { id: 1, icon: '🎭', name: '情绪与压力放松', desc: '解压、情绪状态、调节心情（Part 1/2 最高频）' },
+        { id: 2, icon: '👥', name: '人际关系与性格', desc: '交友、家人、同事、夸人性格必备' },
+        { id: 3, icon: '💼', name: '工作、学习与忙碌', desc: '日程繁忙、学习曲线、职场成长与平衡' },
+        { id: 4, icon: '🎨', name: '兴趣爱好与生活', desc: '业余休闲、生活方式、习惯与热爱' },
+        { id: 5, icon: '🏙️', name: '城市、旅行与居住', desc: '地点描述、景点氛围、通勤与生活成本' },
+        { id: 6, icon: '📱', name: '科技、媒体与现代', desc: '手机网络、社交媒体、AI 与现代趋势' },
+        { id: 7, icon: '💬', name: '万能观点与评价句', desc: 'Part 3 辩证讨论、表达喜恶与总结神句' },
+        { id: 8, icon: '🌟', name: '经历、变化与转折', desc: 'Part 2 讲故事、意外转折与回忆感悟' }
+    ];
+
+    const speakingExprList = [
+        // 1. 情绪与压力放松 (15)
+        { id: 1, topic: 1, type: 'phrasal', word: 'wind down', meaning: '放松下来、卸下疲惫', nuance: '下班放学后放松最地道，直接代替 relax', example: 'I usually listen to soft music to wind down after work.', exampleCn: '下班后我通常会听点轻音乐放松一下。' },
+        { id: 2, topic: 1, type: 'idiom', word: 'blow off steam', meaning: '宣泄压力、发泄情绪', nuance: '形容通过运动、唱歌等方式释放压力', example: 'Going for a run helps me blow off steam after a stressful week.', exampleCn: '压力大的一周后，去跑个步能帮我释放压力。' },
+        { id: 3, topic: 1, type: 'phrasal', word: 'burnt out', meaning: '精疲力竭、身心俱疲', nuance: '比 very tired 高级得多，工作学习高频', example: 'I felt completely burnt out after working overtime for a month.', exampleCn: '连续加班一个月后，我觉得彻底精疲力竭了。' },
+        { id: 4, topic: 1, type: 'idiom', word: 'a breath of fresh air', meaning: '令人耳目一新的人或事', nuance: '夸新环境、新朋友或新变化非常好用', example: 'Moving to a quieter town was a breath of fresh air for me.', exampleCn: '搬到一个更安静的小镇让我感觉耳目一新。' },
+        { id: 5, topic: 1, type: 'collocation', word: 'clear my head', meaning: '理清思绪、让头脑清醒', nuance: '散步、独处、户外类题目百搭搭配', example: 'I like taking a short walk in the park to clear my head.', exampleCn: '我喜欢去公园散散步，让头脑清醒一下。' },
+        { id: 6, topic: 1, type: 'collocation', word: 'lift my spirits', meaning: '让心情变好、振奋精神', nuance: '代替 make me happy，非常自然加分', example: 'A good cup of coffee always lifts my spirits on rainy mornings.', exampleCn: '下雨天的早晨，一杯好咖啡总能让我心情变好。' },
+        { id: 7, topic: 1, type: 'collocation', word: 'under a lot of pressure', meaning: '承受很大压力', nuance: '讨论学业、职场、年轻人生活必用', example: 'Young people today are under a lot of pressure to succeed.', exampleCn: '现在的年轻人为了成功承受着很大压力。' },
+        { id: 8, topic: 1, type: 'idiom', word: 'on edge', meaning: '紧张不安、坐立难安', nuance: '形容考前、面试前或等待结果时的紧绷感', example: 'I always feel a bit on edge right before an important exam.', exampleCn: '重要考试前我总会觉得有点紧张不安。' },
+        { id: 9, topic: 1, type: 'collocation', word: 'get overwhelmed', meaning: '不知所措、被压得喘不过气', nuance: '形容任务太多或信息过载时的崩溃感', example: 'It is easy to get overwhelmed when you have too many deadlines.', exampleCn: '截止日期太多的时候，人很容易被压得喘不过气。' },
+        { id: 10, topic: 1, type: 'idiom', word: 'put my feet up', meaning: '歇歇脚、舒舒服服休息', nuance: '极其地道的英澳日常口语表达', example: 'On Sunday afternoons, I just love to put my feet up and read.', exampleCn: '周日下午我就喜欢舒舒服服地歇着看看书。' },
+        { id: 11, topic: 1, type: 'idiom', word: 'take a load off my mind', meaning: '如释重负、卸下心头大石', nuance: '解决难题或考完试后的爽快感', example: 'Finishing that huge project really took a load off my mind.', exampleCn: '完成那个大项目真的让我如释重负。' },
+        { id: 12, topic: 1, type: 'collocation', word: 'in a good mood', meaning: '心情很好', nuance: '高频自然搭配，反义是 in a bad mood', example: 'Sunny weather instantly puts me in a good mood.', exampleCn: '晴朗的天气瞬间就能让我心情大好。' },
+        { id: 13, topic: 1, type: 'phrasal', word: 'stress me out', meaning: '让我焦虑、让我压力山大', nuance: '口语高频短语动词，比 make me stressed 更活', example: 'Being stuck in heavy traffic really stresses me out.', exampleCn: '堵在车流里真的让我特别焦虑。' },
+        { id: 14, topic: 1, type: 'phrasal', word: 'chill out', meaning: '放松一下、悠闲地待着', nuance: 'Part 1 聊周末、朋友聚会超自然', example: 'We usually just grab some snacks and chill out at home.', exampleCn: '我们平时就买点零食在家放松一下。' },
+        { id: 15, topic: 1, type: 'idiom', word: 'recharge my batteries', meaning: '充充电、恢复精力', nuance: '休假、周末、睡眠话题的万金油', example: 'I need a quiet weekend by myself to recharge my batteries.', exampleCn: '我需要一个安静独处的周末来恢复精力。' },
+
+        // 2. 人际关系与性格 (15)
+        { id: 16, topic: 2, type: 'idiom', word: 'hit it off', meaning: '一见如故、特别投缘', nuance: '聊怎么认识好朋友的 Part 2 必杀技', example: 'We met at university and hit it off right away.', exampleCn: '我们在大学认识，当时就一见如故。' },
+        { id: 17, topic: 2, type: 'idiom', word: 'on the same page', meaning: '想法一致、达成共识', nuance: '聊朋友、同事、家人默契时超好用', example: 'My partner and I are usually on the same page about money.', exampleCn: '我和伴侣在金钱观上通常都很一致。' },
+        { id: 18, topic: 2, type: 'idiom', word: 'down to earth', meaning: '接地气、务实随和', nuance: '夸人物性格（名人、朋友、长辈）满分词', example: 'Even though he is very successful, he is still really down to earth.', exampleCn: '尽管他很成功，但为人依然非常接地气。' },
+        { id: 19, topic: 2, type: 'collocation', word: 'a people person', meaning: '擅长交际的人、社牛', nuance: '形容外向爱社交，比 outgoing 更地道', example: 'I am not really a people person, so I prefer small gatherings.', exampleCn: '我不算特别社牛，所以我更喜欢小范围聚会。' },
+        { id: 20, topic: 2, type: 'collocation', word: 'keep in touch', meaning: '保持联系', nuance: '聊老朋友、异地亲友高频搭配', example: 'Social media makes it much easier to keep in touch with old friends.', exampleCn: '社交媒体让和老朋友保持联系容易多了。' },
+        { id: 21, topic: 2, type: 'phrasal', word: 'grow apart', meaning: '渐行渐远、关系疏远', nuance: '聊童年玩伴或人际变化非常真实', example: 'We used to be super close, but we gradually grew apart after school.', exampleCn: '我们以前特别亲近，但毕业后就慢慢疏远了。' },
+        { id: 22, topic: 2, type: 'phrasal', word: 'look up to', meaning: '敬佩、把……当榜样', nuance: '聊敬佩的人、父母、老师必用短语动词', example: 'I have always looked up to my grandfather for his patience.', exampleCn: '我一直都很敬佩我爷爷的耐心。' },
+        { id: 23, topic: 2, type: 'idiom', word: 'have a soft spot for', meaning: '对……情有独钟、偏爱', nuance: '聊宠物、食物、某类人或老物件超可爱', example: 'I have always had a soft spot for stray cats in my neighbourhood.', exampleCn: '我一直对小区里的流浪猫情有独钟。' },
+        { id: 24, topic: 2, type: 'collocation', word: 'easy-going', meaning: '随和的、好相处的', nuance: '形容朋友或室友性格的经典地道词', example: 'My roommate is super easy-going, so we never argue about chores.', exampleCn: '我室友特别随和，所以我们从不为了家务吵架。' },
+        { id: 25, topic: 2, type: 'idiom', word: 'speak my mind', meaning: '畅所欲言、直抒己见', nuance: '形容诚实直率或和挚友无话不谈', example: 'With close friends, I feel comfortable enough to speak my mind.', exampleCn: '和亲密的朋友在一起，我可以放心大胆地直抒己见。' },
+        { id: 26, topic: 2, type: 'idiom', word: 'get along like a house on fire', meaning: '处得火热、一拍即合', nuance: '极地道的英澳习语，形容两人迅速打成一片', example: 'My sister and my best friend got along like a house on fire.', exampleCn: '我姐姐和我最好的朋友一见面就打得火热。' },
+        { id: 27, topic: 2, type: 'idiom', word: 'bend over backwards', meaning: '竭尽全力、不遗余力帮忙', nuance: '形容某人特别热心、极其乐于助人', example: 'Our host bent over backwards to make us feel welcome.', exampleCn: '主人竭尽全力让我们有宾至如归的感觉。' },
+        { id: 28, topic: 2, type: 'collocation', word: 'have a lot in common', meaning: '有很多共同点', nuance: '解释为什么成为朋友的必备搭配', example: 'We became friends quickly because we have a lot in common.', exampleCn: '我们很快成了朋友，因为我们有很多共同点。' },
+        { id: 29, topic: 2, type: 'idiom', word: 'have my back', meaning: '背后撑我、力挺我', nuance: '形容真正靠得住的朋友或家人', example: 'No matter what happens, I know my family will always have my back.', exampleCn: '不管发生什么，我知道家人永远都会力挺我。' },
+        { id: 30, topic: 2, type: 'idiom', word: 'a shoulder to cry on', meaning: '可以依靠倾诉的人', nuance: '聊挚友价值或情感支持的高分表达', example: 'A true friend is always there to offer a shoulder to cry on.', exampleCn: '真正的朋友总会在你难过时给你依靠。' },
+
+        // 3. 工作、学习与忙碌 (15)
+        { id: 31, topic: 3, type: 'collocation', word: 'a hectic schedule', meaning: '排得满满的日程、忙得不可开交', nuance: '代替 very busy，工作学习话题王牌搭配', example: 'With such a hectic schedule, I barely have time to cook.', exampleCn: '日程排得这么满，我几乎没时间做饭。' },
+        { id: 32, topic: 3, type: 'collocation', word: 'strike a balance', meaning: '找到平衡点', nuance: '聊工作生活平衡、学习娱乐平衡必用', example: 'It is tough to strike a balance between work and personal life.', exampleCn: '在工作和个人生活之间找到平衡很难。' },
+        { id: 33, topic: 3, type: 'idiom', word: 'a steep learning curve', meaning: '陡峭的学习曲线、上手很难', nuance: '聊学新技能、新工作、学语言超地道', example: 'Learning to drive had a really steep learning curve for me.', exampleCn: '学开车对我来说一开始上手特别难。' },
+        { id: 34, topic: 3, type: 'idiom', word: 'get the hang of', meaning: '摸清门道、掌握窍门', nuance: '形容“练了一阵终于上手了”，超自然', example: 'It looked tricky at first, but I soon got the hang of it.', exampleCn: '一开始看着挺难的，但我很快就摸清门道了。' },
+        { id: 35, topic: 3, type: 'idiom', word: 'pull an all-nighter', meaning: '熬通宵（赶作业/赶项目）', nuance: '大学生和上班族最常用的真实口语', example: 'I had to pull an all-nighter to finish my final assignment.', exampleCn: '为了赶完期末作业，我不得不熬了个通宵。' },
+        { id: 36, topic: 3, type: 'idiom', word: 'call it a day', meaning: '今天到此为止、收工', nuance: '形容决定结束当天的工作或学习', example: 'By eight o clock, I was exhausted and decided to call it a day.', exampleCn: '到八点钟我已经筋疲力尽，决定收工了。' },
+        { id: 37, topic: 3, type: 'idiom', word: 'stay on top of things', meaning: '把事情掌控好、有条不紊', nuance: '聊时间管理、工作习惯非常出彩', example: 'I use a calendar app every day to stay on top of things.', exampleCn: '我每天都用日历软件把事情安排得有条不紊。' },
+        { id: 38, topic: 3, type: 'collocation', word: 'climb the career ladder', meaning: '在职场上步步高升', nuance: '聊职业规划、野心、晋升的经典搭配', example: 'Many graduates move to big cities to climb the career ladder.', exampleCn: '很多毕业生去大城市是为了在职场上步步高升。' },
+        { id: 39, topic: 3, type: 'idiom', word: 'make ends meet', meaning: '勉强维持生计、收支平衡', nuance: '聊物价、生活成本、兼职的 Part 3 金句', example: 'Some students take part-time jobs just to make ends meet.', exampleCn: '有些学生做兼职只是为了维持收支平衡。' },
+        { id: 40, topic: 3, type: 'phrasal', word: 'pay off', meaning: '得到回报、没有白费', nuance: '聊努力最终成功，简洁有力', example: 'All those months of daily practice finally paid off.', exampleCn: '那几个月的每日练习终于得到了回报。' },
+        { id: 41, topic: 3, type: 'phrasal', word: 'put off', meaning: '推迟、拖延', nuance: '聊拖延症、改期，比 postpone 更口语', example: 'I tend to put off boring tasks until the very last minute.', exampleCn: '我总喜欢把无聊的任务拖到最后一刻。' },
+        { id: 42, topic: 3, type: 'phrasal', word: 'fall behind', meaning: '落后、跟不上进度', nuance: '聊学业、行业变化、工作进度高频短语', example: 'If you miss a week of classes, it is easy to fall behind.', exampleCn: '要是落下一周的课，很容易就跟不上进度了。' },
+        { id: 43, topic: 3, type: 'collocation', word: 'juggle work and life', meaning: '同时兼顾工作和生活', nuance: 'juggle 一词极传神，像杂耍一样同时应付多件事', example: 'Working parents have to juggle work and family responsibilities.', exampleCn: '职场父母不得不兼顾工作和家庭责任。' },
+        { id: 44, topic: 3, type: 'collocation', word: 'a nine-to-five job', meaning: '朝九晚五的工作', nuance: '聊理想工作、自由职业对比必用', example: 'A stable nine-to-five job gives people more predictable free time.', exampleCn: '稳定的朝九晚五工作能让人的业余时间更有规律。' },
+        { id: 45, topic: 3, type: 'collocation', word: 'hands-on experience', meaning: '亲身实践经验', nuance: '聊实习、技能学习、教育话题超加分', example: 'Internships give students valuable hands-on experience.', exampleCn: '实习能给学生带来宝贵的实践经验。' },
+
+        // 4. 兴趣爱好与生活方式 (15)
+        { id: 46, topic: 4, type: 'phrasal', word: 'get into', meaning: '开始喜欢上、迷上', nuance: '代替 become interested in，口语高频之王', example: 'I recently got into photography and bought my first camera.', exampleCn: '我最近迷上了摄影，还买了人生第一台相机。' },
+        { id: 47, topic: 4, type: 'collocation', word: 'pick up a hobby', meaning: '培养/学起一项新爱好', nuance: '比 start a new hobby 地道得多', example: 'During the holidays, I decided to pick up cooking as a hobby.', exampleCn: '假期里我决定把做饭当成一项新爱好来学。' },
+        { id: 48, topic: 4, type: 'idiom', word: 'a couch potato', meaning: '沙发土豆、整天宅着看电视的人', nuance: '聊运动、休闲习惯时幽默又地道', example: 'I used to be a couch potato, but now I hit the gym regularly.', exampleCn: '我以前是个宅家沙发土豆，但现在会定期去健身。' },
+        { id: 49, topic: 4, type: 'collocation', word: 'binge-watch', meaning: '一口气刷剧、连看好多集', nuance: '极其现代自然的日常口语高频词', example: 'On rainy weekends, I sometimes binge-watch a whole drama series.', exampleCn: '下雨的周末，我有时候会一口气刷完整部剧。' },
+        { id: 50, topic: 4, type: 'idiom', word: 'a creature of habit', meaning: '循规蹈矩的人、习惯成自然的人', nuance: '聊日常作息、饮食、生活方式绝佳表达', example: 'I am a creature of habit, so I drink the same coffee every morning.', exampleCn: '我是个很习惯固定模式的人，每天早上都喝同款咖啡。' },
+        { id: 51, topic: 4, type: 'collocation', word: 'broaden my horizons', meaning: '开阔眼界、增长见识', nuance: '聊旅行、读书、学外语的经典加分搭配', example: 'Reading non-fiction books really helps broaden my horizons.', exampleCn: '读非虚构类书籍真的能帮我开阔眼界。' },
+        { id: 52, topic: 4, type: 'idiom', word: 'be hooked on', meaning: '对……上瘾、欲罢不能', nuance: '聊追剧、游戏、咖啡、短视频超传神', example: 'Once I started playing that puzzle game, I was hooked on it.', exampleCn: '一开始玩那个解谜游戏，我就彻底上瘾了。' },
+        { id: 53, topic: 4, type: 'collocation', word: 'pass the time', meaning: '打发时间', nuance: '聊通勤、等车、排队干嘛用', example: 'I usually listen to podcasts on the train to pass the time.', exampleCn: '坐火车时我通常会听播客打发时间。' },
+        { id: 54, topic: 4, type: 'collocation', word: 'treat myself', meaning: '犒劳自己一下', nuance: '聊购物、吃甜品、发工资或考完试超自然', example: 'After a tough exam, I like to treat myself to a nice meal.', exampleCn: '考完一场难考的试后，我喜欢吃顿大餐犒劳自己。' },
+        { id: 55, topic: 4, type: 'phrasal', word: 'switch off', meaning: '放空大脑、彻底断电休息', nuance: '英澳极高频表达，形容下班不再想工作', example: 'Listening to nature sounds helps me switch off before bed.', exampleCn: '睡前听大自然的声音能帮我彻底放空大脑。' },
+        { id: 56, topic: 4, type: 'idiom', word: 'have a knack for', meaning: '对……有天赋/有一手', nuance: '代替 be good at，考官听了眼前一亮', example: 'My mum has a real knack for turning simple ingredients into great meals.', exampleCn: '我妈妈特别有本事，能把普通食材做成美味佳肴。' },
+        { id: 57, topic: 4, type: 'idiom', word: 'out and about', meaning: '外出走动、到处逛逛', nuance: '聊周末活动、好天气、户外爱好', example: 'When the weather warms up, I love being out and about with friends.', exampleCn: '天气暖和起来的时候，我喜欢和朋友出去到处逛逛。' },
+        { id: 58, topic: 4, type: 'collocation', word: 'stay active', meaning: '保持活力、坚持运动', nuance: '聊健康生活、老年人、运动话题万能搭配', example: 'Cycling to work is an easy way for me to stay active.', exampleCn: '骑车上班是我保持日常运动的一个简单方式。' },
+        { id: 59, topic: 4, type: 'idiom', word: 'live in the moment', meaning: '活在当下、享受此刻', nuance: '聊旅行拍照、慢生活、心理健康超加分', example: 'Instead of taking photos all day, I try to live in the moment.', exampleCn: '与其整天拍照，我更试着去享受当下。' },
+        { id: 60, topic: 4, type: 'phrasal', word: 'hang out', meaning: '一起玩、消磨时光', nuance: 'Part 1 聊朋友聚会最自然的短语动词', example: 'We usually hang out at a cosy cafe near the station.', exampleCn: '我们平时常在车站附近一家温馨的咖啡馆聚聚。' },
+
+        // 5. 城市、旅行与居住环境 (15)
+        { id: 61, topic: 5, type: 'idiom', word: 'off the beaten track', meaning: '远离喧嚣、小众冷门的（地方）', nuance: '旅游/地点类 Part 2 必杀级地道表达', example: 'I prefer exploring small villages that are off the beaten track.', exampleCn: '我更喜欢去探索那些远离热门景区的小众村落。' },
+        { id: 62, topic: 5, type: 'idiom', word: 'hustle and bustle', meaning: '熙熙攘攘、车水马龙的喧嚣', nuance: '对比大城市与乡村生活最经典搭配', example: 'Sometimes I need a break from the hustle and bustle of city life.', exampleCn: '有时候我需要暂时逃离城市生活的喧嚣。' },
+        { id: 63, topic: 5, type: 'idiom', word: 'a hidden gem', meaning: '宝藏小众地、鲜为人知的好地方', nuance: '夸小众餐厅、咖啡馆、公园、景点满分', example: 'There is a tiny bookshop near my house that is a real hidden gem.', exampleCn: '我家附近有家小书店，真是个宝藏好去处。' },
+        { id: 64, topic: 5, type: 'idiom', word: "a stone's throw from", meaning: '离……咫尺之遥、仅几步之遥', nuance: '代替 very close to，描述住处/地点绝佳', example: "My apartment is just a stone's throw from the local park.", exampleCn: '我的公寓离附近的公园只有几步之遥。' },
+        { id: 65, topic: 5, type: 'collocation', word: 'soak up the atmosphere', meaning: '沉浸式感受当地氛围', nuance: '描述逛夜市、老街、音乐会、咖啡馆超有画面感', example: 'I love sitting at an outdoor cafe just to soak up the atmosphere.', exampleCn: '我喜欢坐在露天咖啡馆里，纯粹感受一下氛围。' },
+        { id: 66, topic: 5, type: 'idiom', word: 'get away from it all', meaning: '彻底逃离日常琐事、去散心', nuance: '聊度假、露营、海边旅行非常地道', example: 'Every summer, we drive to the coast to get away from it all.', exampleCn: '每年夏天我们都会开车去海边彻底放松散心。' },
+        { id: 67, topic: 5, type: 'idiom', word: 'packed like sardines', meaning: '挤得像沙丁鱼罐头一样', nuance: '形容早晚高峰地铁或热门景点极度拥挤', example: 'During rush hour, commuters on the train are packed like sardines.', exampleCn: '早晚高峰时，火车上的通勤族挤得像沙丁鱼罐头。' },
+        { id: 68, topic: 5, type: 'collocation', word: 'cost of living', meaning: '生活成本', nuance: 'Part 3 聊大城市、租房、经济必用搭配', example: 'The cost of living in major cities has risen sharply recently.', exampleCn: '最近大城市的生活成本大幅上涨。' },
+        { id: 69, topic: 5, type: 'collocation', word: 'on a tight budget', meaning: '预算紧张、手头紧', nuance: '聊穷游、学生消费、买东西超实用', example: 'As a student, I always had to travel on a tight budget.', exampleCn: '当学生的时候，我每次旅行都得精打细算。' },
+        { id: 70, topic: 5, type: 'collocation', word: 'travel light', meaning: '轻装出行', nuance: '旅游、打包行李话题极其地道的搭配', example: 'I always try to travel light so I do not carry heavy bags.', exampleCn: '我总是尽量轻装出行，这样就不用拎沉重的行李。' },
+        { id: 71, topic: 5, type: 'idiom', word: 'feel right at home', meaning: '感到宾至如归、像在家一样自在', nuance: '描述民宿、新城市或朋友家超温暖', example: 'The locals were so friendly that we felt right at home.', exampleCn: '当地人特别友善，让我们感觉像在自己家一样自在。' },
+        { id: 72, topic: 5, type: 'collocation', word: 'breathtaking view', meaning: '令人叹为观止的美景', nuance: '代替 very beautiful view，风景类必用', example: 'From the top of the hill, we had a breathtaking view of the sea.', exampleCn: '从山顶望去，海景美得令人叹为观止。' },
+        { id: 73, topic: 5, type: 'collocation', word: 'well-connected', meaning: '交通四通八达的', nuance: '夸居住地交通便利的高级精准词', example: 'I live in a quiet suburb, but it is well-connected by train.', exampleCn: '我住在一个安静的郊区，但坐火车去哪都很方便。' },
+        { id: 74, topic: 5, type: 'idiom', word: 'home away from home', meaning: '第二故乡、像家一样的去处', nuance: '形容常去的咖啡馆、留学的城市或常住的地方', example: 'That little local library feels like a home away from home.', exampleCn: '那家小小的社区图书馆就像我的第二个家。' },
+        { id: 75, topic: 5, type: 'collocation', word: 'rush hour', meaning: '交通高峰期', nuance: '通勤、城市交通话题必备自然搭配', example: 'I try to leave early to avoid driving during rush hour.', exampleCn: '我尽量早点出门，避开高峰期开车。' },
+
+        // 6. 科技、媒体与现代生活 (15)
+        { id: 76, topic: 6, type: 'idiom', word: 'glued to my screen', meaning: '眼睛黏在屏幕上、一直刷手机', nuance: '形容手机重度依赖，极度传神', example: 'Nowadays, almost everyone on the bus is glued to their screen.', exampleCn: '现在公交车上几乎每个人的眼睛都黏在手机屏幕上。' },
+        { id: 77, topic: 6, type: 'idiom', word: 'a double-edged sword', meaning: '双刃剑', nuance: 'Part 3 讨论 AI、社交媒体、科技利弊的经典表达', example: 'Social media is a double-edged sword with both benefits and risks.', exampleCn: '社交媒体是把双刃剑，既带来便利也有风险。' },
+        { id: 78, topic: 6, type: 'idiom', word: 'at my fingertips', meaning: '触手可及、随时可得', nuance: '形容互联网让海量信息一搜就有', example: 'Thanks to smartphones, almost any information is at our fingertips.', exampleCn: '多亏了智能手机，几乎任何信息都触手可及。' },
+        { id: 79, topic: 6, type: 'idiom', word: 'stay in the loop', meaning: '紧跟动态、不脱节', nuance: '聊看新闻、社交群、跟进项目超地道', example: 'I check the news every morning just to stay in the loop.', exampleCn: '我每天早上都会看新闻，好让自己不跟社会脱节。' },
+        { id: 80, topic: 6, type: 'collocation', word: 'go viral', meaning: '在网上疯传、一夜爆红', nuance: '聊短视频、网红、广告、热点事件必用', example: 'A funny video of a dancing dog went viral overnight.', exampleCn: '一段小狗跳舞的搞笑视频一夜之间在网上爆火。' },
+        { id: 81, topic: 6, type: 'idiom', word: 'a game-changer', meaning: '颠覆性变革、改变局面的事物', nuance: '评价 AI、智能手机、远程办公等满分词', example: 'Remote working has been a real game-changer for many families.', exampleCn: '远程办公对很多家庭来说真是一项颠覆性的改变。' },
+        { id: 82, topic: 6, type: 'phrasal', word: 'cut down on', meaning: '减少、削减（用量/时间）', nuance: '聊戒糖、少刷手机、省钱极其高频', example: 'I am trying to cut down on my screen time before sleep.', exampleCn: '我正在努力减少睡前看屏幕的时间。' },
+        { id: 83, topic: 6, type: 'collocation', word: 'tech-savvy', meaning: '精通科技的、懂数码产品的', nuance: '对比年轻人和长辈用电子设备时超精准', example: 'Even my grandmother is pretty tech-savvy and uses video calls daily.', exampleCn: '连我奶奶都很懂数码产品，每天都在用视频通话。' },
+        { id: 84, topic: 6, type: 'idiom', word: 'keep up with the times', meaning: '与时俱进、跟上时代步伐', nuance: '聊终身学习、科技更新、传统行业转型', example: 'Businesses have to keep up with the times to stay competitive.', exampleCn: '企业必须与时俱进才能保持竞争力。' },
+        { id: 85, topic: 6, type: 'collocation', word: 'word of mouth', meaning: '口碑传播、口口相传', nuance: '聊餐厅推荐、买东西、广告信任度必用', example: 'I trust recommendations through word of mouth more than ads.', exampleCn: '比起广告，我更相信口碑推荐。' },
+        { id: 86, topic: 6, type: 'collocation', word: 'information overload', meaning: '信息过载', nuance: '聊新闻焦虑、短视频时代的高频现代搭配', example: 'Scrolling through feeds all day can cause information overload.', exampleCn: '整天刷推送很容易让人产生信息过载的感觉。' },
+        { id: 87, topic: 6, type: 'collocation', word: 'a digital detox', meaning: '数字排毒（暂时远离手机网络）', nuance: '极其时尚地道，聊减压和健康生活加分', example: 'I did a digital detox last weekend and felt much calmer.', exampleCn: '上周末我搞了一次“数字排毒”，感觉平静多了。' },
+        { id: 88, topic: 6, type: 'idiom', word: 'lose track of time', meaning: '忘记时间、不知不觉过了很久', nuance: '刷手机、看书、和朋友聊天太投入时必用', example: 'When I watch short videos, I completely lose track of time.', exampleCn: '一刷短视频，我就完全忘记时间了。' },
+        { id: 89, topic: 6, type: 'idiom', word: 'bridge the gap', meaning: '弥合鸿沟、拉近距离', nuance: '聊代沟、文化交流、科技连接人群', example: 'Video calls help bridge the gap between families living abroad.', exampleCn: '视频通话有助于拉近身处海外的家人之间的距离。' },
+        { id: 90, topic: 6, type: 'collocation', word: 'scroll mindlessly', meaning: '无意识地瞎刷（手机）', nuance: '形容睡前漫无目的刷手机，超级真实', example: 'I often catch myself scrolling mindlessly on my phone at night.', exampleCn: '我经常发现自己晚上在无意识地瞎刷手机。' },
+
+        // 7. 万能观点与评价加分句 (15)
+        { id: 91, topic: 7, type: 'idiom', word: 'in the long run', meaning: '从长远来看', nuance: 'Part 3 分析利弊、投资、学习习惯必备', example: 'Eating well takes effort, but it pays off in the long run.', exampleCn: '吃得健康需要花心思，但从长远来看绝对值得。' },
+        { id: 92, topic: 7, type: 'idiom', word: 'a mixed bag', meaning: '好坏参半、喜忧参半', nuance: '评价一件事既有优点又有缺点，极其地道', example: 'Living in a big city is a mixed bag of convenience and stress.', exampleCn: '住在大城市好坏参半，既有便利也有压力。' },
+        { id: 93, topic: 7, type: 'collocation', word: 'the pros and cons', meaning: '利与弊、优缺点', nuance: '客观讨论任何社会话题的黄金搭配', example: 'You have to weigh up the pros and cons before making a big move.', exampleCn: '做重大决定前你得权衡利弊。' },
+        { id: 94, topic: 7, type: 'idiom', word: 'at the end of the day', meaning: '说到底、归根结底', nuance: '总结观点的最自然口语衔接语', example: 'At the end of the day, health matters much more than money.', exampleCn: '说到底，健康比金钱重要得多。' },
+        { id: 95, topic: 7, type: 'idiom', word: 'not my cup of tea', meaning: '不是我的菜、我不太感兴趣', nuance: '委婉礼貌地说“我不喜欢”的满分英式表达', example: 'Horror movies are just not my cup of tea.', exampleCn: '恐怖片真的不是我的菜。' },
+        { id: 96, topic: 7, type: 'collocation', word: 'a big fan of', meaning: '非常喜欢、是……的忠实粉丝', nuance: '代替 I really like，自然百搭', example: 'I am a big fan of live music, especially outdoor concerts.', exampleCn: '我特别喜欢现场音乐，尤其是户外音乐会。' },
+        { id: 97, topic: 7, type: 'collocation', word: 'play a huge role in', meaning: '在……中起着巨大作用', nuance: 'Part 3 讨论教育、科技、家庭影响必用', example: 'Good teachers play a huge role in building student confidence.', exampleCn: '好老师在建立学生自信心方面起着巨大作用。' },
+        { id: 98, topic: 7, type: 'collocation', word: 'make a huge difference', meaning: '带来巨大改变、起到很大作用', nuance: '代替 be very helpful 或 very important', example: 'Even small daily habits can make a huge difference over time.', exampleCn: '哪怕是很小的日常习惯，日积月累也能带来巨大改变。' },
+        { id: 99, topic: 7, type: 'idiom', word: 'the bottom line is', meaning: '最关键的是、核心在于', nuance: '切中要害亮明观点的利器', example: 'The bottom line is that people need affordable housing.', exampleCn: '最核心的问题在于，人们需要负担得起的住房。' },
+        { id: 100, topic: 7, type: 'collocation', word: 'worth the effort', meaning: '值得花精力、付出是值得的', nuance: '总结学习、旅行、坚持某事的绝佳收尾', example: 'Learning a new language is hard, but it is worth the effort.', exampleCn: '学一门新语言很难，但绝对值得付出努力。' },
+        { id: 101, topic: 7, type: 'idiom', word: 'second to none', meaning: '首屈一指、无人能敌', nuance: '夸食物、服务、风景或技术顶尖', example: 'The street food in my hometown is honestly second to none.', exampleCn: '我家乡的街头小吃说实话真是首屈一指。' },
+        { id: 102, topic: 7, type: 'collocation', word: 'a bit overrated', meaning: '有点被高估了、名过其实', nuance: '聊网红景点、热门餐厅时展示独立思考', example: 'That famous spot was nice, though I found it a bit overrated.', exampleCn: '那个著名景点还行，不过我觉得有点被吹过头了。' },
+        { id: 103, topic: 7, type: 'collocation', word: 'to be honest', meaning: '说实话、老实讲', nuance: '极高频口语自然填充语，拉近考官距离', example: 'To be honest, I rarely watch traditional television anymore.', exampleCn: '说实话，我现在很少再看传统电视了。' },
+        { id: 104, topic: 7, type: 'collocation', word: 'it depends on', meaning: '这得看……情况而定', nuance: 'Part 3 避免一刀切、展现辩证思维的万能开头', example: 'It really depends on your personality and your budget.', exampleCn: '这其实很取决于你的性格和预算。' },
+        { id: 105, topic: 7, type: 'idiom', word: 'worth every penny', meaning: '物超所值、每一分钱都花得值', nuance: '聊买过的好物、旅行、演唱会超地道', example: 'The tickets were pricey, but the show was worth every penny.', exampleCn: '门票挺贵的，但那场演出绝对物超所值。' },
+
+        // 8. 经历、变化与转折 (15)
+        { id: 106, topic: 8, type: 'idiom', word: 'out of the blue', meaning: '出乎意料地、突然之间', nuance: '讲故事（偶遇、意外消息、突发事件）极佳', example: 'An old school friend texted me out of the blue last week.', exampleCn: '上周一位老同学突然给我发了条消息。' },
+        { id: 107, topic: 8, type: 'idiom', word: 'once in a lifetime', meaning: '一生一次的、千载难逢的', nuance: '形容难忘经历、特殊旅行或重大机会', example: 'Seeing the northern lights was a once in a lifetime experience.', exampleCn: '看到极光真的是一次一生难忘的经历。' },
+        { id: 108, topic: 8, type: 'collocation', word: 'a turning point', meaning: '转折点', nuance: '聊人生重要决定、成长经历的高分搭配', example: 'Studying abroad was a major turning point in my life.', exampleCn: '出国留学是我人生中的一个重要转折点。' },
+        { id: 109, topic: 8, type: 'idiom', word: 'step out of my comfort zone', meaning: '走出舒适圈', nuance: '聊挑战自我、尝试新事物、个人成长必用', example: 'Public speaking forced me to step out of my comfort zone.', exampleCn: '公开演讲逼着我走出了自己的舒适圈。' },
+        { id: 110, topic: 8, type: 'idiom', word: 'a blessing in disguise', meaning: '因祸得福、塞翁失马', nuance: '讲起初看似糟糕但结果变好的故事，考官超爱', example: 'Missing that flight turned out to be a blessing in disguise.', exampleCn: '错过那班飞机结果反倒成了因祸得福。' },
+        { id: 111, topic: 8, type: 'idiom', word: 'stick in my mind', meaning: '让我印象深刻、久久难忘', nuance: '代替 I remember it clearly，Part 2 收尾神器', example: 'The kindness of that stranger still sticks in my mind today.', exampleCn: '那个陌生人的善意直到今天我依然记忆犹新。' },
+        { id: 112, topic: 8, type: 'idiom', word: 'ring a bell', meaning: '听起来耳熟', nuance: '聊记忆、名字、老歌、历史人物超自然', example: 'His name rings a bell, though I forget where we met.', exampleCn: '他的名字听着挺耳熟的，不过我忘了在哪见过。' },
+        { id: 113, topic: 8, type: 'idiom', word: 'learn the hard way', meaning: '吃一堑长一智、通过教训学到', nuance: '讲自己犯错后成长的真实故事', example: 'I learned the hard way that you should always back up files.', exampleCn: '我吃过亏才明白，文件一定要随时备份。' },
+        { id: 114, topic: 8, type: 'idiom', word: 'take it for granted', meaning: '视为理所当然、不懂珍惜', nuance: '聊家人付出、健康、好环境时的深刻表达', example: 'We often take good health for granted until we fall sick.', exampleCn: '我们常常把健康视为理所当然，直到生病才懂得珍惜。' },
+        { id: 115, topic: 8, type: 'idiom', word: 'make up my mind', meaning: '下定决心、拿定主意', nuance: '代替 decide，口语高频必会', example: 'It took me weeks to make up my mind about which course to pick.', exampleCn: '我花了好几周才下定决心选哪门课。' },
+        { id: 116, topic: 8, type: 'idiom', word: 'have second thoughts', meaning: '产生犹豫、打退堂鼓', nuance: '描述做决定过程中的心理纠结，超真实', example: 'At first I wanted to buy it, but then I had second thoughts.', exampleCn: '一开始我想买的，但后来又有点犹豫了。' },
+        { id: 117, topic: 8, type: 'idiom', word: 'come a long way', meaning: '取得长足进步、一路走了很远', nuance: '聊城市发展、科技进步或个人英语进步', example: 'Public transport in my city has come a long way recently.', exampleCn: '近年来我所在城市的公共交通进步神速。' },
+        { id: 118, topic: 8, type: 'phrasal', word: 'look back on', meaning: '回顾、回想起', nuance: '聊童年回忆、过去经历的温暖开头', example: 'When I look back on school days, I mostly remember the laughs.', exampleCn: '回想起学生时代，我印象最深的还是那些欢声笑语。' },
+        { id: 119, topic: 8, type: 'collocation', word: 'trial and error', meaning: '反复摸索、不断试错', nuance: '聊自学技能（做饭、编程、剪辑）非常地道', example: 'I taught myself how to bake mostly through trial and error.', exampleCn: '我自学烘焙主要就是靠不断摸索试错。' },
+        { id: 120, topic: 8, type: 'idiom', word: 'better late than never', meaning: '迟做总比不做好', nuance: '鼓励开始学新东西、改变习惯的经典收尾', example: 'I started learning to swim at twenty, but better late than never.', exampleCn: '我二十岁才开始学游泳，但迟做总比不做好。' }
+    ];
+
+    const SPEAKING_WORD_TO_IDX = {};
+    speakingExprList.forEach((w, idx) => {
+        SPEAKING_WORD_TO_IDX[w.word.toLowerCase()] = idx;
     });
 
     const STORAGE_KEY = 'ielts_807_mastery_v2';
@@ -3563,6 +4316,9 @@
         synMastered: {},
         synMistakes: {},
         synSrs: {},
+        spkMastered: {},
+        spkFavs: {},
+        spkSrs: {},
         bestStreak: 0,
         todayDate: new Date().toDateString(),
         todayCount: 0,
@@ -3626,6 +4382,7 @@
         if (!state.srs || typeof state.srs !== 'object') state.srs = {};
         if (!state.hfSrs || typeof state.hfSrs !== 'object') state.hfSrs = {};
         if (!state.synSrs || typeof state.synSrs !== 'object') state.synSrs = {};
+        if (!state.spkSrs || typeof state.spkSrs !== 'object') state.spkSrs = {};
         let changed = false;
 
         for (const [key, tsVal] of Object.entries(state.mastered || {})) {
@@ -3649,6 +4406,14 @@
                 const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
                 const lDay = getLocalDayNum(ts);
                 state.synSrs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
+                changed = true;
+            }
+        }
+        for (const [key, tsVal] of Object.entries(state.spkMastered || {})) {
+            if (!normalizeSrsRecord(state.spkSrs[key])) {
+                const ts = (typeof tsVal === 'number' && tsVal > 1000000000000) ? tsVal : Date.now();
+                const lDay = getLocalDayNum(ts);
+                state.spkSrs[key] = { s: 1, d: lDay + SRS_INTERVALS_DAYS[0], l: lDay, f: 0, r: 1 };
                 changed = true;
             }
         }
@@ -3975,6 +4740,7 @@
         initTask1Trainer();
         initGrammarTrainer();
         initSyn538Trainer();
+        initSpeakingTrainer();
         initAudioPrefsAndUnlock();
         updateVoiceStatusLabel();
         updateDashboard();
@@ -4349,6 +5115,22 @@
                 synSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
             }
         }
+        const spkmIndices = [];
+        for (const w of Object.keys(state.spkMastered || {})) {
+            if (state.spkMastered[w] && SPEAKING_WORD_TO_IDX[w] !== undefined) spkmIndices.push(SPEAKING_WORD_TO_IDX[w]);
+        }
+        const spkfIndices = [];
+        for (const w of Object.keys(state.spkFavs || {})) {
+            if (state.spkFavs[w] && SPEAKING_WORD_TO_IDX[w] !== undefined) spkfIndices.push(SPEAKING_WORD_TO_IDX[w]);
+        }
+        const spkSrsMap = {};
+        for (const [w, rawRec] of Object.entries(state.spkSrs || {})) {
+            const idx = SPEAKING_WORD_TO_IDX[w];
+            const rec = normalizeSrsRecord(rawRec);
+            if (idx !== undefined && rec) {
+                spkSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
+            }
+        }
         return {
             v: 2,
             t: Date.now(),
@@ -4364,6 +5146,9 @@
             sm: smIndices,
             se: seMap,
             ssrs: synSrsMap,
+            spkm: spkmIndices,
+            spkf: spkfIndices,
+            spksrs: spkSrsMap,
             c: state.calendar || {},
             bs: state.bestStreak || 0,
             ms: state.maxDayStreak || 0
@@ -4382,7 +5167,9 @@
                 (localP.t1m && localP.t1m.length > 0) ||
                 (localP.gm && localP.gm.length > 0) ||
                 (localP.sm && localP.sm.length > 0) ||
-                Object.keys(localP.se || {}).length > 0
+                Object.keys(localP.se || {}).length > 0 ||
+                (localP.spkm && localP.spkm.length > 0) ||
+                (localP.spkf && localP.spkf.length > 0)
             );
         }
         const cloudMSet = new Set(Array.isArray(cloudP.m) ? cloudP.m : []);
@@ -4449,6 +5236,18 @@
         const cloudSynSrs = cloudP.ssrs || {};
         for (const [idxStr, recArr] of Object.entries(localP.ssrs || {})) {
             if (isSrsRecordNewer(recArr, cloudSynSrs[idxStr])) return true;
+        }
+        const cloudSpkmSet = new Set(Array.isArray(cloudP.spkm) ? cloudP.spkm : []);
+        for (const idx of (localP.spkm || [])) {
+            if (!cloudSpkmSet.has(idx)) return true;
+        }
+        const cloudSpkfSet = new Set(Array.isArray(cloudP.spkf) ? cloudP.spkf : []);
+        for (const idx of (localP.spkf || [])) {
+            if (!cloudSpkfSet.has(idx)) return true;
+        }
+        const cloudSpkSrs = cloudP.spksrs || {};
+        for (const [idxStr, recArr] of Object.entries(localP.spksrs || {})) {
+            if (isSrsRecordNewer(recArr, cloudSpkSrs[idxStr])) return true;
         }
         if ((localP.bs || 0) > (cloudP.bs || 0) || (localP.ms || 0) > (cloudP.ms || 0)) return true;
         return false;
@@ -4721,6 +5520,66 @@
             } else if (localRec && cloudRec.f > localRec.f) {
                 localRec.f = cloudRec.f;
                 state.synSrs[key] = localRec;
+                changed = true;
+            }
+        }
+        if (!state.spkMastered) state.spkMastered = {};
+        if (!state.spkFavs) state.spkFavs = {};
+        if (!state.spkSrs) state.spkSrs = {};
+        const cloudSpkSrsObj = (payload.spksrs && typeof payload.spksrs === 'object') ? payload.spksrs : {};
+        if (Array.isArray(payload.spkm)) {
+            payload.spkm.forEach(idx => {
+                const wObj = speakingExprList[idx];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    const localSrs = normalizeSrsRecord(state.spkSrs[key]);
+                    const cloudSrs = normalizeSrsRecord(cloudSpkSrsObj[idx]);
+                    if (localSrs && localSrs.s === 0) {
+                        if (cloudSrs && isSrsRecordNewer(localSrs, cloudSrs)) return;
+                        if (!cloudSrs && localSrs.l >= getLocalDayNum(payload.t || 0)) return;
+                    }
+                    if (!state.spkMastered[key]) {
+                        state.spkMastered[key] = payload.t || Date.now();
+                        changed = true;
+                    }
+                }
+            });
+        }
+        if (Array.isArray(payload.spkf)) {
+            payload.spkf.forEach(idx => {
+                const wObj = speakingExprList[idx];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    if (!state.spkFavs[key]) {
+                        state.spkFavs[key] = payload.t || Date.now();
+                        changed = true;
+                    }
+                }
+            });
+        }
+        for (const [idxStr, rawRec] of Object.entries(cloudSpkSrsObj)) {
+            const wObj = speakingExprList[parseInt(idxStr, 10)];
+            const cloudRec = normalizeSrsRecord(rawRec);
+            if (!wObj || !cloudRec) continue;
+            const key = wObj.word.toLowerCase();
+            const localRec = normalizeSrsRecord(state.spkSrs[key]);
+            if (isSrsRecordNewer(cloudRec, localRec)) {
+                state.spkSrs[key] = {
+                    s: cloudRec.s,
+                    d: cloudRec.d,
+                    l: cloudRec.l,
+                    f: Math.max(localRec ? localRec.f : 0, cloudRec.f),
+                    r: cloudRec.r
+                };
+                if (cloudRec.s >= 1) {
+                    if (!state.spkMastered[key]) state.spkMastered[key] = payload.t || Date.now();
+                } else if (cloudRec.s === 0) {
+                    if (state.spkMastered[key]) delete state.spkMastered[key];
+                }
+                changed = true;
+            } else if (localRec && cloudRec.f > localRec.f) {
+                localRec.f = cloudRec.f;
+                state.spkSrs[key] = localRec;
                 changed = true;
             }
         }
@@ -5212,6 +6071,9 @@
                 if (!state.synMastered) state.synMastered = {};
                 if (!state.synMistakes) state.synMistakes = {};
                 if (!state.synSrs) state.synSrs = {};
+                if (!state.spkMastered) state.spkMastered = {};
+                if (!state.spkFavs) state.spkFavs = {};
+                if (!state.spkSrs) state.spkSrs = {};
                 ensureSrsMigration();
                 if (state.todayDate !== new Date().toDateString()) {
                     state.todayDate = new Date().toDateString();
@@ -5467,7 +6329,7 @@
         const onUserGesture = (ev) => {
             const target = ev && ev.target;
             const isAudioOrStartTrigger = !!(target && target.closest && target.closest(
-                '.btn-start-main, .btn-start-hf, .btn-audio-main, .btn-audio-slow, .audio-unlock-banner'
+                '.btn-start-main, .btn-start-hf, .btn-start-speaking, .btn-audio-main, .btn-audio-slow, .spk-audio-btn, .audio-unlock-banner'
             ));
             unlockAudioFromGesture();
             if (pendingAutoPlay && !isAudioOrStartTrigger) {
@@ -5628,6 +6490,7 @@
         if (typeof renderGrammarSelector === 'function') renderGrammarSelector();
 
         if (typeof updateSyn538Dashboard === 'function') updateSyn538Dashboard();
+        if (typeof updateSpeakingDashboard === 'function') updateSpeakingDashboard();
 
         const rankEl = document.getElementById('rankBadge');
         if (masteredTotal >= 1600) rankEl.innerText = '👑 Lv.6 雅思807战神';
@@ -5758,6 +6621,7 @@
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'block';
         document.getElementById('calendarSection').style.display = 'none';
         document.getElementById('modeTitleBadge').innerText = modeTitle;
@@ -5848,14 +6712,14 @@
     }
 
     function showAudioUnlockBanner() {
-        ['audioUnlockBanner', 'hfAudioUnlockBanner'].forEach(id => {
+        ['audioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'inline-block';
         });
     }
 
     function hideAudioUnlockBanner() {
-        ['audioUnlockBanner', 'hfAudioUnlockBanner'].forEach(id => {
+        ['audioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'none';
         });
@@ -5867,12 +6731,13 @@
         pendingAutoPlay = null;
         hideAudioUnlockBanner();
         if (item && item.word) {
-            playWordAudio(item.word, item.rate || 0.9, { isUserGesture: true });
+            playWordAudio(item.word, item.rate || 0.9, { isUserGesture: true, dictType: item.dictType || 1 });
             return;
         }
         const mode = document.body.dataset.activeMode;
         if (mode === '1820') playCurrentAudio(0.9, { isUserGesture: true });
         else if (mode === 'hf') playHfCurrentAudio(0.9, { isUserGesture: true });
+        else if (mode === 'speaking' && typeof playCurrentSpeakingPhrase === 'function') playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
     }
 
     function buildDictAudioUrl(word, type = 1) {
@@ -5940,7 +6805,13 @@
     }
 
     function stopAllAudio(invalidateSeq = true) {
-        if (invalidateSeq) audioPlaySeq++;
+        if (invalidateSeq) {
+            audioPlaySeq++;
+            if (typeof speakingAutoTimer !== 'undefined' && speakingAutoTimer) {
+                clearTimeout(speakingAutoTimer);
+                speakingAutoTimer = null;
+            }
+        }
         pendingAutoPlay = null;
         hideAudioUnlockBanner();
         if (sharedHtmlAudio) {
@@ -5972,15 +6843,26 @@
         if (chunks.length === 0) return;
 
         const targetPlaybackRate = rate <= 0.72 ? 0.72 : 1.0;
+        const preferredDictType = options.dictType || 1;
+        const onCompleteCb = (typeof options.onComplete === 'function') ? options.onComplete : null;
 
-        const playChunk = (idx, playType = 1) => {
+        const playChunk = (idx, playType = preferredDictType) => {
             if (seq !== audioPlaySeq || idx >= chunks.length) return;
             const chunkText = chunks[idx];
             const myToken = ++htmlAudioToken;
+            const altType = playType === 1 ? 2 : 1;
 
             if (idx + 1 < chunks.length) {
                 prefetchDictAudio(chunks[idx + 1]);
             }
+
+            const finishOrNext = () => {
+                if (idx + 1 < chunks.length) {
+                    playChunk(idx + 1, preferredDictType);
+                } else if (onCompleteCb && seq === audioPlaySeq) {
+                    try { onCompleteCb(); } catch (e) {}
+                }
+            };
 
             try {
                 sharedHtmlAudio.muted = false;
@@ -5990,16 +6872,14 @@
                 sharedHtmlAudio.onended = () => {
                     if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
                     hideAudioUnlockBanner();
-                    if (idx + 1 < chunks.length) {
-                        playChunk(idx + 1, 1);
-                    }
+                    finishOrNext();
                 };
                 sharedHtmlAudio.onerror = () => {
                     if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
-                    if (playType === 1) {
-                        playChunk(idx, 2);
-                    } else if (idx + 1 < chunks.length) {
-                        playChunk(idx + 1, 1);
+                    if (playType === preferredDictType) {
+                        playChunk(idx, altType);
+                    } else {
+                        finishOrNext();
                     }
                 };
                 const playPromise = sharedHtmlAudio.play();
@@ -6014,12 +6894,12 @@
                     }).catch((err) => {
                         if (htmlAudioToken !== myToken || seq !== audioPlaySeq) return;
                         if (err && err.name === 'NotAllowedError') {
-                            pendingAutoPlay = { word: w, rate };
+                            pendingAutoPlay = { word: w, rate, dictType: preferredDictType };
                             showAudioUnlockBanner();
-                        } else if (playType === 1) {
-                            playChunk(idx, 2);
-                        } else if (idx + 1 < chunks.length) {
-                            playChunk(idx + 1, 1);
+                        } else if (playType === preferredDictType) {
+                            playChunk(idx, altType);
+                        } else {
+                            finishOrNext();
                         }
                     });
                 } else {
@@ -6030,7 +6910,7 @@
             } catch (e) {}
         };
 
-        playChunk(0, options.dictType || 1);
+        playChunk(0, preferredDictType);
 
         if (options.keepFocus !== false) {
             focusActiveSpellInput();
@@ -6047,7 +6927,12 @@
 
         const seq = ++audioPlaySeq;
         stopAllAudio(false);
-        playOnlineDictAudio(text, rate, { seq, keepFocus: false });
+        playOnlineDictAudio(text, rate, {
+            seq,
+            keepFocus: false,
+            dictType: options.dictType || 1,
+            onComplete: options.onComplete
+        });
     }
 
     function playCurrentAudio(rate = 0.88, options = {}) {
@@ -6299,6 +7184,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
         document.getElementById('trainingScreen').style.display = 'none';
         document.getElementById('summaryScreen').style.display = 'none';
         document.getElementById('calendarSection').style.display = 'block';
@@ -6527,6 +7415,7 @@
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('hfCardHeader').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '0';
@@ -6870,6 +7759,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
         document.getElementById('hfTrainingScreen').style.display = 'none';
         document.getElementById('hfSummaryScreen').style.display = 'none';
         document.getElementById('hfStartScreen').style.display = 'block';
@@ -6988,6 +7880,7 @@
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('writingCardHeader').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '0';
@@ -7286,6 +8179,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
 
         document.getElementById('writingPracticeScreen').style.display = 'none';
         document.getElementById('writingStartScreen').style.display = 'block';
@@ -7572,6 +8468,7 @@
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('task1CardHeader').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'block';
         document.getElementById('task1MainCard').style.marginTop = '0';
@@ -7839,6 +8736,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
 
         document.getElementById('task1PracticeScreen').style.display = 'none';
         document.getElementById('task1StartScreen').style.display = 'block';
@@ -8507,6 +9407,7 @@
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('grammarCardHeader').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'block';
         document.getElementById('grammarMainCard').style.marginTop = '0';
@@ -8752,6 +9653,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
 
         document.getElementById('grammarPracticeScreen').style.display = 'none';
         document.getElementById('grammarStartScreen').style.display = 'block';
@@ -9229,6 +10133,7 @@
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
         document.getElementById('syn538CardHeader').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '0';
@@ -9532,6 +10437,9 @@
         document.getElementById('syn538MainCard').style.display = 'block';
         document.getElementById('syn538CardHeader').style.display = 'block';
         document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
 
         document.getElementById('syn538TrainingScreen').style.display = 'none';
         document.getElementById('syn538SummaryScreen').style.display = 'none';
@@ -9562,6 +10470,772 @@
             } else if (k === 'h' && !syn538AnsweredCurrent) {
                 e.preventDefault();
                 peekSyn538Chinese();
+            }
+        });
+    }
+
+    // ==================== 雅思口语地道表达 & 固定搭配 · 磨耳跟读引擎 ====================
+    const SPK_ACCENT_PREF_KEY = 'ielts_spk_accent_v1';
+    let speakingMode = 'all';
+    let speakingSessionSize = 15;
+    let speakingViewMode = 'show'; // 'show' | 'hideCn' | 'hideEn'
+    let speakingAccent = 1; // 1 = 英音, 2 = 美音
+    let speakingDrawerFilter = 'all';
+    let speakingSessionQueue = [];
+    let speakingSessionResults = [];
+    let speakingSessionReviewItems = [];
+    let speakingSessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+    let speakingCurrentIndex = 0;
+    let speakingCardRevealed = true;
+    let speakingAutoShadowOn = false;
+    let speakingAutoTimer = null;
+
+    function escapeSpkHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function getSpeakingTypeLabel(type) {
+        if (type === 'idiom') return '地道习语';
+        if (type === 'phrasal') return '短语动词';
+        return '固定搭配';
+    }
+
+    function getSpeakingTopicObj(topicId) {
+        return SPEAKING_TOPICS.find(t => t.id === topicId) || SPEAKING_TOPICS[0];
+    }
+
+    function highlightPhraseInExample(example, phrase) {
+        const safeEx = escapeSpkHtml(example);
+        const cleanPhrase = (phrase || '').trim();
+        if (!cleanPhrase) return safeEx;
+        // Try exact or flexible stem match for natural visual emphasis
+        const escapedRe = cleanPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(${escapedRe})`, 'ig');
+        if (re.test(safeEx)) {
+            return safeEx.replace(re, '<mark>$1</mark>');
+        }
+        // Fallback: highlight core non-pronoun keywords if verb inflected (e.g. got into / took a load off)
+        const parts = cleanPhrase.split(/\s+/).filter(p => p.length > 2 && !/^(my|the|for|and|out|off|get|have|make|take|be|a|an|in|on|to|of|it)$/i.test(p));
+        if (parts.length > 0) {
+            const kwRe = new RegExp(`\\b(${parts.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'ig');
+            return safeEx.replace(kwRe, '<mark>$1</mark>');
+        }
+        return safeEx;
+    }
+
+    function initSpeakingTrainer() {
+        try {
+            const savedAccent = parseInt(localStorage.getItem(SPK_ACCENT_PREF_KEY), 10);
+            if (savedAccent === 1 || savedAccent === 2) speakingAccent = savedAccent;
+        } catch (e) {}
+        setSpeakingAccent(speakingAccent, false);
+        renderSpeakingDrawerFilterButtons();
+        renderSpeakingModeGrid();
+        renderSpeakingList();
+        bindSpeakingKeyboardShortcuts();
+        updateSpeakingDashboard();
+    }
+
+    function setSpeakingAccent(type, persist = true) {
+        speakingAccent = (type === 2) ? 2 : 1;
+        if (persist) {
+            try { localStorage.setItem(SPK_ACCENT_PREF_KEY, String(speakingAccent)); } catch (e) {}
+        }
+        const b1 = document.getElementById('spkAccent-1');
+        const b2 = document.getElementById('spkAccent-2');
+        if (b1) b1.classList.toggle('active', speakingAccent === 1);
+        if (b2) b2.classList.toggle('active', speakingAccent === 2);
+        const trainBtn = document.getElementById('spkTrainAccentBtn');
+        if (trainBtn) trainBtn.innerText = speakingAccent === 1 ? '🇬🇧 英音' : '🇺🇸 美音';
+    }
+
+    function toggleSpeakingAccentInSession() {
+        setSpeakingAccent(speakingAccent === 1 ? 2 : 1, true);
+        if (speakingSessionQueue[speakingCurrentIndex]) {
+            playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
+        }
+    }
+
+    function renderSpeakingDrawerFilterButtons() {
+        const wrap = document.getElementById('speakingDrawerFilters');
+        if (!wrap) return;
+        const btns = [
+            { key: 'all', label: `全部 (${speakingExprList.length})` },
+            { key: 'favs', label: '⭐ 收藏本' },
+            { key: 'unmastered', label: '⏳ 未掌握' }
+        ].concat(SPEAKING_TOPICS.map(t => ({ key: String(t.id), label: `${t.icon} ${t.name}` })));
+        wrap.innerHTML = btns.map(b =>
+            `<button type="button" class="spk-pill ${speakingDrawerFilter === b.key ? 'active' : ''}" id="spkFilter-${b.key}" onclick="setSpeakingDrawerFilter('${b.key}')">${b.label}</button>`
+        ).join('');
+    }
+
+    function setSpeakingDrawerFilter(filterKey) {
+        speakingDrawerFilter = filterKey;
+        document.querySelectorAll('#speakingDrawerFilters .spk-pill').forEach(el => {
+            el.classList.toggle('active', el.id === 'spkFilter-' + filterKey);
+        });
+        renderSpeakingList();
+    }
+
+    function toggleSpeakingDrawer() {
+        const drawer = document.getElementById('speakingHandbookDrawer');
+        const arrow = document.getElementById('speakingDrawerArrow');
+        if (!drawer) return;
+        const show = drawer.style.display === 'none';
+        drawer.style.display = show ? 'block' : 'none';
+        if (arrow) arrow.innerText = show ? '▴ 收起清单' : '▾ 展开清单';
+        if (show) renderSpeakingList();
+    }
+
+    function renderSpeakingList() {
+        const container = document.getElementById('speakingListContainer');
+        const countEl = document.getElementById('speakingListCount');
+        if (!container) return;
+
+        const q = (document.getElementById('speakingSearchInput')?.value || '').trim().toLowerCase();
+        const mastered = state.spkMastered || {};
+        const favs = state.spkFavs || {};
+
+        const filtered = speakingExprList.filter(it => {
+            const key = it.word.toLowerCase();
+            if (speakingDrawerFilter === 'favs' && !favs[key]) return false;
+            if (speakingDrawerFilter === 'unmastered' && mastered[key]) return false;
+            if (/^\d+$/.test(speakingDrawerFilter) && it.topic !== parseInt(speakingDrawerFilter, 10)) return false;
+            if (q) {
+                const topicName = getSpeakingTopicObj(it.topic).name.toLowerCase();
+                const hay = `${it.word} ${it.meaning} ${it.nuance} ${it.example} ${it.exampleCn} ${topicName}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        if (countEl) countEl.innerText = `显示 ${filtered.length} / ${speakingExprList.length} 条`;
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="padding: 24px; text-align: center; color: #94a3b8; font-size: 13px;">没有找到匹配的口语表达，换个关键词或筛选条件试试吧</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(it => {
+            const key = it.word.toLowerCase();
+            const isDone = !!mastered[key];
+            const isStar = !!favs[key];
+            const tObj = getSpeakingTopicObj(it.topic);
+            return `
+                <div class="spk-list-item">
+                    <div class="spk-list-top">
+                        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                            <span style="font-size:15.5px;font-weight:800;color:#fff;">${escapeSpkHtml(it.word)}</span>
+                            <span class="spk-type-badge ${it.type}" style="font-size:10.5px;padding:1px 7px;">${getSpeakingTypeLabel(it.type)}</span>
+                            <span style="font-size:11.5px;color:#94a3b8;">${tObj.icon} ${tObj.name}</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                            <button type="button" class="spk-mini-btn" onclick="playSpeakingById(${it.id}, 'phrase', 1.0)">🔊 读短语</button>
+                            <button type="button" class="spk-mini-btn" onclick="playSpeakingById(${it.id}, 'example', 1.0)">🗣️ 读例句</button>
+                            <button type="button" class="spk-mini-btn ${isStar ? 'starred' : ''}" onclick="toggleSpeakingStarById(${it.id})">${isStar ? '⭐' : '☆'}</button>
+                            <button type="button" class="spk-mini-btn ${isDone ? 'done' : ''}" onclick="toggleSpeakingMasterById(${it.id})">${isDone ? '✅ 已会' : '○ 标记会了'}</button>
+                        </div>
+                    </div>
+                    <div style="font-size:13.5px;color:#5eead4;font-weight:700;">
+                        ${escapeSpkHtml(it.meaning)}
+                        <span style="font-size:12px;font-weight:500;color:#cbd5e1;margin-left:6px;">· ${escapeSpkHtml(it.nuance)}</span>
+                    </div>
+                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">
+                        ${highlightPhraseInExample(it.example, it.word)}
+                        <span style="color:#94a3b8;margin-left:6px;">(${escapeSpkHtml(it.exampleCn)})</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function playSpeakingById(id, kind = 'phrase', rate = 1.0) {
+        const it = speakingExprList.find(x => x.id === id);
+        if (!it) return;
+        const text = (kind === 'example') ? it.example : it.word;
+        playWordAudio(text, rate, { isUserGesture: true, dictType: speakingAccent });
+    }
+
+    function toggleSpeakingStarById(id) {
+        const it = speakingExprList.find(x => x.id === id);
+        if (!it) return;
+        if (!state.spkFavs) state.spkFavs = {};
+        const key = it.word.toLowerCase();
+        if (state.spkFavs[key]) delete state.spkFavs[key];
+        else state.spkFavs[key] = Date.now();
+        saveState();
+        renderSpeakingList();
+    }
+
+    function toggleSpeakingMasterById(id) {
+        const it = speakingExprList.find(x => x.id === id);
+        if (!it) return;
+        if (!state.spkMastered) state.spkMastered = {};
+        if (!state.spkSrs) state.spkSrs = {};
+        const key = it.word.toLowerCase();
+        if (state.spkMastered[key]) {
+            delete state.spkMastered[key];
+            recordSrsResult(state.spkSrs, key, false);
+        } else {
+            state.spkMastered[key] = Date.now();
+            recordSrsResult(state.spkSrs, key, true);
+        }
+        saveState();
+        renderSpeakingList();
+    }
+
+    function renderSpeakingModeGrid() {
+        const grid = document.getElementById('speakingModeGrid');
+        if (!grid) return;
+
+        const mastered = state.spkMastered || {};
+        const favs = state.spkFavs || {};
+        const srsStats = computeSrsStats(speakingExprList, state.spkSrs || {});
+        const remainAll = speakingExprList.filter(it => !mastered[it.word.toLowerCase()]).length;
+        const favCount = speakingExprList.filter(it => favs[it.word.toLowerCase()]).length;
+
+        const cards = [
+            {
+                key: 'srs',
+                title: '🧠 艾宾浩斯到期复习',
+                tag: srsStats.dueToday > 0 ? `🔥 ${srsStats.dueToday} 条到期` : '0 条到期',
+                desc: '按 1→2→4→7→15→30 天遗忘曲线自动安排今天该张口复读的表达',
+                border: 'rgba(16, 185, 129, 0.45)',
+                tagStyle: 'background: rgba(16, 185, 129, 0.22); color: #6ee7b7;'
+            },
+            {
+                key: 'all',
+                title: '🎲 全库 120 条智能听读',
+                tag: `未掌握 ${remainAll} 条`,
+                desc: '优先抽取还没熟的地道表达，混排听读，5 分钟磨出语感'
+            },
+            {
+                key: 'favs',
+                title: '⭐ 我的口语收藏常练本',
+                tag: `${favCount} 条收藏`,
+                desc: '把你最顺口、考场最想用的“万金油”表达加星收藏，考前反复磨耳',
+                border: 'rgba(245, 158, 11, 0.42)',
+                tagStyle: 'background: rgba(245, 158, 11, 0.22); color: #fde68a;'
+            }
+        ];
+
+        SPEAKING_TOPICS.forEach(t => {
+            const topicItems = speakingExprList.filter(it => it.topic === t.id);
+            const topicRemain = topicItems.filter(it => !mastered[it.word.toLowerCase()]).length;
+            cards.push({
+                key: 'topic-' + t.id,
+                title: `${t.icon} ${t.name}`,
+                tag: topicRemain > 0 ? `剩 ${topicRemain}/${topicItems.length}` : `✅ 全会 (${topicItems.length})`,
+                desc: t.desc
+            });
+        });
+
+        grid.innerHTML = cards.map(c => `
+            <div class="spk-mode-btn ${speakingMode === c.key ? 'selected' : ''}" id="spk-mode-${c.key}" onclick="selectSpeakingMode('${c.key}')" ${c.border ? `style="border-color:${c.border};"` : ''}>
+                <h3>${c.title} <span class="tag" ${c.tagStyle ? `style="${c.tagStyle}"` : ''}>${c.tag}</span></h3>
+                <p>${c.desc}</p>
+            </div>
+        `).join('');
+    }
+
+    function selectSpeakingMode(mode) {
+        speakingMode = mode;
+        document.querySelectorAll('#speakingModeGrid .spk-mode-btn').forEach(el => {
+            el.classList.toggle('selected', el.id === 'spk-mode-' + mode);
+        });
+    }
+
+    function selectSpeakingSize(size) {
+        speakingSessionSize = size;
+        [10, 15, 30, 999].forEach(n => {
+            const el = document.getElementById('spkSize-' + n);
+            if (el) el.classList.toggle('active', n === size);
+        });
+    }
+
+    function selectSpeakingViewMode(mode) {
+        speakingViewMode = mode;
+        ['show', 'hideCn', 'hideEn'].forEach(m => {
+            const el = document.getElementById('spkView-' + m);
+            if (el) el.classList.toggle('active', m === mode);
+        });
+    }
+
+    function updateSpeakingDashboard() {
+        if (!state.spkMastered) state.spkMastered = {};
+        if (!state.spkFavs) state.spkFavs = {};
+        if (!state.spkSrs) state.spkSrs = {};
+
+        const total = speakingExprList.length;
+        const masteredCnt = speakingExprList.filter(it => state.spkMastered[it.word.toLowerCase()]).length;
+        const favCnt = speakingExprList.filter(it => state.spkFavs[it.word.toLowerCase()]).length;
+        const pct = ((masteredCnt / total) * 100).toFixed(1);
+
+        const topText = document.getElementById('speakingTopProgressText');
+        const topBar = document.getElementById('speakingTopProgressBar');
+        const cardMaster = document.getElementById('speakingMasteredCountText');
+        const cardFav = document.getElementById('speakingFavCountText');
+
+        if (topText) topText.innerText = `${masteredCnt} / ${total} 条 (${pct}%)`;
+        if (topBar) topBar.style.width = `${pct}%`;
+        if (cardMaster) cardMaster.innerText = `${masteredCnt} / ${total}`;
+        if (cardFav) cardFav.innerText = favCnt;
+
+        renderSpeakingModeGrid();
+    }
+
+    function startSpeakingSession(customItems = null, customTitle = null) {
+        let pool = [];
+        let title = customTitle || '';
+        const mastered = state.spkMastered || {};
+        const favs = state.spkFavs || {};
+        const srsMap = state.spkSrs || {};
+        const today = getLocalDayNum();
+
+        if (Array.isArray(customItems) && customItems.length > 0) {
+            pool = customItems.slice();
+        } else if (speakingMode === 'srs') {
+            pool = speakingExprList.filter(it => {
+                const rec = normalizeSrsRecord(srsMap[it.word.toLowerCase()]);
+                return rec && rec.d <= today;
+            });
+            title = '🧠 口语表达 · 艾宾浩斯到期复习';
+            if (pool.length === 0) {
+                alert('🎉 太棒了！口语表达今日艾宾浩斯到期条目已清零，去选一个新主题磨耳跟读吧！');
+                return;
+            }
+            pool = shuffle(pool).slice(0, speakingSessionSize);
+        } else if (speakingMode === 'favs') {
+            pool = speakingExprList.filter(it => favs[it.word.toLowerCase()]);
+            title = '⭐ 口语收藏常练本';
+            if (pool.length === 0) {
+                alert('你的口语收藏本还是空的哦！先点开任意主题或速查清单，点击 ☆ 收藏你喜欢的表达吧。');
+                return;
+            }
+            pool = shuffle(pool).slice(0, speakingSessionSize);
+        } else if (speakingMode.startsWith('topic-')) {
+            const topicId = parseInt(speakingMode.replace('topic-', ''), 10);
+            const tObj = getSpeakingTopicObj(topicId);
+            const allInTopic = speakingExprList.filter(it => it.topic === topicId);
+            const unmastered = allInTopic.filter(it => !mastered[it.word.toLowerCase()]);
+            pool = (unmastered.length > 0 ? shuffle(unmastered) : shuffle(allInTopic)).slice(0, speakingSessionSize);
+            title = `${tObj.icon} ${tObj.name}`;
+        } else {
+            const unmastered = speakingExprList.filter(it => !mastered[it.word.toLowerCase()]);
+            pool = (unmastered.length > 0 ? shuffle(unmastered) : shuffle(speakingExprList)).slice(0, speakingSessionSize);
+            title = '🎲 全库口语表达智能听读';
+        }
+
+        speakingSessionQueue = pool;
+        speakingSessionResults = new Array(pool.length).fill('pending');
+        speakingSessionReviewItems = [];
+        speakingSessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
+        speakingCurrentIndex = 0;
+        speakingAutoShadowOn = false;
+        updateSpeakingAutoBtnUi();
+
+        stopAllAudio();
+        document.body.dataset.activeMode = 'speaking';
+        document.getElementById('dashboardCard').style.display = 'none';
+        document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('hfMainCard').style.display = 'none';
+        document.getElementById('writingMainCard').style.display = 'none';
+        document.getElementById('task1MainCard').style.display = 'none';
+        document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingCardHeader').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '0';
+
+        document.getElementById('speakingModeTitleBadge').innerText = title;
+        document.getElementById('speakingStartScreen').style.display = 'none';
+        document.getElementById('speakingSummaryScreen').style.display = 'none';
+        document.getElementById('speakingTrainingScreen').style.display = 'block';
+
+        unlockAudioFromGesture({ primeSpeech: false });
+        renderSpeakingCard(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSpeakingCapsules() {
+        const grid = document.getElementById('speakingCapsulesGrid');
+        if (!grid) return;
+        grid.innerHTML = speakingSessionResults.map((res, idx) => {
+            let cls = 'capsule';
+            if (idx === speakingCurrentIndex) cls += ' current';
+            else if (res === 'mastered') cls += ' done-perfect';
+            else if (res === 'review') cls += ' done-error';
+            return `<div class="${cls}" style="cursor:pointer;" onclick="jumpToSpeakingIndex(${idx})" title="第 ${idx + 1} 条"></div>`;
+        }).join('');
+    }
+
+    function jumpToSpeakingIndex(idx) {
+        if (idx < 0 || idx >= speakingSessionQueue.length) return;
+        stopSpeakingAutoShadow();
+        speakingCurrentIndex = idx;
+        renderSpeakingCard(true);
+    }
+
+    function renderSpeakingCard(autoPlayPhrase = true) {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) return;
+
+        renderSpeakingCapsules();
+        document.getElementById('speakingProgressCounter').innerText = `${speakingCurrentIndex + 1} / ${speakingSessionQueue.length}`;
+        const prevBtn = document.getElementById('speakingPrevBtn');
+        if (prevBtn) prevBtn.disabled = speakingCurrentIndex === 0;
+
+        const typeBadge = document.getElementById('speakingTypeBadge');
+        typeBadge.className = `spk-type-badge ${it.type}`;
+        typeBadge.innerText = getSpeakingTypeLabel(it.type);
+
+        const tObj = getSpeakingTopicObj(it.topic);
+        document.getElementById('speakingTopicBadge').innerText = `${tObj.icon} ${tObj.name}`;
+
+        const rec = normalizeSrsRecord((state.spkSrs || {})[it.word.toLowerCase()]);
+        const srsBadge = document.getElementById('speakingSrsBadge');
+        if (srsBadge) {
+            if (!rec || rec.s === 0) srsBadge.innerText = '🆕 新表达';
+            else if (rec.s >= SRS_LONG_TERM_STAGE) srsBadge.innerText = `💎 稳固 Lv.${rec.s}`;
+            else srsBadge.innerText = `🧠 记忆 Lv.${rec.s}`;
+        }
+
+        updateSpeakingStarBtnUi();
+
+        const phraseEl = document.getElementById('speakingPhraseMain');
+        const meaningBox = document.getElementById('speakingMeaningBox');
+        const exampleBox = document.getElementById('speakingExampleBox');
+        const revealHint = document.getElementById('speakingRevealHint');
+
+        phraseEl.innerText = it.word;
+        document.getElementById('speakingMeaningCn').innerText = it.meaning;
+        document.getElementById('speakingNuanceTip').innerText = `💡 ${it.nuance}`;
+        document.getElementById('speakingExampleEn').innerHTML = highlightPhraseInExample(it.example, it.word);
+        document.getElementById('speakingExampleCn').innerText = it.exampleCn;
+
+        speakingCardRevealed = (speakingViewMode === 'show');
+        phraseEl.classList.toggle('spk-blurred', speakingViewMode === 'hideEn');
+        meaningBox.classList.toggle('spk-blurred', speakingViewMode === 'hideCn');
+        exampleBox.classList.toggle('spk-blurred', speakingViewMode !== 'show');
+        if (revealHint) revealHint.style.display = (speakingViewMode === 'show') ? 'none' : 'block';
+
+        // 预取当前例句和下一条短语音频，切换零卡顿
+        prefetchDictAudio(it.example);
+        const nextIt = speakingSessionQueue[speakingCurrentIndex + 1];
+        if (nextIt) prefetchDictAudio(nextIt.word);
+
+        if (speakingAutoShadowOn) {
+            runSpeakingAutoShadowStep();
+        } else if (autoPlayPhrase && speakingViewMode !== 'hideEn') {
+            playCurrentSpeakingPhrase(1.0);
+        }
+    }
+
+    function revealSpeakingCard() {
+        if (speakingCardRevealed) return;
+        speakingCardRevealed = true;
+        document.getElementById('speakingPhraseMain')?.classList.remove('spk-blurred');
+        document.getElementById('speakingMeaningBox')?.classList.remove('spk-blurred');
+        document.getElementById('speakingExampleBox')?.classList.remove('spk-blurred');
+        const hint = document.getElementById('speakingRevealHint');
+        if (hint) hint.style.display = 'none';
+    }
+
+    function handleSpeakingPhraseClick() {
+        if (!speakingCardRevealed) {
+            revealSpeakingCard();
+        }
+        playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
+    }
+
+    function playCurrentSpeakingPhrase(rate = 1.0, options = {}) {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) return;
+        if (options.isUserGesture && speakingAutoShadowOn) stopSpeakingAutoShadow();
+        playWordAudio(it.word, rate, {
+            isUserGesture: !!options.isUserGesture,
+            dictType: speakingAccent,
+            onComplete: options.onComplete
+        });
+    }
+
+    function playCurrentSpeakingExample(rate = 1.0, options = {}) {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) return;
+        if (options.isUserGesture && speakingAutoShadowOn) stopSpeakingAutoShadow();
+        revealSpeakingCard();
+        playWordAudio(it.example, rate, {
+            isUserGesture: !!options.isUserGesture,
+            dictType: speakingAccent,
+            onComplete: options.onComplete
+        });
+    }
+
+    function updateSpeakingStarBtnUi() {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        const btn = document.getElementById('speakingStarBtn');
+        if (!it || !btn) return;
+        const isStar = !!(state.spkFavs && state.spkFavs[it.word.toLowerCase()]);
+        btn.classList.toggle('starred', isStar);
+        btn.innerText = isStar ? '⭐ 已收藏常练' : '☆ 收藏常练';
+    }
+
+    function toggleCurrentSpeakingStar() {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) return;
+        if (!state.spkFavs) state.spkFavs = {};
+        const key = it.word.toLowerCase();
+        if (state.spkFavs[key]) delete state.spkFavs[key];
+        else state.spkFavs[key] = Date.now();
+        updateSpeakingStarBtnUi();
+        saveState();
+    }
+
+    function updateSpeakingAutoBtnUi() {
+        const btn = document.getElementById('speakingAutoLoopBtn');
+        const status = document.getElementById('speakingAutoStatus');
+        if (btn) {
+            btn.classList.toggle('playing-auto', speakingAutoShadowOn);
+            btn.innerText = speakingAutoShadowOn ? '⏹️ 停止自动磨耳 (A)' : '🎧 自动连播磨耳 (A)';
+        }
+        if (status) {
+            status.style.display = speakingAutoShadowOn ? 'inline-block' : 'none';
+        }
+    }
+
+    function stopSpeakingAutoShadow() {
+        speakingAutoShadowOn = false;
+        if (speakingAutoTimer) {
+            clearTimeout(speakingAutoTimer);
+            speakingAutoTimer = null;
+        }
+        updateSpeakingAutoBtnUi();
+    }
+
+    function toggleSpeakingAutoShadow() {
+        if (speakingAutoShadowOn) {
+            stopSpeakingAutoShadow();
+            stopAllAudio();
+            return;
+        }
+        speakingAutoShadowOn = true;
+        revealSpeakingCard();
+        updateSpeakingAutoBtnUi();
+        unlockAudioFromGesture({ primeSpeech: false });
+        runSpeakingAutoShadowStep();
+    }
+
+    function runSpeakingAutoShadowStep() {
+        if (!speakingAutoShadowOn || document.body.dataset.activeMode !== 'speaking') return;
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) {
+            stopSpeakingAutoShadow();
+            return;
+        }
+        revealSpeakingCard();
+        const myIdx = speakingCurrentIndex;
+        const statusEl = document.getElementById('speakingAutoStatus');
+        if (statusEl) statusEl.innerText = `🎧 正在朗读短语：「${it.word}」→ 请跟着读一遍`;
+
+        playCurrentSpeakingPhrase(1.0, {
+            onComplete: () => {
+                if (!speakingAutoShadowOn || speakingCurrentIndex !== myIdx) return;
+                speakingAutoTimer = setTimeout(() => {
+                    if (!speakingAutoShadowOn || speakingCurrentIndex !== myIdx) return;
+                    if (statusEl) statusEl.innerText = `🗣️ 正在朗读口语例句 → 感受连读与语调`;
+                    playCurrentSpeakingExample(1.0, {
+                        onComplete: () => {
+                            if (!speakingAutoShadowOn || speakingCurrentIndex !== myIdx) return;
+                            if (statusEl) statusEl.innerText = `⏳ 停顿跟读中... 即将自动切换下一条`;
+                            speakingAutoTimer = setTimeout(() => {
+                                if (!speakingAutoShadowOn || speakingCurrentIndex !== myIdx) return;
+                                if (speakingCurrentIndex + 1 < speakingSessionQueue.length) {
+                                    speakingCurrentIndex++;
+                                    renderSpeakingCard(false);
+                                } else {
+                                    speakingCurrentIndex = 0;
+                                    renderSpeakingCard(false);
+                                }
+                            }, 1800);
+                        }
+                    });
+                }, 1100);
+            }
+        });
+    }
+
+    function prevSpeakingCard() {
+        if (speakingCurrentIndex <= 0) return;
+        stopSpeakingAutoShadow();
+        speakingCurrentIndex--;
+        renderSpeakingCard(true);
+    }
+
+    function markSpeakingCard(isMastered) {
+        const it = speakingSessionQueue[speakingCurrentIndex];
+        if (!it) return;
+        stopSpeakingAutoShadow();
+
+        if (!state.spkMastered) state.spkMastered = {};
+        if (!state.spkSrs) state.spkSrs = {};
+        const key = it.word.toLowerCase();
+
+        speakingSessionResults[speakingCurrentIndex] = isMastered ? 'mastered' : 'review';
+        const srsRes = recordSrsResult(state.spkSrs, key, isMastered);
+
+        if (isMastered) {
+            state.spkMastered[key] = Date.now();
+            if (srsRes.isUpgrade) speakingSessionSrsStats.upgraded++;
+            if (srsRes.isEarlyReview) speakingSessionSrsStats.early++;
+            if (srsRes.newStage >= SRS_LONG_TERM_STAGE) speakingSessionSrsStats.longTerm++;
+        } else {
+            if (state.spkMastered[key]) delete state.spkMastered[key];
+            speakingSessionSrsStats.lapsed++;
+            if (!speakingSessionReviewItems.some(x => x.id === it.id)) {
+                speakingSessionReviewItems.push(it);
+            }
+        }
+
+        recordDailyActivity(isMastered, false);
+        saveState();
+
+        if (speakingCurrentIndex + 1 < speakingSessionQueue.length) {
+            speakingCurrentIndex++;
+            renderSpeakingCard(true);
+        } else {
+            showSpeakingSummary();
+        }
+    }
+
+    function showSpeakingSummary() {
+        stopSpeakingAutoShadow();
+        stopAllAudio();
+        recordDailyActivity(true, true);
+        saveState();
+
+        const total = speakingSessionQueue.length;
+        const doneCnt = speakingSessionResults.filter(r => r === 'mastered').length;
+        const reviewCnt = total - doneCnt;
+
+        document.getElementById('speakingTrainingScreen').style.display = 'none';
+        document.getElementById('speakingSummaryScreen').style.display = 'block';
+
+        document.getElementById('speakingSummaryEmoji').innerText = reviewCnt === 0 ? '🎙️' : '🔥';
+        document.getElementById('speakingSummaryTitle').innerText = reviewCnt === 0
+            ? '本轮地道表达全部拿下！张口就是高分感！'
+            : `本轮磨耳完成 · 拿下 ${doneCnt} / ${total} 条`;
+        document.getElementById('speakingSummarySub').innerText = `进度已自动保存并进入云端同步队列，下次复习会按艾宾浩斯曲线提醒你复读。`;
+
+        document.getElementById('speakingSummaryStats').innerHTML = `
+            <div class="stat-pill">✅ 懂了会读: <b style="color:#5eead4;">${doneCnt} / ${total}</b></div>
+            <div class="stat-pill">🧠 记忆升级: <b style="color:#7dd3fc;">+${speakingSessionSrsStats.upgraded}</b></div>
+            <div class="stat-pill">🔁 待多听几次: <b style="color:#fde68a;">${reviewCnt}</b></div>
+        `;
+
+        const wrap = document.getElementById('speakingSummaryReviewWrap');
+        const listEl = document.getElementById('speakingSummaryReviewList');
+        const retryBtn = document.getElementById('speakingRetryReviewBtn');
+
+        if (speakingSessionReviewItems.length > 0) {
+            wrap.style.display = 'block';
+            retryBtn.style.display = 'inline-flex';
+            retryBtn.innerText = `🔁 立即重听没熟的表达 (${speakingSessionReviewItems.length} 条)`;
+            listEl.innerHTML = speakingSessionReviewItems.map(it => `
+                <div class="syn-summary-item" style="border-color: rgba(245, 158, 11, 0.4);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                        <span style="font-size:16px;font-weight:800;color:#fff;">
+                            ${escapeSpkHtml(it.word)}
+                            <span style="font-size:13px;font-weight:600;color:#5eead4;margin-left:6px;">${escapeSpkHtml(it.meaning)}</span>
+                        </span>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="spk-mini-btn" onclick="playSpeakingById(${it.id}, 'phrase', 1.0)">🔊 短语</button>
+                            <button type="button" class="spk-mini-btn" onclick="playSpeakingById(${it.id}, 'example', 1.0)">🗣️ 例句</button>
+                        </div>
+                    </div>
+                    <div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">
+                        ${highlightPhraseInExample(it.example, it.word)}
+                        <span style="color:#94a3b8;margin-left:4px;">(${escapeSpkHtml(it.exampleCn)})</span>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            wrap.style.display = 'none';
+            retryBtn.style.display = 'none';
+        }
+    }
+
+    function retrySpeakingRoundReview() {
+        if (speakingSessionReviewItems.length === 0) return;
+        const targets = speakingSessionReviewItems.slice();
+        startSpeakingSession(targets, `🔁 没熟表达重听巩固 (${targets.length} 条)`);
+    }
+
+    function returnSpeakingToHome() {
+        stopSpeakingAutoShadow();
+        stopAllAudio();
+        delete document.body.dataset.activeMode;
+        document.getElementById('dashboardCard').style.display = 'block';
+        document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('hfMainCard').style.display = 'block';
+        document.getElementById('hfCardHeader').style.display = 'block';
+        document.getElementById('hfMainCard').style.marginTop = '20px';
+        document.getElementById('writingMainCard').style.display = 'block';
+        document.getElementById('writingCardHeader').style.display = 'block';
+        document.getElementById('writingMainCard').style.marginTop = '20px';
+        document.getElementById('task1MainCard').style.display = 'block';
+        document.getElementById('task1CardHeader').style.display = 'block';
+        document.getElementById('task1MainCard').style.marginTop = '20px';
+        document.getElementById('grammarMainCard').style.display = 'block';
+        document.getElementById('grammarCardHeader').style.display = 'block';
+        document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
+
+        document.getElementById('speakingTrainingScreen').style.display = 'none';
+        document.getElementById('speakingSummaryScreen').style.display = 'none';
+        document.getElementById('speakingStartScreen').style.display = 'block';
+        updateDashboard();
+    }
+
+    function bindSpeakingKeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+            if (document.body.dataset.activeMode !== 'speaking') return;
+            const trainScreen = document.getElementById('speakingTrainingScreen');
+            if (!trainScreen || trainScreen.style.display === 'none') return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            const k = e.key.toLowerCase();
+            if (k === 'r' || e.key === ' ') {
+                e.preventDefault();
+                playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
+            } else if (k === 's') {
+                e.preventDefault();
+                playCurrentSpeakingPhrase(0.72, { isUserGesture: true });
+            } else if (k === 'e') {
+                e.preventDefault();
+                playCurrentSpeakingExample(1.0, { isUserGesture: true });
+            } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                markSpeakingCard(true);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSpeakingCard();
+            } else if (k === 'f') {
+                e.preventDefault();
+                toggleCurrentSpeakingStar();
+            } else if (k === 'a') {
+                e.preventDefault();
+                toggleSpeakingAutoShadow();
             }
         });
     }
