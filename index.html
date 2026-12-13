@@ -13,6 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
     <style>
         body[data-active-mode="1820"] #dashboardCard,
+        body[data-active-mode="1820"] #timeDictMainCard,
         body[data-active-mode="1820"] #hfMainCard,
         body[data-active-mode="1820"] #writingMainCard,
         body[data-active-mode="1820"] #task1MainCard,
@@ -21,8 +22,20 @@
         body[data-active-mode="1820"] #speakingMainCard {
             display: none !important;
         }
+        body[data-active-mode="timedict"] #dashboardCard,
+        body[data-active-mode="timedict"] #mainCard1820,
+        body[data-active-mode="timedict"] #tdCardHeader,
+        body[data-active-mode="timedict"] #hfMainCard,
+        body[data-active-mode="timedict"] #writingMainCard,
+        body[data-active-mode="timedict"] #task1MainCard,
+        body[data-active-mode="timedict"] #grammarMainCard,
+        body[data-active-mode="timedict"] #syn538MainCard,
+        body[data-active-mode="timedict"] #speakingMainCard {
+            display: none !important;
+        }
         body[data-active-mode="hf"] #dashboardCard,
         body[data-active-mode="hf"] #mainCard1820,
+        body[data-active-mode="hf"] #timeDictMainCard,
         body[data-active-mode="hf"] #hfCardHeader,
         body[data-active-mode="hf"] #writingMainCard,
         body[data-active-mode="hf"] #task1MainCard,
@@ -33,6 +46,7 @@
         }
         body[data-active-mode="writing"] #dashboardCard,
         body[data-active-mode="writing"] #mainCard1820,
+        body[data-active-mode="writing"] #timeDictMainCard,
         body[data-active-mode="writing"] #hfMainCard,
         body[data-active-mode="writing"] #writingCardHeader,
         body[data-active-mode="writing"] #task1MainCard,
@@ -43,6 +57,7 @@
         }
         body[data-active-mode="task1"] #dashboardCard,
         body[data-active-mode="task1"] #mainCard1820,
+        body[data-active-mode="task1"] #timeDictMainCard,
         body[data-active-mode="task1"] #hfMainCard,
         body[data-active-mode="task1"] #writingMainCard,
         body[data-active-mode="task1"] #task1CardHeader,
@@ -53,6 +68,7 @@
         }
         body[data-active-mode="grammar"] #dashboardCard,
         body[data-active-mode="grammar"] #mainCard1820,
+        body[data-active-mode="grammar"] #timeDictMainCard,
         body[data-active-mode="grammar"] #hfMainCard,
         body[data-active-mode="grammar"] #writingMainCard,
         body[data-active-mode="grammar"] #task1MainCard,
@@ -63,6 +79,7 @@
         }
         body[data-active-mode="syn538"] #dashboardCard,
         body[data-active-mode="syn538"] #mainCard1820,
+        body[data-active-mode="syn538"] #timeDictMainCard,
         body[data-active-mode="syn538"] #hfMainCard,
         body[data-active-mode="syn538"] #writingMainCard,
         body[data-active-mode="syn538"] #task1MainCard,
@@ -73,6 +90,7 @@
         }
         body[data-active-mode="speaking"] #dashboardCard,
         body[data-active-mode="speaking"] #mainCard1820,
+        body[data-active-mode="speaking"] #timeDictMainCard,
         body[data-active-mode="speaking"] #hfMainCard,
         body[data-active-mode="speaking"] #writingMainCard,
         body[data-active-mode="speaking"] #task1MainCard,
@@ -669,6 +687,157 @@
             background: linear-gradient(135deg, #f59e0b, #ef4444);
             color: white;
             box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        /* 独立小框：星期、月份与时间单位（24词）默写专项样式 */
+        .bar-fill-td {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #6366f1);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .td-card {
+            margin-top: 20px;
+            border: 1px solid rgba(6, 182, 212, 0.42);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(6, 182, 212, 0.1);
+        }
+
+        .td-banner {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.14), rgba(99, 102, 241, 0.14));
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            color: #cffafe;
+            line-height: 1.55;
+        }
+
+        .mode-card.td-active {
+            border-color: #22d3ee;
+            background: rgba(6, 182, 212, 0.14);
+            box-shadow: 0 0 0 1px #22d3ee;
+        }
+
+        .btn-start-td {
+            width: 100%;
+            padding: 16px;
+            font-size: 17px;
+            background: linear-gradient(135deg, #06b6d4, #6366f1);
+            color: white;
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.32);
+        }
+
+        .td-overview-box {
+            background: rgba(15, 23, 42, 0.58);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .td-overview-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 7px;
+            flex-wrap: wrap;
+        }
+
+        .td-overview-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .td-group-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            min-width: 66px;
+            padding-top: 3px;
+        }
+
+        .td-pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .td-pill {
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(51, 65, 85, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .td-pill.done {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+        }
+
+        .td-pill.mistake {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
+        .td-cheatsheet-drawer {
+            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            display: none;
+        }
+
+        .td-cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .td-cheat-item {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 9px;
+            padding: 7px 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.18s ease, transform 0.15s ease;
+            color: var(--text-main);
+        }
+
+        .td-cheat-item:hover {
+            border-color: #22d3ee;
+            transform: translateY(-1px);
+        }
+
+        .td-cheat-en {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: #67e8f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .td-cheat-cn {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .td-cheat-tip {
+            font-size: 10.5px;
+            color: #fbbf24;
+            margin-top: 2px;
         }
 
         /* 每日打卡日历折叠/展开面板 */
@@ -2744,6 +2913,16 @@
                 </div>
             </div>
 
+            <div class="progress-box" style="border-color: rgba(6, 182, 212, 0.38); cursor: pointer;" onclick="scrollToTimeDictBox()" title="点击直达星期·月份·时间单位 24 词默写小框">
+                <div class="progress-label-row">
+                    <span style="color: #67e8f9;">🗓️ 星期·月份·时间单位 24词专项进度</span>
+                    <span id="tdTopProgressText">0 / 24 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-td" id="tdTopProgressBar"></div>
+                </div>
+            </div>
+
             <div class="progress-box" style="border-color: rgba(245, 158, 11, 0.3);">
                 <div class="progress-label-row">
                     <span style="color: #fcd34d;">🔥 雅思听力高频词表进度</span>
@@ -3016,6 +3195,201 @@
                 </button>
                 <button class="btn btn-quit" onclick="returnToHome()">
                     返回主页看日历
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 独立小框：星期一~日 / 1~12月 / 小时·分钟·秒·月·周 专项默写框（24词） -->
+    <div class="main-card td-card" id="timeDictMainCard">
+        <div id="tdCardHeader" style="margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <h2 style="font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #22d3ee, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        🗓️ 星期 · 月份 · 时间单位（24词）专项默写小框
+                    </h2>
+                    <span class="rank-badge" style="background: linear-gradient(135deg, #06b6d4, #6366f1);">Part 1 必拿分</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-sub); display: flex; gap: 12px; flex-wrap: wrap;">
+                    <span>🏆 已通关: <b style="color: #67e8f9;" id="tdMasteredCountText">0 / 24</b> 词</span>
+                    <span>💀 错词本: <b style="color: #fca5a5;" id="tdMistakeCountText">0</b> 词</span>
+                </div>
+            </div>
+
+            <div class="td-banner">
+                🎯 <b>雅思听力送分零失误专训</b>：精选 <b>星期一~星期日 (7词) + 1月~12月 (12词) + 小时/分钟/秒/月/周 (5词)</b> 共 <b>24 词</b>（已自动补齐原 1820 词库遗漏的 February / hour / minute / second / week）。支持<b>听音盲写、逐字母标红纠错与强制罚写</b>，云端自动同步！
+            </div>
+
+            <div class="progress-box" style="border-color: rgba(6, 182, 212, 0.3);">
+                <div class="progress-label-row">
+                    <span style="color: #67e8f9;">🗓️ 24 词零失误通关进度</span>
+                    <span id="tdBoxProgressText">0 / 24 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-td" id="tdBoxProgressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. 日期时间专项待机选择界面 -->
+        <div id="tdStartScreen">
+            <!-- 24词中文状态总览（不剧透英文拼写） -->
+            <div class="td-overview-box" id="tdOverviewBox"></div>
+
+            <div class="mode-grid">
+                <div class="mode-card td-active" id="td-mode-all" onclick="selectTdMode('all')" style="grid-column: 1 / -1;">
+                    <h3>
+                        <span>🎯 全部 24 词全套默写（星期 + 月份 + 时间单位）</span>
+                        <span class="mode-count-tag" id="td-tag-all">24 词</span>
+                    </h3>
+                    <p>一次过完周一到周日、1月到12月，以及 hour / minute / second / month / week，考前热身 2 分钟稳拿 Part 1！</p>
+                </div>
+
+                <div class="mode-card" id="td-mode-weekdays" onclick="selectTdMode('weekdays')">
+                    <h3>
+                        <span>📅 星期一 ~ 星期日</span>
+                        <span class="mode-count-tag" id="td-tag-weekdays">0 / 7 掌握</span>
+                    </h3>
+                    <p>专攻周一至周日 7 词，重点消灭 Wednesday / Thursday / Tuesday 拼写坑。</p>
+                </div>
+
+                <div class="mode-card" id="td-mode-months" onclick="selectTdMode('months')">
+                    <h3>
+                        <span>🗓️ 1月 ~ 12月</span>
+                        <span class="mode-count-tag" id="td-tag-months">0 / 12 掌握</span>
+                    </h3>
+                    <p>专攻 12 个月份全拼，死磕 February / August / September / November 等高频错词。</p>
+                </div>
+
+                <div class="mode-card" id="td-mode-units" onclick="selectTdMode('units')">
+                    <h3>
+                        <span>⏱️ 小时 · 分钟 · 秒 · 月 · 周</span>
+                        <span class="mode-count-tag" id="td-tag-units">0 / 5 掌握</span>
+                    </h3>
+                    <p>专攻 5 个核心时间单位：小时、分钟、秒、月、周的精准盲写。</p>
+                </div>
+
+                <div class="mode-card" id="td-mode-mistakes" onclick="selectTdMode('mistakes')">
+                    <h3>
+                        <span>💀 本框错词专项复仇</span>
+                        <span class="mode-count-tag" id="td-tag-mistakes">0 词待复仇</span>
+                    </h3>
+                    <p>只抽你在本小框里拼错过的星期、月份或时间词，精准清零！</p>
+                </div>
+            </div>
+
+            <div class="settings-bar">
+                <label class="toggle-label">
+                    <input type="checkbox" id="tdShuffleToggle" checked>
+                    <span>🔀 打乱出题顺序（取消则按周一→周日、1→12月顺序）</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="tdAutoAudioToggle" checked>
+                    <span>🔊 出题自动播词典原声</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="tdLengthHintToggle" checked>
+                    <span>显示字母个数虚线</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="tdBlindRetypeToggle" checked>
+                    <span>🔥 拼错罚写时盲打校验</span>
+                </label>
+            </div>
+
+            <button class="btn btn-start-td" id="tdStartBtn" onclick="startTdSession()">
+                🗓️ 开始日期与时间 24 词默写特训
+            </button>
+
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="link-btn" onclick="toggleTdCheatSheet()" id="tdCheatSheetToggleBtn" style="color: #67e8f9;">
+                    👁️ 展开 24 词拼写速览与点读表 ▾
+                </button>
+                <button type="button" class="link-btn" onclick="resetTdMastered()" style="color: #94a3b8;">
+                    🔄 重置本小框通关标记
+                </button>
+            </div>
+            <div class="td-cheatsheet-drawer" id="tdCheatSheetDrawer"></div>
+        </div>
+
+        <!-- 2. 日期时间专项默写界面 -->
+        <div id="tdTrainingScreen" style="display: none;">
+            <div class="session-top-bar">
+                <div>
+                    <span id="tdModeTitleBadge" style="color: #67e8f9; font-weight: 600;">🗓️ 星期·月份·时间全套默写</span>
+                    <span style="margin-left: 8px; font-family: monospace; font-weight: 700;" id="tdSessionStepText">1 / 24</span>
+                </div>
+                <div class="combo-pill" id="tdComboPill">🔥 连击 x0</div>
+            </div>
+
+            <div class="capsules-grid" id="tdCapsulesGrid"></div>
+
+            <div class="prompt-card">
+                <div class="meta-tags" id="tdWordMetaTags"></div>
+                <div class="chinese-hint" id="tdChineseHintText">加载中...</div>
+                <div class="word-mask-dots" id="tdWordMaskDots"></div>
+
+                <div class="audio-controls">
+                    <button class="btn btn-audio-main" id="tdMainAudioBtn" type="button" onclick="playTdCurrentAudio(0.9, { isUserGesture: true })">
+                        🎵 词典原声 (Tab)
+                    </button>
+                    <button class="btn btn-audio-slow" type="button" onclick="playTdCurrentAudio(0.62, { isUserGesture: true })">
+                        🐢 慢速 (0.6x)
+                    </button>
+                </div>
+                <div id="tdAudioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
+                    🔇 iPad 浏览器拦截了自动发声，点此处或任意位置立即恢复自动朗读
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="text" id="tdSpellInput" class="spell-input"
+                       placeholder="在此盲写英文拼写（大小写均可）..."
+                       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin">
+            </div>
+
+            <div class="action-row">
+                <button class="btn btn-submit" id="tdSubmitBtn" onclick="handleTdSubmit()">
+                    ✅ 提交检验 (Enter)
+                </button>
+                <button class="btn btn-quit" onclick="returnTdToHome()">
+                    返回小框主页
+                </button>
+            </div>
+
+            <div class="feedback-box" id="tdFeedbackBox"></div>
+
+            <div class="shortcut-tip">
+                在此输入框内：<span class="kbd">Enter</span> 提交检验 &nbsp;|&nbsp; <span class="kbd">Tab</span> 重播当前单词发音（星期/月份大小写均可判对）
+            </div>
+        </div>
+
+        <!-- 3. 日期时间专项单局结算界面 -->
+        <div id="tdSummaryScreen" class="summary-area">
+            <div class="summary-score-circle" style="border-color: #22d3ee;">
+                <b id="tdSummaryAccuracy">100%</b>
+                <span>一次拼对率</span>
+            </div>
+            <h2 style="margin-bottom: 8px;" id="tdSummaryHeadline">🎉 日期与时间专项默写完成！</h2>
+            <div class="checkin-banner" id="tdSummaryCheckinBanner">📅 今日打卡与专项进度已同步！</div>
+            <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 16px;" id="tdSummarySubtext"></p>
+
+            <div id="tdSummaryMistakesContainer" style="display: none;">
+                <div style="text-align: left; font-size: 13px; color: #fca5a5; font-weight: 700; margin-bottom: 6px;">
+                    🚨 本局拼错过的日期/时间词（点击可听原声复习）：
+                </div>
+                <div class="mistake-review-list" id="tdSummaryMistakeList"></div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
+                <button class="btn btn-start-td" style="flex: 2;" onclick="startTdSession()">
+                    🗓️ 再来一轮默写
+                </button>
+                <button class="btn btn-audio-slow" id="tdRetrySessionMistakesBtn" style="flex: 1; display: none;" onclick="startTdSessionWithMistakes()">
+                    💀 立即重刷本局错词
+                </button>
+                <button class="btn btn-quit" onclick="returnTdToHome()">
+                    返回小框主页
                 </button>
             </div>
         </div>
@@ -4303,6 +4677,39 @@
         HF_WORD_TO_IDX[w.word.toLowerCase()] = idx;
     });
 
+    // 星期（周一~周日）+ 月份（1~12月）+ 时间单位（小时/分钟/秒/月/周）共 24 词专项默写库
+    const timeDictWordList = [
+        { word: 'Monday',    hint: '星期一（周一）', shortHint: '周一',  cat: 'weekdays', catLabel: '📅 星期',     tip: 'Mon-day' },
+        { word: 'Tuesday',   hint: '星期二（周二）', shortHint: '周二',  cat: 'weekdays', catLabel: '📅 星期',     tip: '易混 Thursday：周二是 Tues-day' },
+        { word: 'Wednesday', hint: '星期三（周三）', shortHint: '周三',  cat: 'weekdays', catLabel: '📅 星期',     tip: '高频拼写坑：中间有不发音的 d (Wed-nes-day)' },
+        { word: 'Thursday',  hint: '星期四（周四）', shortHint: '周四',  cat: 'weekdays', catLabel: '📅 星期',     tip: '易混 Tuesday：周四是 Thurs-day' },
+        { word: 'Friday',    hint: '星期五（周五）', shortHint: '周五',  cat: 'weekdays', catLabel: '📅 星期',     tip: 'Fri-day' },
+        { word: 'Saturday',  hint: '星期六（周六）', shortHint: '周六',  cat: 'weekdays', catLabel: '📅 星期',     tip: 'Sat-ur-day（注意 ur 不是 er）' },
+        { word: 'Sunday',    hint: '星期日（周日）', shortHint: '周日',  cat: 'weekdays', catLabel: '📅 星期',     tip: 'Sun-day' },
+        { word: 'January',   hint: '1月（一月）',   shortHint: '1月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: 'Jan-u-ary（注意中间的 u）' },
+        { word: 'February',  hint: '2月（二月）',   shortHint: '2月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: '头号拼写坑：不要漏掉中间的 r (Feb-ru-ary)' },
+        { word: 'March',     hint: '3月（三月）',   shortHint: '3月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: 'Mar-ch' },
+        { word: 'April',     hint: '4月（四月）',   shortHint: '4月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: 'A-pril' },
+        { word: 'May',       hint: '5月（五月）',   shortHint: '5月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: '最短的月份（3字母）' },
+        { word: 'June',      hint: '6月（六月）',   shortHint: '6月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: '易混 July：6月是 June' },
+        { word: 'July',      hint: '7月（七月）',   shortHint: '7月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: '易混 June：7月是 July' },
+        { word: 'August',    hint: '8月（八月）',   shortHint: '8月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: 'Au-gust（注意开头 Au）' },
+        { word: 'September', hint: '9月（九月）',   shortHint: '9月',   cat: 'months',   catLabel: '🗓️ 月份',     tip: 'Sep-tem-ber（别漏 p 和 tem）' },
+        { word: 'October',   hint: '10月（十月）',  shortHint: '10月',  cat: 'months',   catLabel: '🗓️ 月份',     tip: 'Oc-to-ber' },
+        { word: 'November',  hint: '11月（十一月）', shortHint: '11月', cat: 'months',   catLabel: '🗓️ 月份',     tip: 'No-vem-ber' },
+        { word: 'December',  hint: '12月（十二月）', shortHint: '12月', cat: 'months',   catLabel: '🗓️ 月份',     tip: 'De-cem-ber（中间是 c 不是 s）' },
+        { word: 'hour',      hint: '小时',          shortHint: '小时',  cat: 'units',    catLabel: '⏱️ 时间单位', tip: '注意开头不发音的 h (h-o-u-r)' },
+        { word: 'minute',    hint: '分钟',          shortHint: '分钟',  cat: 'units',    catLabel: '⏱️ 时间单位', tip: 'min-ute（别写成 minite）' },
+        { word: 'second',    hint: '秒',            shortHint: '秒',    cat: 'units',    catLabel: '⏱️ 时间单位', tip: 'sec-ond（注意结尾 ond）' },
+        { word: 'month',     hint: '月（月份）',    shortHint: '月',    cat: 'units',    catLabel: '⏱️ 时间单位', tip: 'm-o-n-t-h（别和 mouth 混淆）' },
+        { word: 'week',      hint: '周（星期）',    shortHint: '周',    cat: 'units',    catLabel: '⏱️ 时间单位', tip: 'w-e-e-k（双 e，别和 weak 混淆）' }
+    ];
+
+    const TD_WORD_TO_IDX = {};
+    timeDictWordList.forEach((w, idx) => {
+        TD_WORD_TO_IDX[w.word.toLowerCase()] = idx;
+    });
+
     // 雅思阅读考点词 538 完整同义替换库（全 3 类共 376 组，含 151 个核心彩色同义替换）
     const syn538WordList = [{"id":1,"tier":1,"word":"resemble","pos":"v","meaning":"v.像，与……相似","syns":["like","look like","be similar to"],"core":["be similar to"]},{"id":2,"tier":1,"word":"recognize","pos":"v","meaning":"v.认出，识别；承认","syns":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend","understand","know"],"core":["perceive","acknowledge","realize","appreciate","admit","identify","comprehend"]},{"id":3,"tier":1,"word":"adjust","pos":"v","meaning":"v.调整，使适合","syns":["change","modify","shift","alter"],"core":["change","modify","shift","alter"]},{"id":4,"tier":1,"word":"approach","pos":"n","meaning":"n.方法","syns":["method","way"]},{"id":5,"tier":1,"word":"fundamental","pos":"adj","meaning":"adj.基本的，基础的","syns":["rudimentary","preliminary","basic"],"core":["rudimentary","preliminary"]},{"id":6,"tier":1,"word":"rely on","pos":"phrase","meaning":"依靠，依赖","syns":["depend on"],"core":["depend on"]},{"id":7,"tier":1,"word":"domestic","pos":"adj","meaning":"adj.家庭的；国内的","syns":["home","local","national"]},{"id":8,"tier":1,"word":"measure","pos":"v","meaning":"v.测量","syns":["calculate","assess","evaluate"],"core":["calculate","assess","evaluate"]},{"id":9,"tier":1,"word":"trait","pos":"n","meaning":"n.特性，特征","syns":["characteristic","feature","property"]},{"id":10,"tier":1,"word":"coin","pos":"v","meaning":"v.创造","syns":["first used","invent"]},{"id":11,"tier":1,"word":"artificial","pos":"adj","meaning":"adj.人造的，仿造的","syns":["synthetic","man-made"],"core":["synthetic"]},{"id":12,"tier":1,"word":"prompt","pos":"v","meaning":"v.促进，激起","syns":["initiate","immediately"]},{"id":13,"tier":1,"word":"exchange","pos":"v","meaning":"v.交换","syns":["share","apply A to B"],"core":["apply A to B"]},{"id":14,"tier":1,"word":"underlie","pos":"v","meaning":"v.成为……基础","syns":["based on","ground","root"],"core":["based on"]},{"id":15,"tier":1,"word":"ignore","pos":"v","meaning":"v.忽视，不顾","syns":["neglect","overlook","underestimate"],"core":["neglect","overlook","underestimate"]},{"id":16,"tier":1,"word":"fertiliser","pos":"n","meaning":"n.化肥，肥料","syns":["chemical","toxic","unnatural"],"core":["toxic"]},{"id":17,"tier":1,"word":"that*","pos":"func","meaning":"pron.那；那个","syns":["this","it","they","those","these","such"],"note":"指代是雅思阅读的重要考点"},{"id":18,"tier":1,"word":"and*","pos":"func","meaning":"conj.和，而且","syns":["or","as well as","both...and","not only...but also...","other than","in addition","besides","on the one hand...on the other hand...","neither...nor..."],"note":"并列结构是雅思阅读的重要考点"},{"id":19,"tier":1,"word":"rather than*","pos":"func","meaning":"而非，不是","syns":["but","yet","however","whereas","nonetheless","nevertheless","although","notwithstanding","though","instead"],"note":"转折结构是雅思阅读的重要考点"},{"id":20,"tier":1,"word":"thanks to*","pos":"func","meaning":"由于，幸亏","syns":["stem from","derive","owing to","due to","according to","because of","on account of","as a result of","leading to","because","since","for","in that","as","therefore","hence"],"core":["stem from","derive","owing to"],"note":"因果关系是雅思阅读重要考点"},{"id":21,"tier":2,"word":"diversity","pos":"n","meaning":"n.多样性，差异","syns":["variety","difference"],"core":["variety"]},{"id":22,"tier":2,"word":"detect","pos":"v","meaning":"v.查明，发现","syns":["find","look for","seek","search"],"core":["seek"]},{"id":23,"tier":2,"word":"isolate","pos":"v","meaning":"v.使隔离，使孤立","syns":["inaccessible"],"core":["inaccessible"]},{"id":24,"tier":2,"word":"avoid","pos":"v","meaning":"v.避免","syns":["escape","evitable"],"core":["escape","evitable"]},{"id":25,"tier":2,"word":"budget","pos":"n","meaning":"n.预算","syns":["fund","financial"],"core":["fund","financial"]},{"id":26,"tier":2,"word":"adapt to","pos":"phrase","meaning":"使适应","syns":["fit","suit"]},{"id":27,"tier":2,"word":"alternative","pos":"adj","meaning":"adj.供替代的，供选择的；n.替代品","syns":["substitute"],"core":["substitute"]},{"id":28,"tier":2,"word":"compensate","pos":"v","meaning":"v./n.补偿，赔偿","syns":["make up","offset"],"core":["make up","offset"]},{"id":29,"tier":2,"word":"component","pos":"n","meaning":"n.成分，要素","syns":["proportion"],"core":["proportion"]},{"id":30,"tier":2,"word":"military","pos":"adj","meaning":"adj.军事的","syns":["weapon","army"]},{"id":31,"tier":2,"word":"criteria","pos":"n","meaning":"n.标准","syns":["standard"],"core":["standard"]},{"id":32,"tier":2,"word":"curriculum","pos":"n","meaning":"n.课程","syns":["syllabus","course of study"],"core":["syllabus"]},{"id":33,"tier":2,"word":"feasible","pos":"adj","meaning":"adj.可行的","syns":["realistic","viable"],"core":["realistic","viable"]},{"id":34,"tier":2,"word":"constrain","pos":"v","meaning":"v.束缚，限制","syns":["stop","control"]},{"id":35,"tier":2,"word":"deficiency","pos":"n","meaning":"n.缺陷，缺点","syns":["shortage","defect","weakness"],"core":["defect"]},{"id":36,"tier":2,"word":"supplement","pos":"v","meaning":"v.补充","syns":["provision"],"core":["provision"]},{"id":37,"tier":2,"word":"distinguish","pos":"v","meaning":"v.区别，辨别","syns":["separate","differentiate"],"core":["differentiate"]},{"id":38,"tier":2,"word":"analyze","pos":"v","meaning":"v.分析，解释","syns":["examine","diagnose"],"core":["diagnose"]},{"id":39,"tier":2,"word":"emphasize","pos":"v","meaning":"v.强调，着重","syns":["focus on","stress"],"core":["focus on","stress"]},{"id":40,"tier":2,"word":"enormous","pos":"adj","meaning":"adj.庞大的，巨大的","syns":["massive","large"],"core":["massive"]},{"id":41,"tier":2,"word":"imitate","pos":"v","meaning":"v.模仿","syns":["mimic","copy"],"core":["mimic"]},{"id":42,"tier":2,"word":"impair","pos":"v","meaning":"v.削弱，减少","syns":["damage","diminish","decrease"],"core":["diminish"]},{"id":43,"tier":2,"word":"hinder","pos":"v","meaning":"v.阻碍","syns":["impede","prevent","deter","obstacle"],"core":["impede","prevent","deter","obstacle"]},{"id":44,"tier":2,"word":"legitimate","pos":"adj","meaning":"adj.合法的","syns":["legal"],"core":["legal"]},{"id":45,"tier":2,"word":"limitation","pos":"n","meaning":"n.限制","syns":["restriction"],"core":["restriction"]},{"id":46,"tier":2,"word":"convention","pos":"n","meaning":"n.手法；习俗","syns":["method","tradition"]},{"id":47,"tier":2,"word":"demanding","pos":"adj","meaning":"adj.苛求的","syns":["troublesome"]},{"id":48,"tier":2,"word":"determine","pos":"v","meaning":"v.决定","syns":["decide"]},{"id":49,"tier":2,"word":"accelerate","pos":"v","meaning":"v.加速，促进；强调","syns":["speed up"]},{"id":50,"tier":2,"word":"ancient","pos":"adj","meaning":"adj.古代的；古老的","syns":["aged","old"]},{"id":51,"tier":2,"word":"beneficial","pos":"adj","meaning":"adj.有益的","syns":["helpful","advantageous","wholesome"],"core":["wholesome"]},{"id":52,"tier":2,"word":"chronic","pos":"adj","meaning":"adj.慢性的，长期性的","syns":["lasting"]},{"id":53,"tier":2,"word":"conscious","pos":"adj","meaning":"adj.有意识的，神志清醒的","syns":["aware","knowing"],"core":["aware"]},{"id":54,"tier":2,"word":"minimize","pos":"v","meaning":"v.最小化，使……减少到最少","syns":["reduce","lessen"]},{"id":55,"tier":2,"word":"immunity","pos":"n","meaning":"n.免疫力","syns":["resistance"],"core":["resistance"]},{"id":56,"tier":2,"word":"imperative","pos":"adj","meaning":"adj.必要的，紧急的","syns":["compelling","necessary","urgent"],"core":["necessary"]},{"id":57,"tier":2,"word":"secrete","pos":"v","meaning":"v.分泌","syns":["discharge","exude"],"core":["discharge","exude"]},{"id":58,"tier":2,"word":"exaggerate","pos":"v","meaning":"v.夸大，夸张","syns":["overstate"]},{"id":59,"tier":2,"word":"transmit","pos":"v","meaning":"v.传达，传输","syns":["pass","send","transfer"]},{"id":60,"tier":2,"word":"extinct","pos":"adj","meaning":"adj./v.灭绝","syns":["die out","lost"]},{"id":61,"tier":2,"word":"exclusive","pos":"adj","meaning":"adj.独有的；排外的；专一的","syns":["only"],"core":["only"]},{"id":62,"tier":2,"word":"guarantee","pos":"v","meaning":"v.保证，担保","syns":["assure"],"core":["assure"]},{"id":63,"tier":2,"word":"inherit","pos":"v","meaning":"v.继承","syns":["receive"]},{"id":64,"tier":2,"word":"witness","pos":"n","meaning":"n.见证，证据；目击者","syns":["view","see"]},{"id":65,"tier":2,"word":"magnetic","pos":"adj","meaning":"adj.有磁性的","syns":["attractive"]},{"id":66,"tier":2,"word":"loss","pos":"n","meaning":"n.减少；亏损；失败；遗失","syns":["waste","gone"]},{"id":67,"tier":2,"word":"option","pos":"n","meaning":"n.选择","syns":["choice"]},{"id":68,"tier":2,"word":"prefer to","pos":"phrase","meaning":"更喜欢","syns":["rather"],"core":["rather"]},{"id":69,"tier":2,"word":"priority","pos":"n","meaning":"n.优先权","syns":["preference","preferential"],"core":["preference"]},{"id":70,"tier":2,"word":"primary","pos":"adj","meaning":"adj.主要的","syns":["principle","main"],"core":["principle","main"]},{"id":71,"tier":2,"word":"principle","pos":"n","meaning":"n.原理","syns":["rule"]},{"id":72,"tier":2,"word":"potential","pos":"n","meaning":"n.潜能；adj.潜在的","syns":["possibility"]},{"id":73,"tier":2,"word":"quantity","pos":"n","meaning":"n.量，数量","syns":["number"]},{"id":74,"tier":2,"word":"settle","pos":"v","meaning":"v.解决；定居，稳定","syns":["fix","figure out"]},{"id":75,"tier":2,"word":"sophisticate","pos":"v","meaning":"v.使复杂","syns":["complicate"],"core":["complicate"]},{"id":76,"tier":2,"word":"specific","pos":"adj","meaning":"adj.明确的；特殊的","syns":["detailed","particular"],"core":["detailed","particular"]},{"id":77,"tier":2,"word":"survive","pos":"v","meaning":"v.存活，幸存","syns":["remain"]},{"id":78,"tier":2,"word":"swift","pos":"adj","meaning":"adj.迅速的，敏捷的，立刻的","syns":["quick","rapid"]},{"id":79,"tier":2,"word":"unexpectedly","pos":"adv","meaning":"adv.出乎意料地","syns":["surprising"]},{"id":80,"tier":2,"word":"surrounding","pos":"n","meaning":"n.环境","syns":["setting","environment"],"core":["setting","environment"]},{"id":81,"tier":2,"word":"attempt","pos":"n","meaning":"n.试图，尝试","syns":["try","test"]},{"id":82,"tier":2,"word":"expertise","pos":"n","meaning":"n.专门技术","syns":["knowledge","skill"]},{"id":83,"tier":2,"word":"faculty","pos":"n","meaning":"n.能力，才能；全体教员","syns":["ability"]},{"id":84,"tier":2,"word":"donate","pos":"v","meaning":"v.捐赠","syns":["contribute"],"core":["contribute"]},{"id":85,"tier":2,"word":"dynamics","pos":"n","meaning":"n.动力学","syns":["energy","force","move"]},{"id":86,"tier":2,"word":"incentive","pos":"n","meaning":"n.刺激，鼓励；动机","syns":["motive","stimulus"],"core":["motive","stimulus"]},{"id":87,"tier":2,"word":"mortality","pos":"n","meaning":"n.死亡率","syns":["death"]},{"id":88,"tier":2,"word":"peripheral","pos":"adj","meaning":"adj.外围的，次要的","syns":["unimportant","minor"]},{"id":89,"tier":2,"word":"vicinity","pos":"n","meaning":"n.邻近，附近","syns":["neighbourhood","nearby"]},{"id":90,"tier":2,"word":"threaten","pos":"v","meaning":"v.威胁，危及","syns":["endanger","jeopardize","risk","hazard"],"core":["endanger","jeopardize","risk","hazard"]},{"id":91,"tier":2,"word":"practice","pos":"n","meaning":"n.实行；练习","syns":["method","exercise"]},{"id":92,"tier":2,"word":"bacteria","pos":"n","meaning":"n.细菌","syns":["virus","germ","microbe"],"core":["virus","germ","microbe"]},{"id":93,"tier":2,"word":"be subject to","pos":"phrase","meaning":"受……支配","syns":["face"]},{"id":94,"tier":2,"word":"be liable to","pos":"phrase","meaning":"易于……","syns":["potential"]},{"id":95,"tier":2,"word":"innate","pos":"adj","meaning":"adj.天生的；内在的，直觉的","syns":["built-in","inborn"]},{"id":96,"tier":2,"word":"pattern","pos":"n","meaning":"n.模式","syns":["formation"],"core":["formation"]},{"id":97,"tier":2,"word":"therapy","pos":"n","meaning":"n.治疗，理疗","syns":["treatment"]},{"id":98,"tier":2,"word":"original","pos":"adj","meaning":"adj.原始的，最初的","syns":["initial","first"],"core":["initial","first"]},{"id":99,"tier":2,"word":"confidential","pos":"adj","meaning":"adj.机密的，秘密的","syns":["undisclosed","secret","hidden"]},{"id":100,"tier":2,"word":"cognitive","pos":"adj","meaning":"adj.认知的","syns":["mental"]},{"id":101,"tier":2,"word":"comply with","pos":"phrase","meaning":"照做，遵守","syns":["obey"],"core":["obey"]},{"id":102,"tier":2,"word":"consult","pos":"v","meaning":"v.查阅，商量，请教，咨询","syns":["ask for advice"]},{"id":103,"tier":2,"word":"superior","pos":"adj","meaning":"adj.上级的；优秀的","syns":["higher","upper"]},{"id":104,"tier":2,"word":"co-operation","pos":"n","meaning":"n.合作，协作","syns":["support","work together"]},{"id":105,"tier":2,"word":"co-ordinate","pos":"v","meaning":"v.使……协调","syns":["organize","harmonize"],"core":["organize","harmonize"]},{"id":106,"tier":2,"word":"differ","pos":"v","meaning":"v.使……相异；使……不同","syns":["vary"],"core":["vary"]},{"id":107,"tier":2,"word":"cue","pos":"n","meaning":"n.线索","syns":["hint","clue"],"core":["hint","clue"]},{"id":108,"tier":2,"word":"signal","pos":"n","meaning":"n.信号","syns":["symbol","mark","sign"],"core":["symbol"]},{"id":109,"tier":2,"word":"abandon","pos":"v","meaning":"v.放弃，遗弃","syns":["quit","give up","forsake","derelict"]},{"id":110,"tier":2,"word":"halt","pos":"n","meaning":"n./v.停止","syns":["stop","quit"]},{"id":111,"tier":2,"word":"fragile","pos":"adj","meaning":"adj.脆弱的","syns":["vulnerable"],"core":["vulnerable"]},{"id":112,"tier":2,"word":"retain","pos":"v","meaning":"v.记住，保留","syns":["maintain"]},{"id":113,"tier":2,"word":"vanish","pos":"v","meaning":"v.消失，绝迹","syns":["disappear"]},{"id":114,"tier":2,"word":"delivery","pos":"n","meaning":"n.递送","syns":["send"]},{"id":115,"tier":2,"word":"erode","pos":"v","meaning":"v.侵蚀","syns":["rust","damage"]},{"id":116,"tier":2,"word":"induce","pos":"v","meaning":"v.引起，引诱","syns":["cause","lead to"]},{"id":117,"tier":2,"word":"stable","pos":"adj","meaning":"adj.稳定的","syns":["constant","unchanged"]},{"id":118,"tier":2,"word":"integrate","pos":"v","meaning":"v.使……成整体","syns":["combine","whole"]},{"id":119,"tier":2,"word":"equal","pos":"adj","meaning":"adj.平等的；相等的；胜任的","syns":["fair","even"],"core":["fair","even"]},{"id":120,"tier":2,"word":"grant","pos":"v","meaning":"v.拨款；授予","syns":["offer"]},{"id":121,"tier":3,"word":"accumulate","pos":"v","meaning":"v.积累，积聚","syns":["gather"]},{"id":122,"tier":3,"word":"addictive","pos":"adj","meaning":"adj.上瘾的","syns":["habit"]},{"id":123,"tier":3,"word":"adversity","pos":"n","meaning":"n.逆境，不幸","syns":["trouble"]},{"id":124,"tier":3,"word":"aggression","pos":"n","meaning":"n.侵犯，侵害","syns":["attack"]},{"id":125,"tier":3,"word":"agreeable","pos":"adj","meaning":"adj.令人愉快的；合适的；和蔼可亲的","syns":["pleasant"]},{"id":126,"tier":3,"word":"aid","pos":"n","meaning":"n.援助，帮助","syns":["help"]},{"id":127,"tier":3,"word":"allergic","pos":"adj","meaning":"adj.过敏的；对……极讨厌的","syns":["irritate"]},{"id":128,"tier":3,"word":"altitude","pos":"n","meaning":"n.高度，海拔","syns":["height"]},{"id":129,"tier":3,"word":"application","pos":"n","meaning":"n.应用","syns":["utilization"],"core":["utilization"]},{"id":130,"tier":3,"word":"approve","pos":"v","meaning":"v.批准","syns":["agree"]},{"id":131,"tier":3,"word":"array","pos":"n","meaning":"n.排列，大批","syns":["order"]},{"id":132,"tier":3,"word":"assign","pos":"v","meaning":"v.分配，指派","syns":["allocate"],"core":["allocate"]},{"id":133,"tier":3,"word":"association","pos":"n","meaning":"n.协会，联盟；联系","syns":["union"]},{"id":134,"tier":3,"word":"attitude","pos":"n","meaning":"n.看法，态度","syns":["opinion"]},{"id":135,"tier":3,"word":"authority","pos":"n","meaning":"n.当局，权威","syns":["government"]},{"id":136,"tier":3,"word":"be consistent with","pos":"phrase","meaning":"与……一致","syns":["compatible"],"core":["compatible"]},{"id":137,"tier":3,"word":"bear","pos":"v","meaning":"v.承担；忍受","syns":["tolerate"],"core":["tolerate"]},{"id":138,"tier":3,"word":"blight","pos":"v","meaning":"v.损害；枯萎","syns":["destroy"]},{"id":139,"tier":3,"word":"boundary","pos":"n","meaning":"n.边界；底线","syns":["barrier"],"core":["barrier"]},{"id":140,"tier":3,"word":"bungle","pos":"v","meaning":"v.搞糟，拙劣地工作","syns":["mishandle"]},{"id":141,"tier":3,"word":"burden","pos":"n","meaning":"n.负担","syns":["load"]},{"id":142,"tier":3,"word":"calamity","pos":"n","meaning":"n.灾难","syns":["disaster"],"core":["disaster"]},{"id":143,"tier":3,"word":"capacity","pos":"n","meaning":"n.容量","syns":["volume"]},{"id":144,"tier":3,"word":"catastrophic","pos":"adj","meaning":"adj.灾难的","syns":["disastrous"]},{"id":145,"tier":3,"word":"cater","pos":"v","meaning":"v.迎合；满足需求","syns":["serve"]},{"id":146,"tier":3,"word":"certify","pos":"v","meaning":"v.证明，保证","syns":["verify"]},{"id":147,"tier":3,"word":"civic","pos":"adj","meaning":"adj.市民的，城市的","syns":["municipal"],"core":["municipal"]},{"id":148,"tier":3,"word":"comment","pos":"n","meaning":"n.评论；意见；v.评论","syns":["remark"]},{"id":149,"tier":3,"word":"commitment","pos":"n","meaning":"n.承诺，许诺，义务；致力","syns":["engagement"],"core":["engagement"]},{"id":150,"tier":3,"word":"communal","pos":"adj","meaning":"adj.公共的，公社的","syns":["public"]},{"id":151,"tier":3,"word":"commute","pos":"v","meaning":"v.通勤；用……交换","syns":["travel"]},{"id":152,"tier":3,"word":"compare","pos":"v","meaning":"v.与……相比较","syns":["contrast"],"core":["contrast"]},{"id":153,"tier":3,"word":"conceal","pos":"v","meaning":"v.隐藏；隐瞒","syns":["hide"]},{"id":154,"tier":3,"word":"concentrate","pos":"v","meaning":"v.专心于；集中","syns":["focus"]},{"id":155,"tier":3,"word":"concur","pos":"v","meaning":"v.同意","syns":["agree"]},{"id":156,"tier":3,"word":"confer","pos":"v","meaning":"v.授予，给予","syns":["grant"]},{"id":157,"tier":3,"word":"conflict","pos":"n","meaning":"n.冲突，矛盾","syns":["unharmonious"]},{"id":158,"tier":3,"word":"confuse","pos":"v","meaning":"v.使混乱，使迷惑","syns":["puzzle"],"core":["puzzle"]},{"id":159,"tier":3,"word":"conservative","pos":"adj","meaning":"adj.保守的","syns":["traditional"]},{"id":160,"tier":3,"word":"considerable","pos":"adj","meaning":"adj.相当大的，重要的","syns":["significant"]},{"id":161,"tier":3,"word":"contingent","pos":"adj","meaning":"adj.因情况而异的","syns":["uncertain"]},{"id":162,"tier":3,"word":"controversial","pos":"adj","meaning":"adj.有争论的","syns":["disputable"]},{"id":163,"tier":3,"word":"correlation","pos":"n","meaning":"n.相关，关联","syns":["link"],"core":["link"]},{"id":164,"tier":3,"word":"courtship","pos":"n","meaning":"n.求爱（时期）","syns":["mate"]},{"id":165,"tier":3,"word":"crash","pos":"n","meaning":"n.碰撞","syns":["collapse"],"core":["collapse"]},{"id":166,"tier":3,"word":"credibility","pos":"n","meaning":"n.可信性","syns":["reliance"],"core":["reliance"]},{"id":167,"tier":3,"word":"criminal","pos":"n","meaning":"n.罪犯，犯人","syns":["conviction"],"core":["conviction"]},{"id":168,"tier":3,"word":"crisis","pos":"n","meaning":"n.危机","syns":["risk"]},{"id":169,"tier":3,"word":"criticism","pos":"n","meaning":"n.评论，批评","syns":["condemn"],"core":["condemn"]},{"id":170,"tier":3,"word":"curb","pos":"v","meaning":"v.限制，抑制","syns":["restrict"]},{"id":171,"tier":3,"word":"damp","pos":"adj","meaning":"adj.潮湿的","syns":["wet"]},{"id":172,"tier":3,"word":"dazzle","pos":"v","meaning":"v.使目眩；使……眼花","syns":["flash"]},{"id":173,"tier":3,"word":"deadline","pos":"n","meaning":"n.最后期限","syns":["limit"]},{"id":174,"tier":3,"word":"delay","pos":"n","meaning":"n.延期，耽搁","syns":["postpone"],"core":["postpone"]},{"id":175,"tier":3,"word":"democratic","pos":"adj","meaning":"adj.民主的","syns":["republic"]},{"id":176,"tier":3,"word":"demographic","pos":"adj","meaning":"adj.人口统计学的；人口学","syns":["population statistic"]},{"id":177,"tier":3,"word":"dental","pos":"adj","meaning":"adj.牙科的，牙齿的","syns":["teeth"]},{"id":178,"tier":3,"word":"depression","pos":"n","meaning":"n.抑郁，沮丧","syns":["frustration"],"core":["frustration"]},{"id":179,"tier":3,"word":"designate","pos":"v","meaning":"v.指定；指派，标出","syns":["appoint"]},{"id":180,"tier":3,"word":"detain","pos":"v","meaning":"v.留住","syns":["hold"]},{"id":181,"tier":3,"word":"devastate","pos":"v","meaning":"v.毁坏，毁灭","syns":["wreck"],"core":["wreck"]},{"id":182,"tier":3,"word":"disclose","pos":"v","meaning":"v.公开；揭露","syns":["expose"],"core":["expose"]},{"id":183,"tier":3,"word":"disparate","pos":"adj","meaning":"adj.不同的","syns":["different"]},{"id":184,"tier":3,"word":"display","pos":"n","meaning":"n./v.显示","syns":["show"]},{"id":185,"tier":3,"word":"disrupt","pos":"v","meaning":"v.破坏","syns":["destroy"]},{"id":186,"tier":3,"word":"distract","pos":"v","meaning":"v.转移，分心","syns":["divert"],"core":["divert"]},{"id":187,"tier":3,"word":"distribute","pos":"v","meaning":"v.分配，分发","syns":["spread"]},{"id":188,"tier":3,"word":"documentation","pos":"n","meaning":"n.文件；文献","syns":["record"],"core":["record"]},{"id":189,"tier":3,"word":"domain","pos":"n","meaning":"n.领域","syns":["field"]},{"id":190,"tier":3,"word":"dominant","pos":"adj","meaning":"adj.占优势的，占支配地位的","syns":["overbearing"]},{"id":191,"tier":3,"word":"dramatic","pos":"adj","meaning":"adj.戏剧化的；激动人心的，引人注意的","syns":["striking"]},{"id":192,"tier":3,"word":"drought","pos":"n","meaning":"n.干旱","syns":["dry"]},{"id":193,"tier":3,"word":"durable","pos":"adj","meaning":"adj.持久的","syns":["lasting"]},{"id":194,"tier":3,"word":"eco-friendly","pos":"adj","meaning":"adj.生态友好的，环保的","syns":["environmentally-friendly"]},{"id":195,"tier":3,"word":"elaborate","pos":"v","meaning":"v.详细阐述，详细叙述","syns":["illustrate"],"core":["illustrate"]},{"id":196,"tier":3,"word":"elderly","pos":"adj","meaning":"adj.高龄的","syns":["aged"]},{"id":197,"tier":3,"word":"eliminate","pos":"v","meaning":"v.消除，排除","syns":["dispose"]},{"id":198,"tier":3,"word":"elusive","pos":"adj","meaning":"adj.难懂的，难捉摸的；行踪隐秘的","syns":["hard"]},{"id":199,"tier":3,"word":"encyclopaedia","pos":"n","meaning":"n.百科全书","syns":["entire range of knowledge"]},{"id":200,"tier":3,"word":"entrepreneur","pos":"n","meaning":"n.企业家","syns":["boss"]},{"id":201,"tier":3,"word":"equator","pos":"n","meaning":"n.赤道","syns":["geography"]},{"id":202,"tier":3,"word":"erratically","pos":"adv","meaning":"adv.不定地，无规律地","syns":["unpredictably"]},{"id":203,"tier":3,"word":"established","pos":"adj","meaning":"adj.确定的；已制定的，已建立的","syns":["built"]},{"id":204,"tier":3,"word":"estate","pos":"n","meaning":"n.房地产","syns":["property"]},{"id":205,"tier":3,"word":"ethical","pos":"adj","meaning":"adj.道德的","syns":["moral"],"core":["moral"]},{"id":206,"tier":3,"word":"eventually","pos":"adv","meaning":"adv.最后，终于","syns":["finally"]},{"id":207,"tier":3,"word":"evidence","pos":"n","meaning":"n.迹象；证据","syns":["proof"],"core":["proof"]},{"id":208,"tier":3,"word":"evolve","pos":"v","meaning":"v.进化，发展；逐渐形成","syns":["develop"]},{"id":209,"tier":3,"word":"exhausted","pos":"adj","meaning":"adj.疲惫的，耗尽的","syns":["fatigue"],"core":["fatigue"]},{"id":210,"tier":3,"word":"experiment","pos":"n","meaning":"n.试验，实验","syns":["test"]},{"id":211,"tier":3,"word":"exceptional","pos":"adj","meaning":"adj.异常的，特别出色的","syns":["extreme","utmost"],"core":["extreme"]},{"id":212,"tier":3,"word":"explicit","pos":"adj","meaning":"adj.明确的","syns":["clear"]},{"id":213,"tier":3,"word":"exploit","pos":"v","meaning":"v.开发，利用","syns":["use"]},{"id":214,"tier":3,"word":"extend","pos":"v","meaning":"v.扩展，延伸，推广","syns":["expand"]},{"id":215,"tier":3,"word":"extract","pos":"n","meaning":"n.摘录；v.提取","syns":["quotation"],"core":["quotation"]},{"id":216,"tier":3,"word":"famine","pos":"n","meaning":"n.饥荒","syns":["hunger"]},{"id":217,"tier":3,"word":"finite","pos":"adj","meaning":"adj.有限的","syns":["limited"]},{"id":218,"tier":3,"word":"fitness","pos":"n","meaning":"n.健康","syns":["health"]},{"id":219,"tier":3,"word":"foe","pos":"n","meaning":"n.敌人，危害物","syns":["enemy"]},{"id":220,"tier":3,"word":"format","pos":"n","meaning":"n.格式","syns":["structure"]},{"id":221,"tier":3,"word":"fragment","pos":"n","meaning":"n.碎片","syns":["piece"]},{"id":222,"tier":3,"word":"freeze","pos":"n","meaning":"n./v.冰冻，冻结","syns":["chill"]},{"id":223,"tier":3,"word":"fulfill","pos":"v","meaning":"v.满足，实现","syns":["execute"],"core":["execute"]},{"id":224,"tier":3,"word":"gene","pos":"n","meaning":"n.基因","syns":["factor"]},{"id":225,"tier":3,"word":"gifted","pos":"adj","meaning":"adj.有天赋的，有才华的","syns":["talented"],"core":["talented"]},{"id":226,"tier":3,"word":"graphic","pos":"adj","meaning":"adj.形象的；图解的","syns":["picture"]},{"id":227,"tier":3,"word":"habitat","pos":"n","meaning":"n.栖息地，住所","syns":["residence"]},{"id":228,"tier":3,"word":"harbor","pos":"v","meaning":"v.怀有；n.海港","syns":["hold"]},{"id":229,"tier":3,"word":"hardship","pos":"n","meaning":"n.困苦；苦难","syns":["difficult"]},{"id":230,"tier":3,"word":"harsh","pos":"adj","meaning":"adj.艰难的；严酷的","syns":["rough"]},{"id":231,"tier":3,"word":"hypothesis","pos":"n","meaning":"n.假设","syns":["assumption"],"core":["assumption"]},{"id":232,"tier":3,"word":"impact","pos":"n","meaning":"n.影响","syns":["influence"]},{"id":233,"tier":3,"word":"impressive","pos":"adj","meaning":"adj.感人的；给人深刻印象的","syns":["touching"]},{"id":234,"tier":3,"word":"in accordance with","pos":"phrase","meaning":"依照；与……一致","syns":["conform"],"core":["conform"]},{"id":235,"tier":3,"word":"inaccurate","pos":"adj","meaning":"adj.错误的","syns":["incorrect"]},{"id":236,"tier":3,"word":"inactive","pos":"adj","meaning":"adj.不活跃的，不活动的","syns":["passive"]},{"id":237,"tier":3,"word":"inappropriate","pos":"adj","meaning":"adj.不适当的","syns":["hard"]},{"id":238,"tier":3,"word":"indulge","pos":"v","meaning":"v.沉溺（于）","syns":["spoil"],"core":["spoil"]},{"id":239,"tier":3,"word":"infest","pos":"v","meaning":"v.侵害；寄生于","syns":["plague"],"core":["plague"]},{"id":240,"tier":3,"word":"installment","pos":"n","meaning":"n.安装；分期付款","syns":["payment on its completion"]},{"id":241,"tier":3,"word":"intelligence","pos":"n","meaning":"n.智力","syns":["mind"]},{"id":242,"tier":3,"word":"intense","pos":"adj","meaning":"adj.强烈的；紧张的；热情的","syns":["strong"]},{"id":243,"tier":3,"word":"interaction","pos":"n","meaning":"n.相互作用，交流互动","syns":["social activities"]},{"id":244,"tier":3,"word":"interference","pos":"n","meaning":"n.干涉","syns":["interdependence"]},{"id":245,"tier":3,"word":"interior","pos":"n","meaning":"n.内部；adj.内部的","syns":["inner"]},{"id":246,"tier":3,"word":"interrupt","pos":"v","meaning":"v.中断","syns":["stop"]},{"id":247,"tier":3,"word":"introverted","pos":"adj","meaning":"adj.内向的，含蓄的","syns":["shyness"]},{"id":248,"tier":3,"word":"involve","pos":"v","meaning":"v.包含，牵涉","syns":["associate"]},{"id":249,"tier":3,"word":"keen","pos":"adj","meaning":"adj.热切的；强烈的","syns":["strong"]},{"id":250,"tier":3,"word":"label","pos":"v","meaning":"v.打上标签","syns":["display"]},{"id":251,"tier":3,"word":"lack","pos":"v","meaning":"v.缺乏；不足","syns":["shortage"]},{"id":252,"tier":3,"word":"landscape","pos":"n","meaning":"n.风景","syns":["scene"]},{"id":253,"tier":3,"word":"likelihood","pos":"n","meaning":"n.可能性","syns":["chance"]},{"id":254,"tier":3,"word":"limb","pos":"n","meaning":"n.四肢","syns":["arm or leg"]},{"id":255,"tier":3,"word":"linguistic","pos":"adj","meaning":"adj.语言（学）的","syns":["language"]},{"id":256,"tier":3,"word":"log","pos":"v","meaning":"v.记录；n.原木","syns":["record"]},{"id":257,"tier":3,"word":"look-in","pos":"n","meaning":"n.成功的机会","syns":["opportunity","chance"],"core":["opportunity"]},{"id":258,"tier":3,"word":"lopsided","pos":"adj","meaning":"adj.不平衡的","syns":["uneven"]},{"id":259,"tier":3,"word":"mainly","pos":"adv","meaning":"adv.主要地，大体地","syns":["primarily"]},{"id":260,"tier":3,"word":"malfunction","pos":"v","meaning":"v.发生故障；不起作用","syns":["breakdown"]},{"id":261,"tier":3,"word":"mammal","pos":"n","meaning":"n.哺乳动物","syns":["creature"]},{"id":262,"tier":3,"word":"manage to do","pos":"phrase","meaning":"设法完成某事","syns":["success"]},{"id":263,"tier":3,"word":"manifest","pos":"v","meaning":"v.出现，表现","syns":["obvious"]},{"id":264,"tier":3,"word":"manufacture","pos":"n","meaning":"n./v.生产","syns":["produce"]},{"id":265,"tier":3,"word":"marine","pos":"adj","meaning":"adj.海产的；航海的；海运的","syns":["sea"]},{"id":266,"tier":3,"word":"mate","pos":"n","meaning":"n.配偶","syns":["spouse"],"core":["spouse"]},{"id":267,"tier":3,"word":"mechanism","pos":"n","meaning":"n.机制，原理","syns":["method"]},{"id":268,"tier":3,"word":"mental","pos":"adj","meaning":"adj.精神的，心理的","syns":["intelligent"]},{"id":269,"tier":3,"word":"mercury","pos":"n","meaning":"n.汞，水银","syns":["liquid metal"]},{"id":270,"tier":3,"word":"meteorological","pos":"adj","meaning":"adj.气象学的","syns":["weather"]},{"id":271,"tier":3,"word":"migrate","pos":"v","meaning":"v.转移，迁移","syns":["move"]},{"id":272,"tier":3,"word":"moisture","pos":"n","meaning":"n.水分，湿度","syns":["humidity"]},{"id":273,"tier":3,"word":"monitor","pos":"v","meaning":"v.监控","syns":["surveillance"],"core":["surveillance"]},{"id":274,"tier":3,"word":"motif","pos":"n","meaning":"n.主题；图形","syns":["theme"],"core":["theme"]},{"id":275,"tier":3,"word":"mould","pos":"v","meaning":"v.模压，塑造；塑造成","syns":["form"]},{"id":276,"tier":3,"word":"native","pos":"adj","meaning":"adj.本国的，土著的；天然的；天赋的","syns":["original"]},{"id":277,"tier":3,"word":"nocturnal","pos":"adj","meaning":"adj.夜间的，夜间发生的","syns":["night"]},{"id":278,"tier":3,"word":"norm","pos":"n","meaning":"n.规范","syns":["regulation"],"core":["regulation"]},{"id":279,"tier":3,"word":"notoriety","pos":"n","meaning":"n.名声","syns":["famous"]},{"id":280,"tier":3,"word":"objective","pos":"n","meaning":"n.目标，目的；adj.客观的","syns":["goal"]},{"id":281,"tier":3,"word":"obligation","pos":"n","meaning":"n.义务","syns":["responsibility"]},{"id":282,"tier":3,"word":"obscure","pos":"v","meaning":"v.掩盖，使模糊不清","syns":["hide"]},{"id":283,"tier":3,"word":"obtain","pos":"v","meaning":"v.获得","syns":["get"]},{"id":284,"tier":3,"word":"odd","pos":"adj","meaning":"adj.古怪的","syns":["strange"]},{"id":285,"tier":3,"word":"odour","pos":"n","meaning":"n.气味","syns":["smell"]},{"id":286,"tier":3,"word":"offensive","pos":"adj","meaning":"adj.冒犯的，无礼的","syns":["hostile"],"core":["hostile"]},{"id":287,"tier":3,"word":"official","pos":"n","meaning":"n.官员；adj.官方的","syns":["authority"]},{"id":288,"tier":3,"word":"optimum","pos":"n","meaning":"n.最佳效果；adj.最适宜的","syns":["best"]},{"id":289,"tier":3,"word":"ordinary","pos":"adj","meaning":"adj.普通的；平凡的；平常的","syns":["common"]},{"id":290,"tier":3,"word":"organ","pos":"n","meaning":"n.器官；机构","syns":["a part of a body"]},{"id":291,"tier":3,"word":"out of the question","pos":"phrase","meaning":"不可能","syns":["impossible"]},{"id":292,"tier":3,"word":"overcome","pos":"v","meaning":"v.克服","syns":["defeat"],"core":["defeat"]},{"id":293,"tier":3,"word":"overtake","pos":"v","meaning":"v.赶上","syns":["surpass"],"core":["surpass"]},{"id":294,"tier":3,"word":"paralyse","pos":"v","meaning":"v.使……麻痹；使……瘫痪","syns":["cannot move"]},{"id":295,"tier":3,"word":"paramount","pos":"adj","meaning":"adj.最重要的，主要的","syns":["principal"]},{"id":296,"tier":3,"word":"participate","pos":"v","meaning":"v.参加","syns":["join"]},{"id":297,"tier":3,"word":"patient","pos":"adj","meaning":"adj.有耐性的，能容忍的；n.病人；患者","syns":["repetitive"]},{"id":298,"tier":3,"word":"peak","pos":"n","meaning":"n.最高峰，顶点；v.使……达到顶峰","syns":["top"]},{"id":299,"tier":3,"word":"permit","pos":"v","meaning":"n.许可证，执照；v.许可","syns":["allow"]},{"id":300,"tier":3,"word":"persuade","pos":"v","meaning":"v.说服，劝说","syns":["influence"]},{"id":301,"tier":3,"word":"pessimistic","pos":"adj","meaning":"adj.悲观的","syns":["negative"]},{"id":302,"tier":3,"word":"phase","pos":"n","meaning":"n.阶段","syns":["process"]},{"id":303,"tier":3,"word":"physical","pos":"adj","meaning":"adj.身体上的；物质的","syns":["body"]},{"id":304,"tier":3,"word":"plagiarise","pos":"v","meaning":"v.抄袭","syns":["copy"]},{"id":305,"tier":3,"word":"plenty of","pos":"phrase","meaning":"大量的","syns":["many"]},{"id":306,"tier":3,"word":"plot","pos":"v","meaning":"v.密谋","syns":["plan"]},{"id":307,"tier":3,"word":"pose","pos":"v","meaning":"v.提出，造成，形成","syns":["cause"]},{"id":308,"tier":3,"word":"portable","pos":"adj","meaning":"adj.可携带的","syns":["conveyable"]},{"id":309,"tier":3,"word":"poverty","pos":"n","meaning":"n.贫穷","syns":["poor"]},{"id":310,"tier":3,"word":"praise","pos":"n","meaning":"n.赞扬","syns":["commend"]},{"id":311,"tier":3,"word":"predict","pos":"v","meaning":"v.预测，预知","syns":["expect"],"core":["expect"]},{"id":312,"tier":3,"word":"pressing","pos":"adj","meaning":"adj.迫切的","syns":["urgent"]},{"id":313,"tier":3,"word":"private","pos":"adj","meaning":"adj.私人的；私有的；私下的","syns":["personal"]},{"id":314,"tier":3,"word":"prohibit","pos":"v","meaning":"v.禁止","syns":["not allowed"]},{"id":315,"tier":3,"word":"prolong","pos":"v","meaning":"v.拉长，延长","syns":["extend"]},{"id":316,"tier":3,"word":"promote","pos":"v","meaning":"v.促进，推销","syns":["improve"]},{"id":317,"tier":3,"word":"prosper","pos":"v","meaning":"v.使成功，使繁荣","syns":["success"]},{"id":318,"tier":3,"word":"purify","pos":"v","meaning":"v.净化","syns":["clean"]},{"id":319,"tier":3,"word":"qualify","pos":"v","meaning":"v.取得资格","syns":["fulfill"]},{"id":320,"tier":3,"word":"radical","pos":"adj","meaning":"adj.彻底的，根本的","syns":["utmost"]},{"id":321,"tier":3,"word":"range","pos":"n","meaning":"n.范围；幅度","syns":["scope"],"core":["scope"]},{"id":322,"tier":3,"word":"rare","pos":"adj","meaning":"adj.稀有的","syns":["unusual"]},{"id":323,"tier":3,"word":"rate","pos":"n","meaning":"n.等级；v.评估","syns":["rank","measure"]},{"id":324,"tier":3,"word":"react","pos":"v","meaning":"v.反应","syns":["respond"],"core":["respond"]},{"id":325,"tier":3,"word":"recreation","pos":"n","meaning":"n.娱乐，消遣","syns":["entertainment"],"core":["entertainment"]},{"id":326,"tier":3,"word":"reduction","pos":"n","meaning":"n.下降，减少","syns":["decrease"]},{"id":327,"tier":3,"word":"refer to","pos":"phrase","meaning":"指（的是），涉及，提及","syns":["talk about"]},{"id":328,"tier":3,"word":"rehearsal","pos":"n","meaning":"n.排演；预演；练习","syns":["preparation"]},{"id":329,"tier":3,"word":"reject","pos":"v","meaning":"v.拒绝，排斥，丢弃","syns":["exclude"],"core":["exclude"]},{"id":330,"tier":3,"word":"relevant","pos":"adj","meaning":"adj.相关的","syns":["relative"],"core":["relative"]},{"id":331,"tier":3,"word":"religious","pos":"adj","meaning":"adj.宗教的；虔诚的","syns":["sacred"]},{"id":332,"tier":3,"word":"reluctant","pos":"adj","meaning":"adj.不情愿的","syns":["unwilling"]},{"id":333,"tier":3,"word":"reproduce","pos":"v","meaning":"v.繁殖","syns":["breed"]},{"id":334,"tier":3,"word":"responsible","pos":"adj","meaning":"adj.负责的，可靠的；有责任的","syns":["liable"]},{"id":335,"tier":3,"word":"revision","pos":"n","meaning":"n.修正","syns":["editing"]},{"id":336,"tier":3,"word":"revive","pos":"v","meaning":"v.使复苏，恢复","syns":["renaissance"]},{"id":337,"tier":3,"word":"ruin","pos":"v","meaning":"v.毁灭","syns":["destroy"]},{"id":338,"tier":3,"word":"scenic","pos":"adj","meaning":"adj.风景优美的","syns":["beautiful"]},{"id":339,"tier":3,"word":"shade","pos":"n","meaning":"n.遮阳；阴影","syns":["shelter"],"core":["shelter"]},{"id":340,"tier":3,"word":"skepticism","pos":"n","meaning":"n.怀疑","syns":["doubt"]},{"id":341,"tier":3,"word":"soar","pos":"v","meaning":"v.激增","syns":["increase"]},{"id":342,"tier":3,"word":"solely","pos":"adv","meaning":"adv.唯一地","syns":["alone"]},{"id":343,"tier":3,"word":"solicitor","pos":"n","meaning":"n.律师","syns":["lawyer"]},{"id":344,"tier":3,"word":"steer","pos":"v","meaning":"v.控制，引导","syns":["manage"]},{"id":345,"tier":3,"word":"stimulate","pos":"v","meaning":"v.刺激，激励","syns":["motivate"],"core":["motivate"]},{"id":346,"tier":3,"word":"stride","pos":"n","meaning":"n.进展","syns":["progress"]},{"id":347,"tier":3,"word":"succumb","pos":"v","meaning":"vi.屈服","syns":["yield"]},{"id":348,"tier":3,"word":"subdivide","pos":"v","meaning":"v.把……细分","syns":["break down"]},{"id":349,"tier":3,"word":"subtle","pos":"adj","meaning":"adj.微妙的","syns":["delicate"],"core":["delicate"]},{"id":350,"tier":3,"word":"substance","pos":"n","meaning":"n.物质；实质","syns":["matter"]},{"id":351,"tier":3,"word":"sufficiency","pos":"n","meaning":"n.足量，充足","syns":["enough"]},{"id":352,"tier":3,"word":"supersede","pos":"v","meaning":"v.取代，代替","syns":["replace"],"core":["replace"]},{"id":353,"tier":3,"word":"suppress","pos":"v","meaning":"v.抑制，隐瞒","syns":["hold"]},{"id":354,"tier":3,"word":"supremacy","pos":"n","meaning":"n.至高无上，很高的地位","syns":["priority"]},{"id":355,"tier":3,"word":"suspicious","pos":"adj","meaning":"adj.可疑的","syns":["odd"]},{"id":356,"tier":3,"word":"sustainable","pos":"adj","meaning":"adj.可持续的","syns":["long-term"]},{"id":357,"tier":3,"word":"symptom","pos":"n","meaning":"n.症状，征兆","syns":["sign"]},{"id":358,"tier":3,"word":"tension","pos":"n","meaning":"n.紧张，不安","syns":["upset"]},{"id":359,"tier":3,"word":"term","pos":"n","meaning":"n.术语","syns":["word"]},{"id":360,"tier":3,"word":"throughout","pos":"adv","meaning":"adv.自始至终，到处；全部","syns":["anywhere"]},{"id":361,"tier":3,"word":"toll","pos":"n","meaning":"n.通行费；v.征收","syns":["charge"]},{"id":362,"tier":3,"word":"trace","pos":"n","meaning":"n.追溯；痕迹","syns":["track"],"core":["track"]},{"id":363,"tier":3,"word":"transcend","pos":"v","meaning":"v.胜过，超越","syns":["excel"],"core":["excel"]},{"id":364,"tier":3,"word":"transit","pos":"n","meaning":"n.运输；经过；v.运送","syns":["send"]},{"id":365,"tier":3,"word":"tremendous","pos":"adj","meaning":"adj.巨大的，惊人的","syns":["vast"]},{"id":366,"tier":3,"word":"trigger","pos":"n","meaning":"n./v.触发，引发，引起","syns":["begin"]},{"id":367,"tier":3,"word":"tropical","pos":"adj","meaning":"adj.热带的","syns":["hot"]},{"id":368,"tier":3,"word":"unbiased","pos":"adj","meaning":"adj.公正的，无偏见的","syns":["fair"]},{"id":369,"tier":3,"word":"uniform","pos":"adj","meaning":"adj.始终如一的","syns":["consistent"]},{"id":370,"tier":3,"word":"valuable","pos":"adj","meaning":"adj.宝贵的，有价值的","syns":["benefit"]},{"id":371,"tier":3,"word":"versatile","pos":"adj","meaning":"adj.多功能的","syns":["all-around"]},{"id":372,"tier":3,"word":"view","pos":"v","meaning":"v.看","syns":["overlook"]},{"id":373,"tier":3,"word":"violent","pos":"adj","meaning":"adj.暴力的；猛烈的","syns":["fierce"]},{"id":374,"tier":3,"word":"visible","pos":"adj","meaning":"adj.明显的，看得见的","syns":["see"]},{"id":375,"tier":3,"word":"visual","pos":"adj","meaning":"adj.视觉的","syns":["image"]},{"id":376,"tier":3,"word":"well-being","pos":"n","meaning":"n.健康，康乐","syns":["health"]}];
 
@@ -4685,6 +5092,8 @@
         mastered: {},
         mistakes: {},
         srs: {},
+        tdMastered: {},
+        tdMistakes: {},
         hfMastered: {},
         hfMistakes: {},
         hfSrs: {},
@@ -5035,6 +5444,15 @@
     let hfHadErrorOnCurrentWord = false;
     let hfIsTransitioning = false;
 
+    let currentTdMode = 'all';
+    let tdSessionWords = [];
+    let tdSessionResults = [];
+    let tdCurrentIndex = 0;
+    let tdCurrentStreak = 0;
+    let tdIsPenaltyMode = false;
+    let tdHadErrorOnCurrentWord = false;
+    let tdIsTransitioning = false;
+
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
 
@@ -5190,6 +5608,32 @@
                 if (hfIsPenaltyMode && document.getElementById('hfBlindRetypeToggle').checked) {
                     const tiles = document.getElementById('hfDiffTilesContainer');
                     if (tiles && hfInputEl.value.length > 0) {
+                        tiles.style.filter = 'blur(8px)';
+                        tiles.style.opacity = '0.25';
+                    } else if (tiles) {
+                        tiles.style.filter = 'none';
+                        tiles.style.opacity = '1';
+                    }
+                }
+            });
+        }
+
+        const tdInputEl = document.getElementById('tdSpellInput');
+        if (tdInputEl) {
+            tdInputEl.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    playTdCurrentAudio(0.9, { isUserGesture: true });
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleTdSubmit();
+                }
+            });
+
+            tdInputEl.addEventListener('input', function() {
+                if (tdIsPenaltyMode && document.getElementById('tdBlindRetypeToggle').checked) {
+                    const tiles = document.getElementById('tdDiffTilesContainer');
+                    if (tiles && tdInputEl.value.length > 0) {
                         tiles.style.filter = 'blur(8px)';
                         tiles.style.opacity = '0.25';
                     } else if (tiles) {
@@ -5511,12 +5955,24 @@
                 spkSrsMap[idx] = [rec.s, rec.d, rec.l, rec.f, rec.r];
             }
         }
+        const tdmIndices = [];
+        for (const w of Object.keys(state.tdMastered || {})) {
+            if (state.tdMastered[w] && TD_WORD_TO_IDX[w] !== undefined) tdmIndices.push(TD_WORD_TO_IDX[w]);
+        }
+        const tdeMap = {};
+        for (const [w, cnt] of Object.entries(state.tdMistakes || {})) {
+            if (!(state.tdMastered && state.tdMastered[w]) && TD_WORD_TO_IDX[w] !== undefined) {
+                tdeMap[TD_WORD_TO_IDX[w]] = cnt;
+            }
+        }
         return {
             v: 2,
             t: Date.now(),
             m: mIndices,
             e: eMap,
             srs: srsMap,
+            tdm: tdmIndices,
+            tde: tdeMap,
             hfm: hfmIndices,
             hfe: hfeMap,
             hfsrs: hfSrsMap,
@@ -5541,6 +5997,8 @@
                 localP.m.length > 0 ||
                 Object.keys(localP.c).length > 0 ||
                 Object.keys(localP.e).length > 0 ||
+                (localP.tdm && localP.tdm.length > 0) ||
+                Object.keys(localP.tde || {}).length > 0 ||
                 (localP.hfm && localP.hfm.length > 0) ||
                 Object.keys(localP.hfe || {}).length > 0 ||
                 (localP.wm && localP.wm.length > 0) ||
@@ -5574,6 +6032,17 @@
         const cloudHfMSet = new Set(Array.isArray(cloudP.hfm) ? cloudP.hfm : []);
         for (const idx of (localP.hfm || [])) {
             if (!cloudHfMSet.has(idx)) return true;
+        }
+        const cloudTdMSet = new Set(Array.isArray(cloudP.tdm) ? cloudP.tdm : []);
+        for (const idx of (localP.tdm || [])) {
+            if (!cloudTdMSet.has(idx)) return true;
+        }
+        const cloudTdE = cloudP.tde || {};
+        for (const [idxStr, cnt] of Object.entries(localP.tde || {})) {
+            if ((cloudTdE[idxStr] || 0) < cnt) return true;
+        }
+        for (const idxStr of Object.keys(cloudTdE)) {
+            if ((localP.tde || {})[idxStr] === undefined) return true;
         }
         const cloudHfE = cloudP.hfe || {};
         for (const [idxStr, cnt] of Object.entries(localP.hfe || {})) {
@@ -5737,6 +6206,39 @@
         if ((payload.bs || 0) > (state.bestStreak || 0)) {
             state.bestStreak = payload.bs;
             changed = true;
+        }
+        if (!state.tdMastered) state.tdMastered = {};
+        if (!state.tdMistakes) state.tdMistakes = {};
+        if (Array.isArray(payload.tdm)) {
+            payload.tdm.forEach(idx => {
+                const wObj = timeDictWordList[idx];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    if (!state.tdMastered[key]) {
+                        state.tdMastered[key] = payload.t || Date.now();
+                        changed = true;
+                    }
+                    if (state.tdMistakes[key]) {
+                        delete state.tdMistakes[key];
+                        changed = true;
+                    }
+                }
+            });
+        }
+        if (payload.tde && typeof payload.tde === 'object') {
+            for (const [idxStr, cnt] of Object.entries(payload.tde)) {
+                const wObj = timeDictWordList[parseInt(idxStr, 10)];
+                if (wObj) {
+                    const key = wObj.word.toLowerCase();
+                    if (!state.tdMastered[key]) {
+                        const oldCnt = state.tdMistakes[key] || 0;
+                        if (cnt > oldCnt) {
+                            state.tdMistakes[key] = cnt;
+                            changed = true;
+                        }
+                    }
+                }
+            }
         }
         if (!state.hfMastered) state.hfMastered = {};
         if (!state.hfMistakes) state.hfMistakes = {};
@@ -6442,6 +6944,8 @@
                 state = Object.assign(state, parsed);
                 if (!state.calendar) state.calendar = {};
                 if (!state.srs) state.srs = {};
+                if (!state.tdMastered) state.tdMastered = {};
+                if (!state.tdMistakes) state.tdMistakes = {};
                 if (!state.hfMastered) state.hfMastered = {};
                 if (!state.hfMistakes) state.hfMistakes = {};
                 if (!state.hfSrs) state.hfSrs = {};
@@ -6716,7 +7220,7 @@
         const onUserGesture = (ev) => {
             const target = ev && ev.target;
             const isAudioOrStartTrigger = !!(target && target.closest && target.closest(
-                '.btn-start-main, .btn-start-hf, .btn-start-speaking, .btn-audio-main, .btn-audio-slow, .spk-audio-btn, .audio-unlock-banner'
+                '.btn-start-main, .btn-start-td, .btn-start-hf, .btn-start-speaking, .btn-audio-main, .btn-audio-slow, .spk-audio-btn, .audio-unlock-banner'
             ));
             unlockAudioFromGesture();
             if (pendingAutoPlay && !isAudioOrStartTrigger) {
@@ -6876,6 +7380,7 @@
         if (gCardCnt) gCardCnt.innerText = `${doneGItems} / ${totalGItems}`;
         if (typeof renderGrammarSelector === 'function') renderGrammarSelector();
 
+        if (typeof updateTimeDictDashboard === 'function') updateTimeDictDashboard();
         if (typeof updateSyn538Dashboard === 'function') updateSyn538Dashboard();
         if (typeof updateSpeakingDashboard === 'function') updateSpeakingDashboard();
 
@@ -7003,6 +7508,7 @@
 
         document.body.dataset.activeMode = '1820';
         document.getElementById('dashboardCard').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
@@ -7087,7 +7593,11 @@
 
     function focusActiveSpellInput() {
         const mode = document.body.dataset.activeMode;
-        const targetId = mode === 'hf' ? 'hfSpellInput' : (mode === '1820' ? 'spellInput' : null);
+        const targetId = mode === 'hf'
+            ? 'hfSpellInput'
+            : (mode === 'timedict'
+                ? 'tdSpellInput'
+                : (mode === '1820' ? 'spellInput' : null));
         if (!targetId) return;
         const el = document.getElementById(targetId);
         if (!el || el.offsetParent === null) return;
@@ -7099,14 +7609,14 @@
     }
 
     function showAudioUnlockBanner() {
-        ['audioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
+        ['audioUnlockBanner', 'tdAudioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'inline-block';
         });
     }
 
     function hideAudioUnlockBanner() {
-        ['audioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
+        ['audioUnlockBanner', 'tdAudioUnlockBanner', 'hfAudioUnlockBanner', 'speakingAudioUnlockBanner'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'none';
         });
@@ -7123,6 +7633,7 @@
         }
         const mode = document.body.dataset.activeMode;
         if (mode === '1820') playCurrentAudio(0.9, { isUserGesture: true });
+        else if (mode === 'timedict') playTdCurrentAudio(0.9, { isUserGesture: true });
         else if (mode === 'hf') playHfCurrentAudio(0.9, { isUserGesture: true });
         else if (mode === 'speaking' && typeof playCurrentSpeakingPhrase === 'function') playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
     }
@@ -7217,7 +7728,9 @@
         const mode = document.body.dataset.activeMode;
         const fallbackWord = mode === 'hf'
             ? (hfSessionWords[hfCurrentIndex] && hfSessionWords[hfCurrentIndex].word)
-            : (sessionWords[currentIndex] && sessionWords[currentIndex].word);
+            : (mode === 'timedict'
+                ? (tdSessionWords[tdCurrentIndex] && tdSessionWords[tdCurrentIndex].word)
+                : (sessionWords[currentIndex] && sessionWords[currentIndex].word));
         const w = (customWord || fallbackWord || '').trim();
         if (!w || !sharedHtmlAudio) return;
 
@@ -7556,6 +8069,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -7625,6 +8141,8 @@
                 mastered: {},
                 mistakes: {},
                 srs: {},
+                tdMastered: {},
+                tdMistakes: {},
                 hfMastered: {},
                 hfMistakes: {},
                 hfSrs: {},
@@ -7642,6 +8160,512 @@
             };
             updateDashboard();
         }
+    }
+
+
+    // ==================== 星期·月份·时间单位（24词）独立默写小框逻辑 ====================
+    function escapeTdHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function scrollToTimeDictBox() {
+        const el = document.getElementById('timeDictMainCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateTimeDictDashboard() {
+        if (!state.tdMastered) state.tdMastered = {};
+        if (!state.tdMistakes) state.tdMistakes = {};
+
+        const total = timeDictWordList.length;
+        const masteredCount = timeDictWordList.filter(w => state.tdMastered[w.word.toLowerCase()]).length;
+        const pct = ((masteredCount / total) * 100).toFixed(1);
+
+        const weekdays = timeDictWordList.filter(w => w.cat === 'weekdays');
+        const months = timeDictWordList.filter(w => w.cat === 'months');
+        const units = timeDictWordList.filter(w => w.cat === 'units');
+
+        const wdDone = weekdays.filter(w => state.tdMastered[w.word.toLowerCase()]).length;
+        const monDone = months.filter(w => state.tdMastered[w.word.toLowerCase()]).length;
+        const unitDone = units.filter(w => state.tdMastered[w.word.toLowerCase()]).length;
+        const mistakeKeys = Object.keys(state.tdMistakes).filter(k => TD_WORD_TO_IDX[k] !== undefined);
+
+        const topText = document.getElementById('tdTopProgressText');
+        const topBar = document.getElementById('tdTopProgressBar');
+        const boxText = document.getElementById('tdBoxProgressText');
+        const boxBar = document.getElementById('tdBoxProgressBar');
+        const mCntEl = document.getElementById('tdMasteredCountText');
+        const eCntEl = document.getElementById('tdMistakeCountText');
+
+        if (topText) topText.innerText = `${masteredCount} / ${total} (${pct}%)`;
+        if (topBar) topBar.style.width = `${pct}%`;
+        if (boxText) boxText.innerText = `${masteredCount} / ${total} (${pct}%)`;
+        if (boxBar) boxBar.style.width = `${pct}%`;
+        if (mCntEl) mCntEl.innerText = `${masteredCount} / ${total}`;
+        if (eCntEl) eCntEl.innerText = mistakeKeys.length;
+
+        const tagAll = document.getElementById('td-tag-all');
+        const tagWd = document.getElementById('td-tag-weekdays');
+        const tagMon = document.getElementById('td-tag-months');
+        const tagUnits = document.getElementById('td-tag-units');
+        const tagMis = document.getElementById('td-tag-mistakes');
+
+        if (tagAll) tagAll.innerText = `${masteredCount}/${total} 已通关`;
+        if (tagWd) tagWd.innerText = `${wdDone} / ${weekdays.length} 掌握`;
+        if (tagMon) tagMon.innerText = `${monDone} / ${months.length} 掌握`;
+        if (tagUnits) tagUnits.innerText = `${unitDone} / ${units.length} 掌握`;
+        if (tagMis) tagMis.innerText = `${mistakeKeys.length} 词待复仇`;
+
+        renderTdOverview();
+        updateTdStartButtonLabel();
+    }
+
+    function renderTdOverview() {
+        const box = document.getElementById('tdOverviewBox');
+        if (!box) return;
+        const groups = [
+            { label: '📅 星期(7)', items: timeDictWordList.filter(w => w.cat === 'weekdays') },
+            { label: '🗓️ 月份(12)', items: timeDictWordList.filter(w => w.cat === 'months') },
+            { label: '⏱️ 单位(5)', items: timeDictWordList.filter(w => w.cat === 'units') }
+        ];
+        box.innerHTML = groups.map(g => {
+            const pillsHtml = g.items.map(w => {
+                const key = w.word.toLowerCase();
+                const isDone = !!(state.tdMastered && state.tdMastered[key]);
+                const isErr = !isDone && !!(state.tdMistakes && state.tdMistakes[key]);
+                const cls = isDone ? 'td-pill done' : (isErr ? 'td-pill mistake' : 'td-pill');
+                const mark = isDone ? ' ✓' : (isErr ? ' ✗' : '');
+                return `<span class="${cls}">${w.shortHint}${mark}</span>`;
+            }).join('');
+            return `
+                <div class="td-overview-group">
+                    <span class="td-group-label">${g.label}</span>
+                    <div class="td-pills-wrap">${pillsHtml}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function toggleTdCheatSheet() {
+        const drawer = document.getElementById('tdCheatSheetDrawer');
+        const btn = document.getElementById('tdCheatSheetToggleBtn');
+        if (!drawer || !btn) return;
+        const isOpen = drawer.style.display === 'block';
+        if (isOpen) {
+            drawer.style.display = 'none';
+            btn.innerText = '👁️ 展开 24 词拼写速览与点读表 ▾';
+        } else {
+            renderTdCheatSheet();
+            drawer.style.display = 'block';
+            btn.innerText = '🙈 收起 24 词拼写速览表 ▴';
+        }
+    }
+
+    function renderTdCheatSheet() {
+        const drawer = document.getElementById('tdCheatSheetDrawer');
+        if (!drawer) return;
+        const sections = [
+            { title: '📅 星期一 ~ 星期日（7词 · 首字母常大写）', items: timeDictWordList.filter(w => w.cat === 'weekdays') },
+            { title: '🗓️ 1月 ~ 12月（12词 · 首字母常大写）', items: timeDictWordList.filter(w => w.cat === 'months') },
+            { title: '⏱️ 时间单位：小时 / 分钟 / 秒 / 月 / 周（5词）', items: timeDictWordList.filter(w => w.cat === 'units') }
+        ];
+        drawer.innerHTML = sections.map(sec => `
+            <div style="margin-bottom: 10px;">
+                <div style="font-size: 12px; font-weight: 700; color: #67e8f9;">${sec.title}</div>
+                <div class="td-cheatsheet-grid">
+                    ${sec.items.map(w => `
+                        <button type="button" class="td-cheat-item" onclick="playWordAudio('${w.word}', 0.88, { isUserGesture: true })">
+                            <div class="td-cheat-en"><span>${w.word}</span><span style="font-size:11px;opacity:0.8;">🔊</span></div>
+                            <div class="td-cheat-cn">${w.hint}</div>
+                            <div class="td-cheat-tip">${w.tip}</div>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateTdStartButtonLabel() {
+        const btn = document.getElementById('tdStartBtn');
+        if (!btn) return;
+        const labels = {
+            all: '🗓️ 开始全部 24 词默写特训（星期+月份+时间单位）',
+            weekdays: '📅 开始星期一 ~ 星期日（7词）默写',
+            months: '🗓️ 开始 1月 ~ 12月（12词）默写',
+            units: '⏱️ 开始小时·分钟·秒·月·周（5词）默写',
+            mistakes: '💀 开始本框错词复仇默写'
+        };
+        btn.innerText = labels[currentTdMode] || labels.all;
+    }
+
+    function selectTdMode(mode) {
+        currentTdMode = mode;
+        ['all', 'weekdays', 'months', 'units', 'mistakes'].forEach(m => {
+            const el = document.getElementById('td-mode-' + m);
+            if (el) el.classList.toggle('td-active', m === mode);
+        });
+        updateTdStartButtonLabel();
+    }
+
+    function resetTdMastered() {
+        if (!confirm('确定要重置「星期·月份·时间单位 24词小框」的通关标记和本框错词记录吗？（不影响上方 1820 词与其他模块进度）')) return;
+        state.tdMastered = {};
+        state.tdMistakes = {};
+        saveState();
+        pushToCloud(true);
+    }
+
+    function startTdSession() {
+        let pool = [];
+        let modeTitle = '';
+        if (currentTdMode === 'all') {
+            pool = timeDictWordList.slice();
+            modeTitle = '🎯 星期·月份·时间 24 词全套默写';
+        } else if (currentTdMode === 'weekdays') {
+            pool = timeDictWordList.filter(w => w.cat === 'weekdays');
+            modeTitle = '📅 星期一 ~ 星期日专项默写';
+        } else if (currentTdMode === 'months') {
+            pool = timeDictWordList.filter(w => w.cat === 'months');
+            modeTitle = '🗓️ 1月 ~ 12月专项默写';
+        } else if (currentTdMode === 'units') {
+            pool = timeDictWordList.filter(w => w.cat === 'units');
+            modeTitle = '⏱️ 小时·分钟·秒·月·周专项默写';
+        } else if (currentTdMode === 'mistakes') {
+            const mSet = new Set(Object.keys(state.tdMistakes || {}));
+            pool = timeDictWordList.filter(w => mSet.has(w.word.toLowerCase()));
+            if (pool.length === 0) {
+                alert('🎉 太棒了！日期与时间小框里目前没有错词，直接刷一轮【全部 24 词】检验实力吧！');
+                return;
+            }
+            modeTitle = `💀 日期时间错词复仇（${pool.length} 词）`;
+        }
+
+        const shouldShuffle = document.getElementById('tdShuffleToggle') ? document.getElementById('tdShuffleToggle').checked : true;
+        const chosenWords = shouldShuffle ? shuffle(pool) : pool.slice();
+        launchTdSessionWithWords(chosenWords, modeTitle);
+    }
+
+    function startTdSessionWithMistakes() {
+        const failedWords = tdSessionWords.filter((_, idx) => tdSessionResults[idx] === 'fixed');
+        if (failedWords.length === 0) return;
+        launchTdSessionWithWords(shuffle(failedWords), `💀 本局日期时间错词立即加练（${failedWords.length} 词）`);
+    }
+
+    function launchTdSessionWithWords(wordsArray, modeTitle) {
+        tdSessionWords = wordsArray;
+        tdSessionResults = new Array(tdSessionWords.length).fill('pending');
+        tdCurrentIndex = 0;
+        tdCurrentStreak = 0;
+        tdIsPenaltyMode = false;
+        tdHadErrorOnCurrentWord = false;
+        tdIsTransitioning = false;
+
+        // 默写前自动收起速览表，防止泄题
+        const cheatDrawer = document.getElementById('tdCheatSheetDrawer');
+        const cheatBtn = document.getElementById('tdCheatSheetToggleBtn');
+        if (cheatDrawer) cheatDrawer.style.display = 'none';
+        if (cheatBtn) cheatBtn.innerText = '👁️ 展开 24 词拼写速览与点读表 ▾';
+
+        document.body.dataset.activeMode = 'timedict';
+        document.getElementById('dashboardCard').style.display = 'none';
+        document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('hfMainCard').style.display = 'none';
+        document.getElementById('writingMainCard').style.display = 'none';
+        document.getElementById('task1MainCard').style.display = 'none';
+        document.getElementById('grammarMainCard').style.display = 'none';
+        document.getElementById('syn538MainCard').style.display = 'none';
+        document.getElementById('speakingMainCard').style.display = 'none';
+        document.getElementById('tdCardHeader').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '0';
+
+        document.getElementById('tdModeTitleBadge').innerText = modeTitle;
+        document.getElementById('tdStartScreen').style.display = 'none';
+        document.getElementById('tdSummaryScreen').style.display = 'none';
+        document.getElementById('tdTrainingScreen').style.display = 'block';
+
+        unlockAudioFromGesture({ primeSpeech: false });
+        renderTdQuestion(false);
+        const autoAudio = document.getElementById('tdAutoAudioToggle') ? document.getElementById('tdAutoAudioToggle').checked : true;
+        if (autoAudio) {
+            playTdCurrentAudio(0.9, { isUserGesture: true, keepFocus: false });
+        }
+        focusActiveSpellInput();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tdSessionWords[1]) prefetchDictAudio(tdSessionWords[1].word);
+    }
+
+    function renderTdCapsules() {
+        const grid = document.getElementById('tdCapsulesGrid');
+        if (!grid) return;
+        grid.style.gridTemplateColumns = `repeat(${tdSessionWords.length}, 1fr)`;
+        grid.innerHTML = '';
+        for (let i = 0; i < tdSessionWords.length; i++) {
+            const div = document.createElement('div');
+            div.className = 'capsule';
+            if (i === tdCurrentIndex) div.classList.add('current');
+            else if (tdSessionResults[i] === 'perfect') div.classList.add('done-perfect');
+            else if (tdSessionResults[i] === 'fixed') div.classList.add('done-fixed');
+            grid.appendChild(div);
+        }
+    }
+
+    function renderTdQuestion(autoFocus = true) {
+        const currentObj = tdSessionWords[tdCurrentIndex];
+        tdIsPenaltyMode = false;
+        tdHadErrorOnCurrentWord = false;
+        tdIsTransitioning = false;
+
+        document.getElementById('tdSessionStepText').innerText = `${tdCurrentIndex + 1} / ${tdSessionWords.length}`;
+        document.getElementById('tdComboPill').innerText = `🔥 连击 x${tdCurrentStreak}`;
+        renderTdCapsules();
+
+        const tagsEl = document.getElementById('tdWordMetaTags');
+        let tagsHtml = `<span class="meta-tag" style="background: rgba(6, 182, 212, 0.2); color: #67e8f9;">${currentObj.catLabel}</span>`;
+        if (currentObj.cat === 'weekdays' || currentObj.cat === 'months') {
+            tagsHtml += `<span class="meta-tag" style="background: rgba(99, 102, 241, 0.2); color: #c7d2fe;">✍️ 专有名词 · 大小写均可判对</span>`;
+        } else {
+            tagsHtml += `<span class="meta-tag" style="background: rgba(16, 185, 129, 0.16); color: #6ee7b7;">⏱️ 写单数原形即可</span>`;
+        }
+        const mistakeTimes = state.tdMistakes && state.tdMistakes[currentObj.word.toLowerCase()];
+        if (mistakeTimes) {
+            tagsHtml += `<span class="meta-tag mistake-tag">💀 曾错 ${mistakeTimes} 次</span>`;
+        }
+        tagsEl.innerHTML = tagsHtml;
+
+        document.getElementById('tdChineseHintText').innerText = currentObj.hint;
+
+        const maskEl = document.getElementById('tdWordMaskDots');
+        if (document.getElementById('tdLengthHintToggle').checked) {
+            const w = currentObj.word;
+            const masked = w.split('').map(ch => (ch === ' ' || ch === '-' || ch === "'") ? ch : '_').join(' ');
+            maskEl.innerText = `${masked}  (${w.replace(/[\s\-']/g, '').length} 字母)`;
+        } else {
+            maskEl.innerText = '';
+        }
+
+        const inputEl = document.getElementById('tdSpellInput');
+        inputEl.value = '';
+        inputEl.className = 'spell-input';
+        inputEl.placeholder = '在此盲写英文拼写（大小写均可）...';
+        if (autoFocus) focusActiveSpellInput();
+
+        const fb = document.getElementById('tdFeedbackBox');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+
+        document.getElementById('tdSubmitBtn').innerText = '✅ 提交检验 (Enter)';
+    }
+
+    function playTdCurrentAudio(rate = 0.88, options = {}) {
+        if (!tdSessionWords[tdCurrentIndex]) return;
+        playWordAudio(tdSessionWords[tdCurrentIndex].word, rate, options);
+        if (options.keepFocus !== false) {
+            focusActiveSpellInput();
+        }
+    }
+
+    function buildTdCharDiffHtml(userInput, targetWord) {
+        let tilesHtml = '<div class="diff-tiles" id="tdDiffTilesContainer" style="transition: all 0.25s ease;">';
+        for (let i = 0; i < targetWord.length; i++) {
+            const targetChar = targetWord[i];
+            const userChar = userInput[i] || '';
+            const isMatch = userChar.toLowerCase() === targetChar.toLowerCase();
+            tilesHtml += `<span class="char-tile ${isMatch ? '' : 'char-wrong'}">${targetChar}</span>`;
+        }
+        tilesHtml += '</div>';
+        return tilesHtml;
+    }
+
+    function handleTdSubmit() {
+        if (tdIsTransitioning) return;
+        unlockAudioFromGesture({ primeSpeech: false });
+
+        const inputEl = document.getElementById('tdSpellInput');
+        const userVal = inputEl.value.trim().replace(/\s+/g, ' ');
+        const currentObj = tdSessionWords[tdCurrentIndex];
+        const targetWord = currentObj.word.trim();
+        const fb = document.getElementById('tdFeedbackBox');
+
+        if (!userVal) {
+            playTdCurrentAudio(0.88, { isUserGesture: true });
+            return;
+        }
+
+        if (userVal.toLowerCase() === targetWord.toLowerCase()) {
+            tdIsTransitioning = true;
+            stopAllAudio();
+            inputEl.className = 'spell-input input-success';
+            if (tdSessionWords[tdCurrentIndex + 1]) {
+                prefetchDictAudio(tdSessionWords[tdCurrentIndex + 1].word);
+            }
+            const key = targetWord.toLowerCase();
+
+            if (!tdHadErrorOnCurrentWord) {
+                tdSessionResults[tdCurrentIndex] = 'perfect';
+                if (!state.tdMastered) state.tdMastered = {};
+                if (!state.tdMistakes) state.tdMistakes = {};
+                state.tdMastered[key] = Date.now();
+                delete state.tdMistakes[key];
+                tdCurrentStreak++;
+                if (tdCurrentStreak > state.bestStreak) state.bestStreak = tdCurrentStreak;
+                recordDailyActivity(true, false);
+                saveState();
+
+                fb.className = 'feedback-box show-success';
+                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 精准拿下！<b>${targetWord}</b>（${currentObj.hint}）<span style="font-size:12.5px;color:#a5f3fc;font-weight:600;margin-left:6px;">${currentObj.tip}</span></div>`;
+
+                setTimeout(() => {
+                    advanceTdNextWord();
+                }, 420);
+            } else {
+                tdSessionResults[tdCurrentIndex] = 'fixed';
+                recordDailyActivity(false, false);
+                saveState();
+
+                fb.className = 'feedback-box show-success';
+                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 罚写过关！已记入本框错词本：<b>${targetWord}</b></div>`;
+
+                setTimeout(() => {
+                    advanceTdNextWord();
+                }, 480);
+            }
+        } else {
+            tdHadErrorOnCurrentWord = true;
+            tdIsPenaltyMode = true;
+            tdCurrentStreak = 0;
+            document.getElementById('tdComboPill').innerText = `🔥 连击 x0`;
+
+            const key = targetWord.toLowerCase();
+            if (!state.tdMistakes) state.tdMistakes = {};
+            if (!state.tdMastered) state.tdMastered = {};
+            state.tdMistakes[key] = (state.tdMistakes[key] || 0) + 1;
+            delete state.tdMastered[key];
+            saveState();
+
+            const diffTiles = buildTdCharDiffHtml(userVal, targetWord);
+            fb.className = 'feedback-box show-error';
+            fb.innerHTML = `
+                <div class="error-headline">❌ 拼写有误！重点记住：${escapeTdHtml(currentObj.tip)}</div>
+                <div class="user-wrong-attempt">你的拼写: <del>${escapeTdHtml(userVal)}</del></div>
+                ${diffTiles}
+                <div class="retype-instruction">
+                    ⚡ 魔鬼纠错锁死：请立即照着正确拼写重新敲对一遍才能进入下一题！
+                </div>
+            `;
+
+            inputEl.className = 'spell-input input-error';
+            inputEl.value = '';
+            inputEl.placeholder = '请重新敲入正确拼写过关...';
+            document.getElementById('tdSubmitBtn').innerText = '💪 提交罚写过关 (Enter)';
+
+            playWordAudio(targetWord, 0.82, { isUserGesture: true });
+            focusActiveSpellInput();
+        }
+    }
+
+    function advanceTdNextWord() {
+        tdCurrentIndex++;
+        if (tdCurrentIndex >= tdSessionWords.length) {
+            tdIsTransitioning = false;
+            stopAllAudio();
+            recordDailyActivity(false, true);
+            saveState();
+            pushToCloud(true);
+            showTdSessionSummary();
+        } else {
+            renderTdQuestion(false);
+            const autoAudio = document.getElementById('tdAutoAudioToggle') ? document.getElementById('tdAutoAudioToggle').checked : true;
+            if (autoAudio) {
+                playTdCurrentAudio(0.9, { keepFocus: false });
+            }
+            focusActiveSpellInput();
+            if (tdSessionWords[tdCurrentIndex + 1]) {
+                prefetchDictAudio(tdSessionWords[tdCurrentIndex + 1].word);
+            }
+        }
+    }
+
+    function showTdSessionSummary() {
+        document.getElementById('tdTrainingScreen').style.display = 'none';
+        const sumEl = document.getElementById('tdSummaryScreen');
+        sumEl.style.display = 'block';
+
+        const total = tdSessionWords.length;
+        const perfectCount = tdSessionResults.filter(r => r === 'perfect').length;
+        const fixedWords = tdSessionWords.filter((_, i) => tdSessionResults[i] === 'fixed');
+        const acc = Math.round((perfectCount / total) * 100);
+
+        const streakInfo = computeCalendarStreaks();
+        document.getElementById('tdSummaryCheckinBanner').innerText =
+            `☁️ 云端进度已同步！日期时间小框已通关 ${Object.keys(state.tdMastered || {}).length} / ${timeDictWordList.length} 词 · 连续打卡 ${streakInfo.currentStreak} 天`;
+
+        document.getElementById('tdSummaryAccuracy').innerText = `${acc}%`;
+        if (acc === 100) {
+            document.getElementById('tdSummaryHeadline').innerText = `👑 满分零失误！${total} 词全部一次拼对！`;
+            document.getElementById('tdSummarySubtext').innerText = 'Part 1 日期与时间题稳如泰山，绝不在基础拼写上丢 1 分！';
+        } else if (acc >= 80) {
+            document.getElementById('tdSummaryHeadline').innerText = `🎉 本轮默写完成！一次拼对 ${perfectCount}/${total} 词`;
+            document.getElementById('tdSummarySubtext').innerText = '把下面标红的个别拼写坑再重刷一遍，考场直接满分拿下！';
+        } else {
+            document.getElementById('tdSummaryHeadline').innerText = `💪 精准排雷成功！本轮攻克 ${fixedWords.length} 个易错词`;
+            document.getElementById('tdSummarySubtext').innerText = '现在把星期、月份和时间单位的拼写坑暴露出来，考试就能零失误！';
+        }
+
+        const listEl = document.getElementById('tdSummaryMistakeList');
+        const container = document.getElementById('tdSummaryMistakesContainer');
+        const retryBtn = document.getElementById('tdRetrySessionMistakesBtn');
+
+        if (fixedWords.length > 0) {
+            container.style.display = 'block';
+            retryBtn.style.display = 'inline-flex';
+            listEl.innerHTML = fixedWords.map(w => `
+                <div class="mistake-item" style="cursor: pointer;" onclick="playWordAudio('${w.word}', 0.85, { isUserGesture: true })">
+                    <span><b>${w.word}</b> <small style="color:#94a3b8;">(${w.catLabel} · ${w.tip})</small></span>
+                    <span style="color:#cbd5e1;">${w.hint} 🔊</span>
+                </div>
+            `).join('');
+        } else {
+            container.style.display = 'none';
+            retryBtn.style.display = 'none';
+        }
+    }
+
+    function returnTdToHome() {
+        stopAllAudio();
+        delete document.body.dataset.activeMode;
+        document.getElementById('dashboardCard').style.display = 'block';
+        document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
+        document.getElementById('hfMainCard').style.display = 'block';
+        document.getElementById('hfCardHeader').style.display = 'block';
+        document.getElementById('hfMainCard').style.marginTop = '20px';
+        document.getElementById('writingMainCard').style.display = 'block';
+        document.getElementById('writingCardHeader').style.display = 'block';
+        document.getElementById('writingMainCard').style.marginTop = '20px';
+        document.getElementById('task1MainCard').style.display = 'block';
+        document.getElementById('task1CardHeader').style.display = 'block';
+        document.getElementById('task1MainCard').style.marginTop = '20px';
+        document.getElementById('grammarMainCard').style.display = 'block';
+        document.getElementById('grammarCardHeader').style.display = 'block';
+        document.getElementById('grammarMainCard').style.marginTop = '20px';
+        document.getElementById('syn538MainCard').style.display = 'block';
+        document.getElementById('syn538CardHeader').style.display = 'block';
+        document.getElementById('syn538MainCard').style.marginTop = '20px';
+        document.getElementById('speakingMainCard').style.display = 'block';
+        document.getElementById('speakingCardHeader').style.display = 'block';
+        document.getElementById('speakingMainCard').style.marginTop = '20px';
+        document.getElementById('tdTrainingScreen').style.display = 'none';
+        document.getElementById('tdSummaryScreen').style.display = 'none';
+        document.getElementById('tdStartScreen').style.display = 'block';
+        updateDashboard();
     }
 
 
@@ -7798,6 +8822,7 @@
         document.body.dataset.activeMode = 'hf';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -8131,6 +9156,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -8263,6 +9291,7 @@
         document.body.dataset.activeMode = 'writing';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -8551,6 +9580,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -8851,6 +9883,7 @@
         document.body.dataset.activeMode = 'task1';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -9108,6 +10141,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -9790,6 +10826,7 @@
         document.body.dataset.activeMode = 'grammar';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
@@ -10025,6 +11062,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -10516,6 +11556,7 @@
         document.body.dataset.activeMode = 'syn538';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
@@ -10809,6 +11850,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
@@ -11229,6 +12273,7 @@
         document.body.dataset.activeMode = 'speaking';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
+        document.getElementById('timeDictMainCard').style.display = 'none';
         document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
@@ -11567,6 +12612,9 @@
         delete document.body.dataset.activeMode;
         document.getElementById('dashboardCard').style.display = 'block';
         document.getElementById('mainCard1820').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.display = 'block';
+        document.getElementById('tdCardHeader').style.display = 'block';
+        document.getElementById('timeDictMainCard').style.marginTop = '20px';
         document.getElementById('hfMainCard').style.display = 'block';
         document.getElementById('hfCardHeader').style.display = 'block';
         document.getElementById('hfMainCard').style.marginTop = '20px';
