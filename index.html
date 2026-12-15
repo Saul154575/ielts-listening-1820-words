@@ -4602,8 +4602,13 @@
             只要在两端绑定相同的<b>同步码</b>与<b>GitHub Gist 永久云库</b>，已掌握词库、高频词、作文/语法进度、错题本和打卡日历都会<b>自动实时双向合并</b>，自带版本历史永不丢失！
         </p>
 
+        <div id="syncSecurityNotice" style="margin: 10px 0 4px; padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.5; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); color: #a7f3d0;"></div>
+
         <div class="sync-code-box">
             <input type="text" id="syncCodeInput" class="sync-code-input" value="" maxlength="16" placeholder="输入专属同步暗号">
+            <button class="btn btn-audio-slow" style="border-radius: 10px; padding: 8px 10px; font-size: 12px;" onclick="generateNewRandomSyncCode()" title="生成高强度随机同步码，避免与他人撞码">
+                🎲 换随机码
+            </button>
             <button class="btn btn-audio-main" style="border-radius: 10px;" onclick="saveSyncCodeAndSync()">
                 ☁️ 保存并同步
             </button>
@@ -5055,31 +5060,47 @@
 
     initGistConfigFromHash();
 
-    // 支持通过扫码 URL 参数 ?sync=XXX 自动绑定同步码；本地 file:// 默认使用 ZHB807，公开网页新访客生成随机独立码
+    function createRandomSyncCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'KY';
+        const len = 8;
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            const buf = new Uint32Array(len);
+            window.crypto.getRandomValues(buf);
+            for (let i = 0; i < len; i++) {
+                code += chars.charAt(buf[i] % chars.length);
+            }
+        } else {
+            for (let i = 0; i < len; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+        }
+        return code;
+    }
+
+    // 支持通过扫码 URL 参数 ?sync=XXX 自动绑定同步码（读取后立即清除地址栏参数防泄露）；新访客自动生成高强度随机独立码
     function getOrInitSyncCode() {
         try {
             const urlParams = new URLSearchParams(window.location.search);
             const urlSync = urlParams.get('sync');
             if (urlSync && urlSync.trim().length >= 3) {
                 const cleanUrlSync = urlSync.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-                localStorage.setItem(SYNC_CODE_KEY, cleanUrlSync);
-                return cleanUrlSync;
+                if (cleanUrlSync.length >= 3) {
+                    localStorage.setItem(SYNC_CODE_KEY, cleanUrlSync);
+                }
+                urlParams.delete('sync');
+                const remainingQuery = urlParams.toString();
+                const cleanUrl = window.location.pathname + (remainingQuery ? `?${remainingQuery}` : '') + window.location.hash;
+                try {
+                    window.history.replaceState(null, '', cleanUrl);
+                } catch (e) {}
+                if (cleanUrlSync.length >= 3) return cleanUrlSync;
             }
         } catch (e) {}
 
         let code = localStorage.getItem(SYNC_CODE_KEY);
-        // 仅在本机 (zenghongb) 本地打开 (file://) 时自动恢复专属 ZHB807；其他人从 GitHub 下载到本地打开则生成独立 KY 随机码防串号
-        if (window.location.protocol === 'file:' && window.location.href.toLowerCase().includes('zenghongb') && (!code || code.startsWith('KY'))) {
-            code = 'ZHB807';
-            localStorage.setItem(SYNC_CODE_KEY, code);
-            return code;
-        }
         if (!code) {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            code = 'KY';
-            for (let i = 0; i < 4; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
+            code = createRandomSyncCode();
             localStorage.setItem(SYNC_CODE_KEY, code);
         }
         return code;
@@ -5111,7 +5132,8 @@
         todayCount: 0,
         calendar: {},
         maxDayStreak: 0,
-        updatedAt: 0
+        updatedAt: 0,
+        purifyVer: 0
     };
 
     // ==================== 艾宾浩斯 / SRS 间隔重复核心引擎 ====================
@@ -5645,23 +5667,125 @@
         }
     }
 
-    // ==================== 云端同步核心模块（GitHub Gist 永久云库 + Gzip 压缩 ntfy 通道） ====================
+    // ==================== 云端同步核心模块（GitHub Gist 私有隔离优先 + 未绑 Token 时回退临时通道） ====================
     const KVDB_BUCKET = 'EeiPq8pNfjc1JYWYsek9zM';
 
-    // ZHB807 基准进度种子（防极端断网或新设备首次冷启动丢失历史打卡）
-    const ZHB807_BASELINE_PAYLOAD = {
-        v: 2,
-        t: 1792795197600,
-        m: [16, 366, 69, 92, 66, 85, 91, 53, 503, 1424, 22, 68, 35, 5],
-        e: {"2":1,"9":4,"10":1,"12":1,"14":1,"20":3,"23":1,"27":1,"28":10,"29":2,"36":1,"38":1,"39":1,"40":1,"41":1,"42":2,"45":2,"48":3,"51":2,"52":1,"54":1,"55":6,"56":1,"58":1,"59":2,"63":4,"65":1,"67":1,"71":2,"75":6,"77":1,"79":1,"80":3,"83":7,"84":1,"87":1,"88":2,"90":1,"93":1,"95":1,"97":1,"111":4,"135":1,"145":1,"152":1,"153":1,"155":1,"197":1,"204":1,"222":1,"240":1,"247":1,"304":1,"317":4,"327":1,"331":1,"334":2,"373":2,"389":2,"391":2,"397":1,"410":1,"420":1,"455":1,"479":1,"480":1,"496":5,"498":1,"509":1,"543":2,"544":2,"553":2,"584":1,"585":1,"589":2,"634":5,"674":2,"681":2,"683":2,"711":1,"810":1,"853":1,"967":2,"988":1,"1018":1,"1077":1,"1102":3,"1132":1,"1150":1,"1231":1,"1277":1,"1751":1},
-        c: {
-            "2026-10-17": { count: 76, perfect: 28, rounds: 2 },
-            "2026-10-18": { count: 30, perfect: 4, rounds: 1 },
-            "2026-10-23": { count: 20, perfect: 3, rounds: 1 }
-        },
-        bs: 1,
-        ms: 2
-    };
+    // 2026-12-14 公共通道串号污染定向净化配置（仅清理该次异常串入，不影响其他任何日期或后续学习）
+    const DATA_PURIFY_VER = 1;
+    const DEC14_POLLUTED_DATE = '2026-12-14';
+    const DEC14_POLLUTED_DAY_NUM = 712; // 2026-12-14 (relative to 2025-01-01)
+    const DEC14_POLLUTED_SPK_ADD_INDICES = new Set([
+        31, 60, 61, 62, 67, 69, 70, 72, 73, 75, 76, 78, 79, 80, 86, 88, 89,
+        91, 92, 93, 94, 95, 96, 97, 99, 102, 105, 108, 109, 110, 112, 114,
+        115, 116, 117, 118, 119
+    ]);
+
+    function hasDec14PollutionInState() {
+        const calRec = state.calendar && state.calendar[DEC14_POLLUTED_DATE];
+        if (calRec && calRec.count === 69 && calRec.perfect === 69 && calRec.rounds === 4) {
+            return true;
+        }
+        let spkHits = 0;
+        for (const idx of DEC14_POLLUTED_SPK_ADD_INDICES) {
+            const wObj = speakingExprList[idx];
+            if (!wObj) continue;
+            const key = wObj.word.toLowerCase();
+            const rec = normalizeSrsRecord(state.spkSrs && state.spkSrs[key]);
+            if (rec && rec.l === DEC14_POLLUTED_DAY_NUM) spkHits++;
+        }
+        return spkHits >= 15;
+    }
+
+    function purifyLocalDec14Data() {
+        if ((state.purifyVer || 0) >= DATA_PURIFY_VER) return false;
+        let changed = false;
+        if (hasDec14PollutionInState()) {
+            if (state.calendar && state.calendar[DEC14_POLLUTED_DATE]) {
+                delete state.calendar[DEC14_POLLUTED_DATE];
+                changed = true;
+            }
+            for (const idx of DEC14_POLLUTED_SPK_ADD_INDICES) {
+                const wObj = speakingExprList[idx];
+                if (!wObj) continue;
+                const key = wObj.word.toLowerCase();
+                const rec = normalizeSrsRecord(state.spkSrs && state.spkSrs[key]);
+                if (!rec || rec.l === DEC14_POLLUTED_DAY_NUM) {
+                    if (state.spkMastered && state.spkMastered[key]) {
+                        delete state.spkMastered[key];
+                        changed = true;
+                    }
+                    if (state.spkSrs && state.spkSrs[key]) {
+                        delete state.spkSrs[key];
+                        changed = true;
+                    }
+                }
+            }
+            if (state.spkSrs) {
+                for (const [key, rawRec] of Object.entries(state.spkSrs)) {
+                    const rec = normalizeSrsRecord(rawRec);
+                    if (rec && rec.l === DEC14_POLLUTED_DAY_NUM) {
+                        state.spkSrs[key] = {
+                            s: 1,
+                            d: DEC14_POLLUTED_DAY_NUM,
+                            l: DEC14_POLLUTED_DAY_NUM - 1,
+                            f: rec.f || 0,
+                            r: 1
+                        };
+                        changed = true;
+                    }
+                }
+            }
+        }
+        state.purifyVer = DATA_PURIFY_VER;
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        return changed;
+    }
+
+    function sanitizeIncomingCloudPayload(payload) {
+        if (!payload || payload.v !== 2) return payload;
+        if ((payload.pv || 0) >= DATA_PURIFY_VER) return payload;
+        const calRec = payload.c && payload.c[DEC14_POLLUTED_DATE];
+        let spkHits = 0;
+        const rawSpkSrs = (payload.spksrs && typeof payload.spksrs === 'object') ? payload.spksrs : {};
+        for (const idx of DEC14_POLLUTED_SPK_ADD_INDICES) {
+            const rec = normalizeSrsRecord(rawSpkSrs[idx] || rawSpkSrs[String(idx)]);
+            if (rec && rec.l === DEC14_POLLUTED_DAY_NUM) spkHits++;
+        }
+        const isPolluted = (calRec && calRec.count === 69 && calRec.perfect === 69 && calRec.rounds === 4) || spkHits >= 15;
+        if (!isPolluted) return payload;
+
+        const clean = Object.assign({}, payload);
+        if (clean.c && typeof clean.c === 'object') {
+            clean.c = Object.assign({}, clean.c);
+            delete clean.c[DEC14_POLLUTED_DATE];
+        }
+        if (Array.isArray(clean.spkm)) {
+            clean.spkm = clean.spkm.filter(idx => {
+                if (!DEC14_POLLUTED_SPK_ADD_INDICES.has(idx)) return true;
+                const rec = normalizeSrsRecord(rawSpkSrs[idx] || rawSpkSrs[String(idx)]);
+                return !!(rec && rec.l > DEC14_POLLUTED_DAY_NUM);
+            });
+        }
+        if (clean.spksrs && typeof clean.spksrs === 'object') {
+            const nextSpkSrs = {};
+            for (const [idxStr, rawRec] of Object.entries(clean.spksrs)) {
+                const idx = parseInt(idxStr, 10);
+                const rec = normalizeSrsRecord(rawRec);
+                if (DEC14_POLLUTED_SPK_ADD_INDICES.has(idx) && (!rec || rec.l === DEC14_POLLUTED_DAY_NUM)) {
+                    continue;
+                }
+                if (rec && rec.l === DEC14_POLLUTED_DAY_NUM) {
+                    nextSpkSrs[idxStr] = [1, DEC14_POLLUTED_DAY_NUM, DEC14_POLLUTED_DAY_NUM - 1, rec.f || 0, 1];
+                } else {
+                    nextSpkSrs[idxStr] = rawRec;
+                }
+            }
+            clean.spksrs = nextSpkSrs;
+        }
+        return clean;
+    }
 
     let syncQueue = Promise.resolve();
     function runSyncLocked(taskFn) {
@@ -5987,7 +6111,8 @@
             spksrs: spkSrsMap,
             c: state.calendar || {},
             bs: state.bestStreak || 0,
-            ms: state.maxDayStreak || 0
+            ms: state.maxDayStreak || 0,
+            pv: Math.max(state.purifyVer || 0, DATA_PURIFY_VER)
         };
     }
 
@@ -6099,10 +6224,12 @@
             if (isSrsRecordNewer(recArr, cloudSpkSrs[idxStr])) return true;
         }
         if ((localP.bs || 0) > (cloudP.bs || 0) || (localP.ms || 0) > (cloudP.ms || 0)) return true;
+        if ((localP.pv || 0) > (cloudP.pv || 0)) return true;
         return false;
     }
 
-    function mergeCloudPayload(payload) {
+    function mergeCloudPayload(rawPayload) {
+        const payload = sanitizeIncomingCloudPayload(rawPayload);
         if (!payload || payload.v !== 2) return false;
         let changed = false;
         if (!state.srs) state.srs = {};
@@ -6214,6 +6341,10 @@
                 const wObj = timeDictWordList[idx];
                 if (wObj) {
                     const key = wObj.word.toLowerCase();
+                    // 如果本机刚刚答错记入错题本且本地更新时间更新，不让云端旧 tdm 误恢复已掌握
+                    if (state.tdMistakes[key] && (state.updatedAt || 0) >= (payload.t || 0)) {
+                        return;
+                    }
                     if (!state.tdMastered[key]) {
                         state.tdMastered[key] = payload.t || Date.now();
                         changed = true;
@@ -6489,7 +6620,7 @@
             if (statusEl) statusEl.innerText = `同步中 (${syncCode})...`;
 
             if (token) {
-                // 写入 Gist 前先拉取一次最新云端数据做合并（非关闭页面时），彻底防止双端同时打开互相覆盖
+                // 私有隔离模式：仅读写 GitHub 私人 Gist，彻底不触碰公开 kvdb.io / ntfy.sh，防止任何串号或隐私泄露
                 if (!isUnload) {
                     try {
                         const prePull = await fetchGistPayload(token);
@@ -6502,16 +6633,6 @@
                 const payloadObj = packCloudPayload();
                 const gistRes = await writeGistPayload(token, payloadObj, isUnload);
 
-                // 同时尽力推送一份 Gzip 压缩快照到 ntfy.sh，便于尚未绑定 Token 的过渡期设备也能收到最新进度
-                encodeNtfyPayload(payloadObj).then(ntfyBody => {
-                    fetch(`https://ntfy.sh/${topic}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                        body: ntfyBody,
-                        keepalive: !!isUnload
-                    }).catch(() => {});
-                }).catch(() => {});
-
                 if (!gistRes.ok) {
                     if (statusEl) statusEl.innerText = `⚠️ Gist失败 (${syncCode})`;
                     if (!silent && logEl) {
@@ -6521,10 +6642,10 @@
                     return false;
                 }
 
-                if (statusEl) statusEl.innerText = `已云同步 · Gist (${syncCode})`;
+                if (statusEl) statusEl.innerText = `🔒 私有Gist (${syncCode})`;
                 if (!silent && logEl) {
                     logEl.style.color = '#34d399';
-                    logEl.innerText = `✅ 已同步至 GitHub Gist 永久云库 (${new Date().toLocaleTimeString()})！掌握 ${Object.keys(state.mastered).length} 词`;
+                    logEl.innerText = `✅ 已安全同步至私有 GitHub Gist (${new Date().toLocaleTimeString()})！掌握 ${Object.keys(state.mastered).length} 词`;
                 }
                 return true;
             }
@@ -6591,10 +6712,6 @@
         const statusEl = document.getElementById('syncStatusShort');
         const logEl = document.getElementById('syncModalLog');
 
-        if (getCleanSyncCode() === 'ZHB807') {
-            mergeCloudPayload(ZHB807_BASELINE_PAYLOAD);
-        }
-
         let gistPayload = null;
         let gistError = null;
         let kvPayload = null;
@@ -6602,27 +6719,49 @@
         let anyNetworkOk = false;
 
         try {
-            const gistPromise = token ? fetchGistPayload(token) : Promise.resolve(null);
-            const [gistRes, kvRes, ntfyRes] = await Promise.allSettled([
-                gistPromise,
+            if (token) {
+                // 🔒 私有隔离模式：已绑定 GitHub Gist 时，只拉取私人 Gist，彻底屏蔽公开 kvdb.io / ntfy.sh 通道，杜绝任何串号污染！
+                const gistRes = await fetchGistPayload(token);
+                if (gistRes && gistRes.ok) {
+                    anyNetworkOk = true;
+                    if (gistRes.payload) {
+                        gistPayload = gistRes.payload;
+                        mergeCloudPayload(gistPayload);
+                    }
+                } else {
+                    gistError = (gistRes && gistRes.error) || 'GitHub Gist 读取失败';
+                }
+
+                if (gistError) {
+                    if (statusEl) statusEl.innerText = `⚠️ Gist异常 (${syncCode})`;
+                    if (!silent && logEl) {
+                        logEl.style.color = '#f87171';
+                        logEl.innerText = `❌ ${gistError}`;
+                    }
+                    return;
+                }
+
+                const mergedLocal = packCloudPayload();
+                if (!gistPayload || isLocalAheadOfCloud(mergedLocal, gistPayload)) {
+                    await pushToCloudInternal(silent, false);
+                } else {
+                    if (statusEl) statusEl.innerText = `🔒 私有Gist (${syncCode})`;
+                    if (!silent && logEl) {
+                        logEl.style.color = '#34d399';
+                        logEl.innerText = `✅ 私有 GitHub Gist 双向同步完成！当前掌握 ${Object.keys(state.mastered).length} 词，错题本 ${Object.keys(state.mistakes).length} 词`;
+                    }
+                }
+                updateSyncModalUi();
+                return;
+            }
+
+            // 未绑定 GitHub Gist 时才回退使用临时公开通道（建议尽快绑定私人 Gist 或更换高强度随机同步码）
+            const [kvRes, ntfyRes] = await Promise.allSettled([
                 fetch(`https://kvdb.io/${KVDB_BUCKET}/${topic}?_t=${Date.now()}`, { cache: 'no-store' }),
                 fetch(`https://ntfy.sh/${topic}/json?poll=1&since=all&_t=${Date.now()}`, { cache: 'no-store' })
             ]);
 
-            // 1. 解析 GitHub Gist 永久云库
-            if (token && gistRes.status === 'fulfilled' && gistRes.value) {
-                if (gistRes.value.ok) {
-                    anyNetworkOk = true;
-                    if (gistRes.value.payload) {
-                        gistPayload = gistRes.value.payload;
-                        mergeCloudPayload(gistPayload);
-                    }
-                } else {
-                    gistError = gistRes.value.error || 'GitHub Gist 读取失败';
-                }
-            }
-
-            // 2. 兼容读取旧 KVDB 历史快照（只读恢复，避免历史数据丢失）
+            // 1. 读取旧 KVDB 快照
             if (kvRes.status === 'fulfilled' && kvRes.value.ok) {
                 anyNetworkOk = true;
                 try {
@@ -6637,7 +6776,7 @@
                 anyNetworkOk = true;
             }
 
-            // 3. 解析 ntfy.sh（同时兼容 Gzip 压缩文本、纯 JSON 文本、以及超过 4KB 自动转存的 attachment.url 附件！）
+            // 2. 解析 ntfy.sh
             if (ntfyRes.status === 'fulfilled' && ntfyRes.value.ok) {
                 anyNetworkOk = true;
                 try {
@@ -6666,7 +6805,6 @@
                             } catch (e) {}
                         }
 
-                        // 拉取最近 8 个历史附件并合并（兼容之前超 4KB 被转成附件的同步记录）
                         if (attachmentUrls.length > 0) {
                             const recentUrls = attachmentUrls.slice(-8);
                             const attResults = await Promise.allSettled(
@@ -6688,42 +6826,19 @@
                 } catch (e) {}
             }
 
-            if (token && gistError) {
-                if (statusEl) statusEl.innerText = `⚠️ Gist异常 (${syncCode})`;
-                if (!silent && logEl) {
-                    logEl.style.color = '#f87171';
-                    logEl.innerText = `❌ ${gistError}`;
-                }
-                return;
-            }
-
             if (!anyNetworkOk) {
                 if (statusEl) statusEl.innerText = `离线模式 (${syncCode})`;
                 return;
             }
 
-            // 双向对账：本地合并后的进度比云端更新/更多时，自动反向推送上云
             const mergedLocal = packCloudPayload();
-            if (token) {
-                if (!gistPayload || isLocalAheadOfCloud(mergedLocal, gistPayload)) {
-                    await pushToCloudInternal(silent, false);
-                } else {
-                    if (statusEl) statusEl.innerText = `已云同步 · Gist (${syncCode})`;
-                    if (!silent && logEl) {
-                        logEl.style.color = '#34d399';
-                        logEl.innerText = `✅ GitHub Gist 双向同步完成！当前掌握 ${Object.keys(state.mastered).length} 词，错题本 ${Object.keys(state.mistakes).length} 词`;
-                    }
-                }
-                updateSyncModalUi();
+            if (isLocalAheadOfCloud(mergedLocal, latestNtfyPayload)) {
+                await pushToCloudInternal(silent, false);
             } else {
-                if (isLocalAheadOfCloud(mergedLocal, latestNtfyPayload)) {
-                    await pushToCloudInternal(silent, false);
-                } else {
-                    if (statusEl) statusEl.innerText = `临时同步 (${syncCode})`;
-                    if (!silent && logEl) {
-                        logEl.style.color = '#fbbf24';
-                        logEl.innerText = `⚠️ 已从临时通道合并完成（掌握 ${Object.keys(state.mastered).length} 词）。请绑定 GitHub Gist 获得永久同步！`;
-                    }
+                if (statusEl) statusEl.innerText = `临时同步 (${syncCode})`;
+                if (!silent && logEl) {
+                    logEl.style.color = '#fbbf24';
+                    logEl.innerText = `⚠️ 已从临时通道合并完成（掌握 ${Object.keys(state.mastered).length} 词）。请绑定 GitHub Gist 启用私有隔离同步！`;
                 }
             }
         } catch (err) {
@@ -6752,9 +6867,22 @@
         if (token) {
             const cfg = { t: token, s: cleanCode };
             if (gistId) cfg.g = gistId;
-            return `${baseUrl}?sync=${encodeURIComponent(cleanCode)}#gh=${base64UrlEncode(JSON.stringify(cfg))}`;
+            // 同步码一并封装在 #gh= 锚点中（绝不发往服务器、不留 ?sync= 在地址栏），读取后自动清除
+            return `${baseUrl}#gh=${base64UrlEncode(JSON.stringify(cfg))}`;
         }
         return `${baseUrl}?sync=${encodeURIComponent(cleanCode)}`;
+    }
+
+    function generateNewRandomSyncCode() {
+        const inputEl = document.getElementById('syncCodeInput');
+        if (!inputEl) return;
+        const newCode = createRandomSyncCode();
+        inputEl.value = newCode;
+        const logEl = document.getElementById('syncModalLog');
+        if (logEl) {
+            logEl.style.color = '#93c5fd';
+            logEl.innerText = `🎲 已生成高强度新同步码 ${newCode}，点击“保存并同步”即可生效（如已绑 Gist 将自动写入私有云库）`;
+        }
     }
 
     function renderQrToCanvas(canvas, text) {
@@ -6794,6 +6922,21 @@
         const clearBtn = document.getElementById('clearGistBtn');
         const openLink = document.getElementById('openGistLink');
         const gistIdInput = document.getElementById('ghGistIdInput');
+        const secNotice = document.getElementById('syncSecurityNotice');
+
+        if (secNotice) {
+            if (token) {
+                secNotice.style.background = 'rgba(16, 185, 129, 0.1)';
+                secNotice.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+                secNotice.style.color = '#a7f3d0';
+                secNotice.innerHTML = '🔒 <b>私有隔离模式已开启</b>：已彻底断开公开 KVDB / ntfy 通道，所有进度仅通过你的私人 GitHub Token 读写私有 Gist，即使同步码被他人知道也<b>绝对无法串号或查看</b>。';
+            } else {
+                secNotice.style.background = 'rgba(245, 158, 11, 0.12)';
+                secNotice.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+                secNotice.style.color = '#fde68a';
+                secNotice.innerHTML = '⚠️ <b>未开启私有隔离</b>：当前使用公开临时同步通道，同步码若泄露可能被他人串号。强烈建议绑定下方私人 GitHub Gist，或点击「🎲 换随机码」避免撞码！';
+            }
+        }
 
         if (badge) {
             if (token) {
@@ -6959,6 +7102,7 @@
                 if (!state.spkFavs) state.spkFavs = {};
                 if (!state.spkSrs) state.spkSrs = {};
                 ensureSrsMigration();
+                purifyLocalDec14Data();
                 if (state.todayDate !== new Date().toDateString()) {
                     state.todayDate = new Date().toDateString();
                     state.todayCount = 0;
@@ -8152,11 +8296,16 @@
                 synMastered: {},
                 synMistakes: {},
                 synSrs: {},
+                spkMastered: {},
+                spkFavs: {},
+                spkSrs: {},
                 bestStreak: 0,
                 todayDate: new Date().toDateString(),
                 todayCount: 0,
                 calendar: {},
-                maxDayStreak: 0
+                maxDayStreak: 0,
+                updatedAt: 0,
+                purifyVer: DATA_PURIFY_VER
             };
             updateDashboard();
         }
