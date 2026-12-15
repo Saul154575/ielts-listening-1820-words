@@ -7242,7 +7242,7 @@
                 const detailEl = document.getElementById('selectedDayDetail');
                 const examPrefix = examInfo ? `🎯 <b>${examInfo.label}</b> · ` : '';
                 if (count > 0) {
-                    detailEl.innerHTML = `${examPrefix}📅 <b>${dateKey}</b>：共特训 <b>${count}</b> 词（一次秒杀 <b>${record.perfect || 0}</b> 词，完成 <b>${record.rounds || 0}</b> 局）`;
+                    detailEl.innerHTML = `${examPrefix}📅 <b>${dateKey}</b>：全站共练 <b>${count}</b> 项（一次通过/掌握 <b>${record.perfect || 0}</b> 项，完成 <b>${record.rounds || 0}</b> 局 · 含听写/时间词/阅读/口语/写作）`;
                 } else if (examInfo) {
                     detailEl.innerHTML = `🎯 <b>${dateKey}（${examInfo.label}）</b>：雅思考试日，祝顺利屠鸭！`;
                 } else {
