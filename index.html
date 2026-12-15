@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="雅思听力1820词">
-    <title>雅思听力 1、4 部分填空基础词汇（1820词）· 听音盲写特训</title>
+    <meta name="apple-mobile-web-app-title" content="雅思听力1937词">
+    <title>雅思听力核心填空词汇（1937词 · 按字母长度分组）· 听音盲写特训</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -14,7 +14,6 @@
     <style>
         body[data-active-mode="1820"] #dashboardCard,
         body[data-active-mode="1820"] #timeDictMainCard,
-        body[data-active-mode="1820"] #hfMainCard,
         body[data-active-mode="1820"] #writingMainCard,
         body[data-active-mode="1820"] #task1MainCard,
         body[data-active-mode="1820"] #grammarMainCard,
@@ -25,7 +24,6 @@
         body[data-active-mode="timedict"] #dashboardCard,
         body[data-active-mode="timedict"] #mainCard1820,
         body[data-active-mode="timedict"] #tdCardHeader,
-        body[data-active-mode="timedict"] #hfMainCard,
         body[data-active-mode="timedict"] #writingMainCard,
         body[data-active-mode="timedict"] #task1MainCard,
         body[data-active-mode="timedict"] #grammarMainCard,
@@ -33,21 +31,9 @@
         body[data-active-mode="timedict"] #speakingMainCard {
             display: none !important;
         }
-        body[data-active-mode="hf"] #dashboardCard,
-        body[data-active-mode="hf"] #mainCard1820,
-        body[data-active-mode="hf"] #timeDictMainCard,
-        body[data-active-mode="hf"] #hfCardHeader,
-        body[data-active-mode="hf"] #writingMainCard,
-        body[data-active-mode="hf"] #task1MainCard,
-        body[data-active-mode="hf"] #grammarMainCard,
-        body[data-active-mode="hf"] #syn538MainCard,
-        body[data-active-mode="hf"] #speakingMainCard {
-            display: none !important;
-        }
         body[data-active-mode="writing"] #dashboardCard,
         body[data-active-mode="writing"] #mainCard1820,
         body[data-active-mode="writing"] #timeDictMainCard,
-        body[data-active-mode="writing"] #hfMainCard,
         body[data-active-mode="writing"] #writingCardHeader,
         body[data-active-mode="writing"] #task1MainCard,
         body[data-active-mode="writing"] #grammarMainCard,
@@ -58,7 +44,6 @@
         body[data-active-mode="task1"] #dashboardCard,
         body[data-active-mode="task1"] #mainCard1820,
         body[data-active-mode="task1"] #timeDictMainCard,
-        body[data-active-mode="task1"] #hfMainCard,
         body[data-active-mode="task1"] #writingMainCard,
         body[data-active-mode="task1"] #task1CardHeader,
         body[data-active-mode="task1"] #grammarMainCard,
@@ -69,7 +54,6 @@
         body[data-active-mode="grammar"] #dashboardCard,
         body[data-active-mode="grammar"] #mainCard1820,
         body[data-active-mode="grammar"] #timeDictMainCard,
-        body[data-active-mode="grammar"] #hfMainCard,
         body[data-active-mode="grammar"] #writingMainCard,
         body[data-active-mode="grammar"] #task1MainCard,
         body[data-active-mode="grammar"] #grammarCardHeader,
@@ -80,7 +64,6 @@
         body[data-active-mode="syn538"] #dashboardCard,
         body[data-active-mode="syn538"] #mainCard1820,
         body[data-active-mode="syn538"] #timeDictMainCard,
-        body[data-active-mode="syn538"] #hfMainCard,
         body[data-active-mode="syn538"] #writingMainCard,
         body[data-active-mode="syn538"] #task1MainCard,
         body[data-active-mode="syn538"] #grammarMainCard,
@@ -91,7 +74,6 @@
         body[data-active-mode="speaking"] #dashboardCard,
         body[data-active-mode="speaking"] #mainCard1820,
         body[data-active-mode="speaking"] #timeDictMainCard,
-        body[data-active-mode="speaking"] #hfMainCard,
         body[data-active-mode="speaking"] #writingMainCard,
         body[data-active-mode="speaking"] #task1MainCard,
         body[data-active-mode="speaking"] #grammarMainCard,
@@ -631,6 +613,48 @@
             border-radius: 999px;
             width: 0%;
             transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-fill-len-short {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-fill-len-mid {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-fill-len-long {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #f97316);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-fill-len-xl {
+            height: 100%;
+            background: linear-gradient(90deg, #ec4899, #a855f7);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-box.clickable-progress {
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+        }
+
+        .progress-box.clickable-progress:hover {
+            background: rgba(30, 41, 59, 0.85);
+            transform: translateY(-1px);
         }
 
         .bar-fill-page6 {
@@ -2820,7 +2844,7 @@
     <div class="dashboard-card" id="dashboardCard">
         <div class="header-row">
             <div class="brand-title">
-                <h1>🦘 雅思听力 1、4 部分填空基础词汇（1820词）</h1>
+                <h1>🦘 雅思听力核心填空词汇（1937词 · 1820+401整合）</h1>
                 <span class="rank-badge" id="rankBadge">Lv.1 听音觉醒者</span>
             </div>
             <div class="top-actions">
@@ -2893,23 +2917,53 @@
         </div>
 
         <div class="progress-group">
-            <div class="progress-box">
+            <div class="progress-box clickable-progress" style="grid-column: 1 / -1; border-color: rgba(139, 92, 246, 0.4);" onclick="jumpToLengthGroup('all')" title="点击切换至全库 1937 词随机突击">
                 <div class="progress-label-row">
-                    <span>🏆 全库消灭总进度 (18页全量)</span>
-                    <span id="totalProgressText">0 / 1820 (0.0%)</span>
+                    <span>🏆 听力全库总进度（1820 + 401 去重整合 · 1937词）</span>
+                    <span id="totalProgressText">0 / 1937 (0.0%)</span>
                 </div>
                 <div class="bar-track">
                     <div class="bar-fill-total" id="totalProgressBar"></div>
                 </div>
             </div>
 
-            <div class="progress-box">
+            <div class="progress-box clickable-progress" style="border-color: rgba(16, 185, 129, 0.35);" onclick="jumpToLengthGroup('len_short')" title="点击直达 3~4 字母短词分组特训">
                 <div class="progress-label-row">
-                    <span>📘 前 6 页（高频区）吃透进度</span>
-                    <span id="page6ProgressText">0 / 700 (0.0%)</span>
+                    <span style="color: #6ee7b7;">🔤 3~4 字母短词（≤4字母）</span>
+                    <span id="lenShortProgressText">0 / 231 (0.0%)</span>
                 </div>
                 <div class="bar-track">
-                    <div class="bar-fill-page6" id="page6ProgressBar"></div>
+                    <div class="bar-fill-len-short" id="lenShortProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="progress-box clickable-progress" style="border-color: rgba(59, 130, 246, 0.35);" onclick="jumpToLengthGroup('len_mid')" title="点击直达 5~6 字母常用词分组特训">
+                <div class="progress-label-row">
+                    <span style="color: #7dd3fc;">📝 5~6 字母常用词</span>
+                    <span id="lenMidProgressText">0 / 593 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-len-mid" id="lenMidProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="progress-box clickable-progress" style="border-color: rgba(245, 158, 11, 0.35);" onclick="jumpToLengthGroup('len_long')" title="点击直达 7~10 字母进阶词分组特训">
+                <div class="progress-label-row">
+                    <span style="color: #fcd34d;">📚 7~10 字母进阶词</span>
+                    <span id="lenLongProgressText">0 / 920 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-len-long" id="lenLongProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="progress-box clickable-progress" style="border-color: rgba(236, 72, 153, 0.38);" onclick="jumpToLengthGroup('len_xl')" title="点击直达 10 字母以上长难词分组特训">
+                <div class="progress-label-row">
+                    <span style="color: #f9a8d4;">🏆 10 字母以上长难词（11+）</span>
+                    <span id="lenXlProgressText">0 / 193 (0.0%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill-len-xl" id="lenXlProgressBar"></div>
                 </div>
             </div>
 
@@ -2920,16 +2974,6 @@
                 </div>
                 <div class="bar-track">
                     <div class="bar-fill-td" id="tdTopProgressBar"></div>
-                </div>
-            </div>
-
-            <div class="progress-box" style="border-color: rgba(245, 158, 11, 0.3);">
-                <div class="progress-label-row">
-                    <span style="color: #fcd34d;">🔥 雅思听力高频词表进度</span>
-                    <span id="hfTopProgressText">0 / 401 (0.0%)</span>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill-hf" id="hfTopProgressBar"></div>
                 </div>
             </div>
 
@@ -3019,9 +3063,9 @@
         <!-- 1. 待机开始界面 -->
         <div id="startScreen">
             <div style="text-align: left; margin-bottom: 14px;">
-                <h2 style="font-size: 17px; margin-bottom: 6px;">🎯 选择本局特训模式（20 词 / 局 · 约 5 分钟）</h2>
+                <h2 style="font-size: 17px; margin-bottom: 6px;">🎯 选择本局特训模式（20 词 / 局 · 1820 + 401 整合 1937 词）</h2>
                 <p style="font-size: 13px; color: var(--text-sub);">
-                    专为雅思听力 Part 1 & Part 4 填空题打造：<b>强制遮挡拼写 + 词典原声发音 + 拼错逐字母标红 & 强制罚写肌肉记忆</b>。
+                    已将原 <b>1820 词</b>与 <b>401 高频词</b>去重整合（保留全部已背记录），不再按页码拆分，改按<b>单词字母长度</b>分为 4 组阶梯攻坚！
                 </p>
             </div>
 
@@ -3036,18 +3080,10 @@
 
                 <div class="mode-card active" id="mode-all" onclick="selectMode('all')">
                     <h3>
-                        <span>🎲 全库随机突击</span>
-                        <span class="mode-count-tag" id="tag-all">剩余 1820 词</span>
+                        <span>🎲 全库随机突击 (1937词)</span>
+                        <span class="mode-count-tag" id="tag-all">剩余 1937 词</span>
                     </h3>
-                    <p>从 1820 个未掌握词库中随机抽 20 词。拼对即归档消灭，5 分钟快速过一局！</p>
-                </div>
-
-                <div class="mode-card" id="mode-page6" onclick="selectMode('page6')">
-                    <h3>
-                        <span>📘 前 6 页专项恶补</span>
-                        <span class="mode-count-tag" id="tag-page6">剩余 700 词</span>
-                    </h3>
-                    <p>专抽第 1~6 页最核心的高频基础词，把“听得懂但写不出”的词砸进手指肌肉记忆！</p>
+                    <p>从整合后的 1937 个未掌握词库中随机抽 20 词。拼对即归档消灭，5 分钟快速过一局！</p>
                 </div>
 
                 <div class="mode-card" id="mode-mistakes" onclick="selectMode('mistakes')">
@@ -3055,24 +3091,40 @@
                         <span>💀 魔鬼错题本复仇</span>
                         <span class="mode-count-tag" id="tag-mistakes">0 词待复仇</span>
                     </h3>
-                    <p>专抽你之前拼错或漏掉复数的死穴词汇，消灭一个少一个，考前必刷！</p>
+                    <p>专抽你之前在 1820 与 401 中拼错或漏掉复数的死穴词汇，消灭一个少一个，考前必刷！</p>
                 </div>
 
-                <div class="mode-card" id="mode-custom" onclick="selectMode('custom')">
+                <div class="mode-card" id="mode-len_short" onclick="selectMode('len_short')">
                     <h3>
-                        <span>📑 按页码范围自选</span>
-                        <span class="mode-count-tag">第 1~18 页</span>
+                        <span>🔤 3~4 字母短词（≤4字母）</span>
+                        <span class="mode-count-tag" id="tag-len_short">剩余 231 词</span>
                     </h3>
-                    <p>今天背到第几页就刷第几页！自由指定页码区间进行 20 词听写抽查。</p>
+                    <p>共 231 词（含 2 词 2 字母 tv/cd + 3~4 字母基础短词），高频送分题先全部拿下！</p>
                 </div>
-            </div>
 
-            <div class="page-range-bar" id="customPageBar">
-                <span>选择页码范围：第</span>
-                <select id="startPageSelect" onchange="updateCustomCount()"></select>
-                <span>页 至 第</span>
-                <select id="endPageSelect" onchange="updateCustomCount()"></select>
-                <span>页（未掌握 <b id="customRemainCount">0</b> 词）</span>
+                <div class="mode-card" id="mode-len_mid" onclick="selectMode('len_mid')">
+                    <h3>
+                        <span>📝 5~6 字母常用词</span>
+                        <span class="mode-count-tag" id="tag-len_mid">剩余 593 词</span>
+                    </h3>
+                    <p>共 593 词（5~6 个英文字母），听力 Part 1 & Part 4 最高频核心填空词段！</p>
+                </div>
+
+                <div class="mode-card" id="mode-len_long" onclick="selectMode('len_long')">
+                    <h3>
+                        <span>📚 7~10 字母进阶词</span>
+                        <span class="mode-count-tag" id="tag-len_long">剩余 920 词</span>
+                    </h3>
+                    <p>共 920 词（7~10 个英文字母），攻克中长学术词与双写/元音易错拼写！</p>
+                </div>
+
+                <div class="mode-card" id="mode-len_xl" onclick="selectMode('len_xl')">
+                    <h3>
+                        <span>🏆 10 字母以上长难词（11+）</span>
+                        <span class="mode-count-tag" id="tag-len_xl">剩余 193 词</span>
+                    </h3>
+                    <p>共 193 词（11 个字母及以上），专项拆解 Part 4 长难学术词与复合词！</p>
+                </div>
             </div>
 
             <div class="settings-bar">
@@ -3088,7 +3140,7 @@
                     <input type="checkbox" id="blindRetypeToggle" checked>
                     <span>🔥 拼错罚写时盲打校验</span>
                 </label>
-                <label class="toggle-label" title="在全库/前6页/自选页码刷词时，自动把范围内已到期的艾宾浩斯复习词优先穿插进本局（最多8词），边学新词边巩固旧词">
+                <label class="toggle-label" title="在全库或各字母长度分组刷词时，自动把范围内已到期的艾宾浩斯复习词优先穿插进本局（最多8词），边学新词边巩固旧词">
                     <input type="checkbox" id="srsMixToggle" checked onchange="setSrsMixPref(false, this.checked)">
                     <span>🧠 刷词优先穿插到期复习词</span>
                 </label>
@@ -3390,221 +3442,6 @@
                 </button>
                 <button class="btn btn-quit" onclick="returnTdToHome()">
                     返回小框主页
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 独立测试框：雅思听力高频词（401词）专项特训舱 -->
-    <div class="main-card hf-card" id="hfMainCard">
-        <!-- 高频词专属独立进度条面板 -->
-        <div id="hfCardHeader" style="margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <h2 style="font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #fbbf24, #f87171); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                        🔥 雅思听力高频词（401词）· 独立听写测试框
-                    </h2>
-                    <span class="rank-badge" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">新词表专项</span>
-                </div>
-                <div style="font-size: 12px; color: var(--text-sub); display: flex; gap: 12px; flex-wrap: wrap;">
-                    <span>🧠 高频到期复习: <b style="color: #f472b6;" id="hfSrsDueCountText">0</b> 词</span>
-                    <span>💀 高频词错题本: <b style="color: #fca5a5;" id="hfMistakeCountText">0</b> 词</span>
-                </div>
-            </div>
-
-            <div class="hf-banner">
-                📊 <b>词库重合度分析</b>：《雅思听力高频词》共收录 <b>401 个不重复核心词</b>（含《350个剑桥雅思听力基础答案词》Group 1~35 + 《11.1-11.30 雅思听力考频答案词》Group 36~39）。其中与上方 1820 词库完全一致的有 <b>284 词（重合率 70.82%，其中 350 基础词重合率 79.14%、11月考频词重合率 18.52%）</b>，另有 <b>117 词（29.18%）为 1820 词库外的全新高频答案词</b>！
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div class="progress-box" style="border-color: rgba(245, 158, 11, 0.25);">
-                    <div class="progress-label-row">
-                        <span style="color: #fde68a;">🔥 高频词表总进度 (Group 1~39)</span>
-                        <span id="hfBoxTotalProgressText">0 / 401 (0.0%)</span>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill-hf" id="hfBoxTotalProgressBar"></div>
-                    </div>
-                </div>
-
-                <div class="progress-box" style="border-color: rgba(56, 189, 248, 0.25);">
-                    <div class="progress-label-row">
-                        <span style="color: #7dd3fc;">🆕 1820库外纯新词进度 (117词)</span>
-                        <span id="hfBoxNewProgressText">0 / 117 (0.0%)</span>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill-hf-new" id="hfBoxNewProgressBar"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1. 高频词待机选择界面 -->
-        <div id="hfStartScreen">
-            <div class="mode-grid">
-                <div class="mode-card srs-card-highlight" id="hf-mode-srs" onclick="selectHfMode('srs')" style="grid-column: 1 / -1;">
-                    <h3>
-                        <span>🧠 高频词艾宾浩斯到期复习（SRS）</span>
-                        <span class="mode-count-tag" id="hf-tag-srs">今日到期 0 词</span>
-                    </h3>
-                    <p>按 1/2/4/7/15/30 天遗忘曲线自动安排已背高频词复测，把 401 个高频答案词砸进长期稳固记忆！</p>
-                </div>
-
-                <div class="mode-card hf-active" id="hf-mode-all" onclick="selectHfMode('all')">
-                    <h3>
-                        <span>🔥 高频词全库突击 (401词)</span>
-                        <span class="mode-count-tag" id="hf-tag-all">剩余 401 词</span>
-                    </h3>
-                    <p>从《雅思听力高频词》全部 401 个词中随机抽 20 个未掌握词汇盲写特训。</p>
-                </div>
-
-                <div class="mode-card" id="hf-mode-new" onclick="selectHfMode('new')">
-                    <h3>
-                        <span>🆕 仅刷1820库外新词 (117词)</span>
-                        <span class="mode-count-tag" id="hf-tag-new">剩余 117 词</span>
-                    </h3>
-                    <p>只抽与上方 1820 词库不重合的 117 个全新高频词，拒绝重复劳动，精准补齐短板！</p>
-                </div>
-
-                <div class="mode-card" id="hf-mode-nov" onclick="selectHfMode('nov')">
-                    <h3>
-                        <span>⚡ 11月考频答案词 (54词)</span>
-                        <span class="mode-count-tag" id="hf-tag-nov">剩余 54 词</span>
-                    </h3>
-                    <p>专攻 11.1-11.30 雅思听力高频答案词（带考频次数提示，81.5% 为纯新词）！</p>
-                </div>
-
-                <div class="mode-card" id="hf-mode-mistakes" onclick="selectHfMode('mistakes')">
-                    <h3>
-                        <span>💀 高频词错题复仇</span>
-                        <span class="mode-count-tag" id="hf-tag-mistakes">0 词待复仇</span>
-                    </h3>
-                    <p>专门抽取你在本高频词测试框中拼错过的死穴词汇，逐个销号！</p>
-                </div>
-
-                <div class="mode-card" id="hf-mode-custom" onclick="selectHfMode('custom')" style="grid-column: 1 / -1;">
-                    <h3>
-                        <span>📑 按 Group 分组范围自选（Group 1 ~ 39）</span>
-                        <span class="mode-count-tag">Group 1~35 剑桥基础词 / 36~39 11月考频词</span>
-                    </h3>
-                    <p>自由指定 Group 分组区间进行 20 词听写抽查（每组约 10~14 词）。</p>
-                </div>
-            </div>
-
-            <div class="page-range-bar" id="hfCustomGroupBar">
-                <span>选择分组范围：Group</span>
-                <select id="hfStartGroupSelect" onchange="updateHfCustomCount()"></select>
-                <span>至 Group</span>
-                <select id="hfEndGroupSelect" onchange="updateHfCustomCount()"></select>
-                <span>（未掌握 <b id="hfCustomRemainCount">0</b> 词）</span>
-            </div>
-
-            <div class="settings-bar">
-                <label class="toggle-label">
-                    <input type="checkbox" id="hfPluralHintToggle" checked>
-                    <span>提示【复数后缀 -s】</span>
-                </label>
-                <label class="toggle-label">
-                    <input type="checkbox" id="hfLengthHintToggle" checked>
-                    <span>显示字母个数虚线</span>
-                </label>
-                <label class="toggle-label">
-                    <input type="checkbox" id="hfBlindRetypeToggle" checked>
-                    <span>🔥 拼错罚写时盲打校验</span>
-                </label>
-                <label class="toggle-label" title="在高频词各模式下自动把范围内已到期的艾宾浩斯复习词优先穿插进本局（最多8词）">
-                    <input type="checkbox" id="hfSrsMixToggle" checked onchange="setSrsMixPref(true, this.checked)">
-                    <span>🧠 刷词优先穿插到期复习词</span>
-                </label>
-            </div>
-
-            <button class="btn btn-start-hf" onclick="startHfSession()">
-                🔥 开始高频词表 20 词听写特训
-            </button>
-        </div>
-
-        <!-- 2. 高频词听写特训界面 -->
-        <div id="hfTrainingScreen" style="display: none;">
-            <div class="session-top-bar">
-                <div>
-                    <span id="hfModeTitleBadge" style="color: #fde68a; font-weight: 600;">🔥 高频词特训</span>
-                    <span style="margin-left: 8px; font-family: monospace; font-weight: 700;" id="hfSessionStepText">1 / 20</span>
-                </div>
-                <div class="combo-pill" id="hfComboPill">🔥 连击 x0</div>
-            </div>
-
-            <div class="capsules-grid" id="hfCapsulesGrid"></div>
-
-            <div class="prompt-card">
-                <div class="meta-tags" id="hfWordMetaTags"></div>
-                <div class="chinese-hint" id="hfChineseHintText">加载中...</div>
-                <div class="word-mask-dots" id="hfWordMaskDots"></div>
-
-                <div class="audio-controls">
-                    <button class="btn btn-audio-main" id="hfMainAudioBtn" type="button" onclick="playHfCurrentAudio(0.9, { isUserGesture: true })">
-                        🎵 词典原声 (Tab)
-                    </button>
-                    <button class="btn btn-audio-slow" type="button" onclick="playHfCurrentAudio(0.62, { isUserGesture: true })">
-                        🐢 慢速 (0.6x)
-                    </button>
-                </div>
-                <div id="hfAudioUnlockBanner" class="audio-unlock-banner" style="display: none;" onclick="resumePendingAutoPlay()">
-                    🔇 iPad 浏览器拦截了自动发声，点此处或任意位置立即恢复自动朗读
-                </div>
-            </div>
-
-            <div class="input-wrapper">
-                <input type="text" id="hfSpellInput" class="spell-input"
-                       placeholder="在此盲写高频词..."
-                       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin">
-            </div>
-
-            <div class="action-row">
-                <button class="btn btn-submit" id="hfSubmitBtn" onclick="handleHfSubmit()">
-                    ✅ 提交检验 (Enter)
-                </button>
-                <button class="btn btn-quit" onclick="returnHfToHome()">
-                    返回高频词表主页
-                </button>
-            </div>
-
-            <div class="feedback-box" id="hfFeedbackBox"></div>
-
-            <div class="shortcut-tip">
-                在此输入框内：<span class="kbd">Enter</span> 提交检验 &nbsp;|&nbsp; <span class="kbd">Tab</span> 重播当前高频词发音
-            </div>
-        </div>
-
-        <!-- 3. 高频词单局结算界面 -->
-        <div id="hfSummaryScreen" class="summary-area">
-            <div class="summary-score-circle" style="border-color: #f59e0b;">
-                <b id="hfSummaryAccuracy">100%</b>
-                <span>一次拼对率</span>
-            </div>
-            <h2 style="margin-bottom: 8px;" id="hfSummaryHeadline">🎉 高频词本局特训完成！</h2>
-            <div class="checkin-banner" id="hfSummaryCheckinBanner">📅 今日打卡与高频词进度已同步！</div>
-            <div class="srs-summary-banner" id="hfSummarySrsBanner" style="display: none;"></div>
-            <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 16px;" id="hfSummarySubtext"></p>
-
-            <div id="hfSummaryMistakesContainer" style="display: none;">
-                <div style="text-align: left; font-size: 13px; color: #fca5a5; font-weight: 700; margin-bottom: 6px;">
-                    🚨 本局经历“魔鬼纠错”的高频词（已收入高频词错题本，点击可听音复习）：
-                </div>
-                <div class="mistake-review-list" id="hfSummaryMistakeList"></div>
-            </div>
-
-            <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
-                <button class="btn btn-start-hf" style="flex: 2;" onclick="startHfSession()">
-                    🔥 再来一局高频词 (20 词)
-                </button>
-                <button class="btn btn-audio-slow" id="hfSummaryContinueSrsBtn" style="flex: 1.3; display: none; border-color: rgba(236, 72, 153, 0.5); color: #fbcfe8;" onclick="startNextHfSrsRound()">
-                    🧠 继续高频到期复习
-                </button>
-                <button class="btn btn-audio-slow" id="hfRetrySessionMistakesBtn" style="flex: 1; display: none;" onclick="startHfSessionWithMistakes()">
-                    💀 立即重刷本局错词
-                </button>
-                <button class="btn btn-quit" onclick="returnHfToHome()">
-                    返回高频词框主页
                 </button>
             </div>
         </div>
@@ -4682,6 +4519,92 @@
         HF_WORD_TO_IDX[w.word.toLowerCase()] = idx;
     });
 
+    // ==================== 1820 + 401 全量去重整合词库（共 1937 词）按字母长度分组 ====================
+    function getWordLetterLength(word) {
+        return String(word || '').replace(/[^a-zA-Z]/g, '').length;
+    }
+
+    const WORD_LENGTH_GROUPS = [
+        {
+            key: 'len_short',
+            label: '🔤 3~4 字母短词',
+            shortLabel: '≤4字母',
+            rangeDesc: '含 2 词 2 字母(tv/cd) + 3~4 字母',
+            match: len => len <= 4
+        },
+        {
+            key: 'len_mid',
+            label: '📝 5~6 字母常用词',
+            shortLabel: '5~6字母',
+            rangeDesc: '5~6 个英文字母',
+            match: len => len >= 5 && len <= 6
+        },
+        {
+            key: 'len_long',
+            label: '📚 7~10 字母进阶词',
+            shortLabel: '7~10字母',
+            rangeDesc: '7~10 个英文字母',
+            match: len => len >= 7 && len <= 10
+        },
+        {
+            key: 'len_xl',
+            label: '🏆 10 字母以上长难词',
+            shortLabel: '11+字母',
+            rangeDesc: '11 个英文字母及以上',
+            match: len => len >= 11
+        }
+    ];
+
+    function getLengthGroupMeta(letterLen) {
+        return WORD_LENGTH_GROUPS.find(g => g.match(letterLen)) || WORD_LENGTH_GROUPS[WORD_LENGTH_GROUPS.length - 1];
+    }
+
+    const mergedWordList = [];
+    const MERGED_WORD_TO_IDX = {};
+    (function buildMergedVocabList() {
+        const hfLookup = {};
+        hfWordList.forEach(hw => {
+            hfLookup[hw.word.toLowerCase().trim()] = hw;
+        });
+
+        const addEntry = (rawWord, rawHint, extra) => {
+            const key = String(rawWord || '').toLowerCase().trim();
+            if (!key || MERGED_WORD_TO_IDX[key] !== undefined) return;
+            const letterLen = getWordLetterLength(rawWord);
+            const gMeta = getLengthGroupMeta(letterLen);
+            MERGED_WORD_TO_IDX[key] = mergedWordList.length;
+            mergedWordList.push(Object.assign({
+                word: rawWord,
+                hint: rawHint,
+                letterLen,
+                lenGroup: gMeta.key,
+                lenGroupLabel: gMeta.label,
+                lenGroupShort: gMeta.shortLabel
+            }, extra));
+        };
+
+        fullWordList.forEach(w => {
+            const key = w.word.toLowerCase().trim();
+            const hfMatch = hfLookup[key];
+            addEntry(w.word, w.hint, {
+                page: w.page,
+                isHf: !!hfMatch,
+                from1820: true,
+                from401: !!hfMatch
+            });
+        });
+
+        hfWordList.forEach(hw => {
+            addEntry(hw.word, hw.hint, {
+                group: hw.group,
+                cat: hw.cat,
+                isHf: true,
+                from1820: false,
+                from401: true
+            });
+        });
+    })();
+
     // 星期（周一~周日）+ 月份（1~12月）+ 时间单位（小时/分钟/秒/月/周）共 24 词专项默写库
     const timeDictWordList = [
         { word: 'Monday',    hint: '星期一（周一）', shortHint: '周一',  cat: 'weekdays', catLabel: '📅 星期',     tip: 'Mon-day' },
@@ -5229,6 +5152,141 @@
         return changed;
     }
 
+    function mirrorWordStateToHf(key) {
+        if (HF_WORD_TO_IDX[key] === undefined) return;
+        if (!state.hfMastered) state.hfMastered = {};
+        if (!state.hfMistakes) state.hfMistakes = {};
+        if (!state.hfSrs) state.hfSrs = {};
+        if (state.mastered && state.mastered[key]) {
+            state.hfMastered[key] = state.mastered[key];
+            delete state.hfMistakes[key];
+        } else {
+            delete state.hfMastered[key];
+            if (state.mistakes && state.mistakes[key]) {
+                state.hfMistakes[key] = state.mistakes[key];
+            } else {
+                delete state.hfMistakes[key];
+            }
+        }
+        if (state.srs && state.srs[key]) {
+            const rec = normalizeSrsRecord(state.srs[key]);
+            if (rec) state.hfSrs[key] = { s: rec.s, d: rec.d, l: rec.l, f: rec.f, r: rec.r };
+        }
+    }
+
+    // 将原 1820（mastered/mistakes/srs）与原 401（hfMastered/hfMistakes/hfSrs）的已掌握记录、错题和艾宾浩斯曲线无损合并，
+    // 并同步镜像回 hf* 字段，确保原有本地缓存与 GitHub Gist 云端 v2 同步协议 100% 兼容不丢词。
+    function unifyVocabState() {
+        if (!state.mastered || typeof state.mastered !== 'object') state.mastered = {};
+        if (!state.mistakes || typeof state.mistakes !== 'object') state.mistakes = {};
+        if (!state.srs || typeof state.srs !== 'object') state.srs = {};
+        if (!state.hfMastered || typeof state.hfMastered !== 'object') state.hfMastered = {};
+        if (!state.hfMistakes || typeof state.hfMistakes !== 'object') state.hfMistakes = {};
+        if (!state.hfSrs || typeof state.hfSrs !== 'object') state.hfSrs = {};
+
+        let changed = false;
+
+        for (const w of mergedWordList) {
+            const key = w.word.toLowerCase();
+            const m1 = state.mastered[key];
+            const m2 = state.hfMastered[key];
+            const e1 = state.mistakes[key] || 0;
+            const e2 = state.hfMistakes[key] || 0;
+            const r1 = normalizeSrsRecord(state.srs[key]);
+            const r2 = normalizeSrsRecord(state.hfSrs[key]);
+
+            let bestRec = null;
+            if (r1 && r2) {
+                const chosen = isSrsRecordNewer(r2, r1) ? r2 : r1;
+                bestRec = {
+                    s: chosen.s,
+                    d: chosen.d,
+                    l: chosen.l,
+                    f: Math.max(r1.f, r2.f),
+                    r: Math.max(chosen.r, 1)
+                };
+            } else if (r1 || r2) {
+                const chosen = r1 || r2;
+                bestRec = { s: chosen.s, d: chosen.d, l: chosen.l, f: chosen.f, r: chosen.r };
+            }
+
+            const ts1 = (typeof m1 === 'number' && m1 > 0) ? m1 : 0;
+            const ts2 = (typeof m2 === 'number' && m2 > 0) ? m2 : 0;
+            const mergedTs = Math.max(ts1, ts2) || Date.now();
+
+            if (bestRec) {
+                if (!r1 || r1.s !== bestRec.s || r1.d !== bestRec.d || r1.l !== bestRec.l || r1.f !== bestRec.f || r1.r !== bestRec.r) {
+                    state.srs[key] = bestRec;
+                    changed = true;
+                }
+                if (bestRec.s >= 1) {
+                    if (!state.mastered[key]) {
+                        state.mastered[key] = mergedTs;
+                        changed = true;
+                    }
+                    if (state.mistakes[key]) {
+                        delete state.mistakes[key];
+                        changed = true;
+                    }
+                } else {
+                    if (state.mastered[key]) {
+                        delete state.mastered[key];
+                        changed = true;
+                    }
+                    const nextErr = Math.max(e1, e2, bestRec.f, 1);
+                    if (state.mistakes[key] !== nextErr) {
+                        state.mistakes[key] = nextErr;
+                        changed = true;
+                    }
+                }
+            } else if (m1 || m2) {
+                if (!state.mastered[key]) {
+                    state.mastered[key] = mergedTs;
+                    changed = true;
+                }
+                if (state.mistakes[key]) {
+                    delete state.mistakes[key];
+                    changed = true;
+                }
+            } else if (e1 > 0 || e2 > 0) {
+                const nextErr = Math.max(e1, e2);
+                if (state.mistakes[key] !== nextErr) {
+                    state.mistakes[key] = nextErr;
+                    changed = true;
+                }
+            }
+
+            if (HF_WORD_TO_IDX[key] !== undefined) {
+                const wantMastered = !!state.mastered[key];
+                const hasHfMastered = !!state.hfMastered[key];
+                if (wantMastered && !hasHfMastered) {
+                    state.hfMastered[key] = state.mastered[key];
+                    changed = true;
+                } else if (!wantMastered && hasHfMastered) {
+                    delete state.hfMastered[key];
+                    changed = true;
+                }
+
+                const wantErr = (!wantMastered && state.mistakes[key]) ? state.mistakes[key] : 0;
+                const hasHfErr = state.hfMistakes[key] || 0;
+                if (wantErr > 0 && hasHfErr !== wantErr) {
+                    state.hfMistakes[key] = wantErr;
+                    changed = true;
+                } else if (wantErr === 0 && hasHfErr > 0) {
+                    delete state.hfMistakes[key];
+                    changed = true;
+                }
+
+                const unifiedRec = normalizeSrsRecord(state.srs[key]);
+                if (unifiedRec && (!r2 || r2.s !== unifiedRec.s || r2.d !== unifiedRec.d || r2.l !== unifiedRec.l || r2.f !== unifiedRec.f || r2.r !== unifiedRec.r)) {
+                    state.hfSrs[key] = { s: unifiedRec.s, d: unifiedRec.d, l: unifiedRec.l, f: unifiedRec.f, r: unifiedRec.r };
+                    changed = true;
+                }
+            }
+        }
+        return changed;
+    }
+
     function recordSrsResult(srsMap, key, isPerfect) {
         const today = getLocalDayNum();
         const prev = normalizeSrsRecord(srsMap[key]);
@@ -5427,17 +5485,15 @@
     }
 
     function jumpToSrsReview() {
-        const srs1820 = computeSrsStats(fullWordList, state.srs);
-        const srsHf = computeSrsStats(hfWordList, state.hfSrs);
-        if (srs1820.dueToday > 0 || srsHf.dueToday === 0) {
-            selectMode('srs');
-            const el = document.getElementById('mainCard1820');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-            selectHfMode('srs');
-            const el = document.getElementById('hfMainCard');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        selectMode('srs');
+        const el = document.getElementById('mainCard1820');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function jumpToLengthGroup(groupKey) {
+        selectMode(groupKey);
+        const el = document.getElementById('mainCard1820');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function setSrsMixPref(isHf, enabled) {
@@ -5551,8 +5607,6 @@
             ? `连接Gist (${syncCode})...`
             : `同步中 (${syncCode})...`;
 
-        initPageSelectors();
-        initHfGroupSelectors();
         initSrsMixPrefs();
         initWritingTrainer();
         initTask1Trainer();
@@ -5613,32 +5667,6 @@
                 }
             }
         });
-
-        const hfInputEl = document.getElementById('hfSpellInput');
-        if (hfInputEl) {
-            hfInputEl.addEventListener('keydown', function(e) {
-                if (e.key === 'Tab') {
-                    e.preventDefault();
-                    playHfCurrentAudio(0.9, { isUserGesture: true });
-                } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleHfSubmit();
-                }
-            });
-
-            hfInputEl.addEventListener('input', function() {
-                if (hfIsPenaltyMode && document.getElementById('hfBlindRetypeToggle').checked) {
-                    const tiles = document.getElementById('hfDiffTilesContainer');
-                    if (tiles && hfInputEl.value.length > 0) {
-                        tiles.style.filter = 'blur(8px)';
-                        tiles.style.opacity = '0.25';
-                    } else if (tiles) {
-                        tiles.style.filter = 'none';
-                        tiles.style.opacity = '1';
-                    }
-                }
-            });
-        }
 
         const tdInputEl = document.getElementById('tdSpellInput');
         if (tdInputEl) {
@@ -6602,6 +6630,7 @@
         }
 
         if (ensureSrsMigration()) changed = true;
+        if (unifyVocabState()) changed = true;
 
         if (changed) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -7102,7 +7131,11 @@
                 if (!state.spkFavs) state.spkFavs = {};
                 if (!state.spkSrs) state.spkSrs = {};
                 ensureSrsMigration();
+                const unifiedChanged = unifyVocabState();
                 purifyLocalDec14Data();
+                if (unifiedChanged) {
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                }
                 if (state.todayDate !== new Date().toDateString()) {
                     state.todayDate = new Date().toDateString();
                     state.todayCount = 0;
@@ -7296,29 +7329,6 @@
         scheduleCloudPush();
     }
 
-    function initPageSelectors() {
-        const sSel = document.getElementById('startPageSelect');
-        const eSel = document.getElementById('endPageSelect');
-        sSel.innerHTML = '';
-        eSel.innerHTML = '';
-        for (let p = 1; p <= 18; p++) {
-            sSel.innerHTML += `<option value="${p}">${p}</option>`;
-            eSel.innerHTML += `<option value="${p}" ${p === 6 ? 'selected' : ''}>${p}</option>`;
-        }
-        updateCustomCount();
-    }
-
-    function updateCustomCount() {
-        let s = parseInt(document.getElementById('startPageSelect').value, 10);
-        let e = parseInt(document.getElementById('endPageSelect').value, 10);
-        if (s > e) {
-            document.getElementById('endPageSelect').value = s;
-            e = s;
-        }
-        const remain = fullWordList.filter(w => w.page >= s && w.page <= e && !state.mastered[w.word.toLowerCase()]).length;
-        document.getElementById('customRemainCount').innerText = remain;
-    }
-
     function updateVoiceStatusLabel() {
         const statusEl = document.getElementById('voiceStatusText');
         if (!statusEl) return;
@@ -7377,21 +7387,41 @@
     }
 
     function updateDashboard() {
-        const totalWords = fullWordList.length;
-        const masteredTotal = fullWordList.filter(w => state.mastered[w.word.toLowerCase()]).length;
-        const totalPct = ((masteredTotal / totalWords) * 100).toFixed(1);
+        ensureSrsMigration();
+        unifyVocabState();
 
-        const page6Words = fullWordList.filter(w => w.page <= 6);
-        const masteredPage6 = page6Words.filter(w => state.mastered[w.word.toLowerCase()]).length;
-        const page6Pct = ((masteredPage6 / page6Words.length) * 100).toFixed(1);
+        const totalWords = mergedWordList.length;
+        const masteredTotal = mergedWordList.filter(w => state.mastered[w.word.toLowerCase()]).length;
+        const totalPct = totalWords > 0 ? ((masteredTotal / totalWords) * 100).toFixed(1) : '0.0';
 
-        const mistakeKeys = Object.keys(state.mistakes);
+        const mistakeKeys = Object.keys(state.mistakes || {}).filter(
+            k => MERGED_WORD_TO_IDX[k] !== undefined && !state.mastered[k]
+        );
 
         document.getElementById('totalProgressText').innerText = `${masteredTotal} / ${totalWords} (${totalPct}%)`;
         document.getElementById('totalProgressBar').style.width = `${totalPct}%`;
 
-        document.getElementById('page6ProgressText').innerText = `${masteredPage6} / ${page6Words.length} (${page6Pct}%)`;
-        document.getElementById('page6ProgressBar').style.width = `${page6Pct}%`;
+        // 更新 4 个字母长度分组进度条与主页模式标签
+        const lenBarDomMap = {
+            len_short: { textId: 'lenShortProgressText', barId: 'lenShortProgressBar' },
+            len_mid:   { textId: 'lenMidProgressText',   barId: 'lenMidProgressBar' },
+            len_long:  { textId: 'lenLongProgressText',  barId: 'lenLongProgressBar' },
+            len_xl:    { textId: 'lenXlProgressText',    barId: 'lenXlProgressBar' }
+        };
+        WORD_LENGTH_GROUPS.forEach(g => {
+            const gWords = mergedWordList.filter(w => w.lenGroup === g.key);
+            const gMastered = gWords.filter(w => state.mastered[w.word.toLowerCase()]).length;
+            const gPct = gWords.length > 0 ? ((gMastered / gWords.length) * 100).toFixed(1) : '0.0';
+            const domIds = lenBarDomMap[g.key];
+            if (domIds) {
+                const tEl = document.getElementById(domIds.textId);
+                const bEl = document.getElementById(domIds.barId);
+                if (tEl) tEl.innerText = `${gMastered} / ${gWords.length} (${gPct}%)`;
+                if (bEl) bEl.style.width = `${gPct}%`;
+            }
+            const tagEl = document.getElementById('tag-' + g.key);
+            if (tagEl) tagEl.innerText = `剩余 ${gWords.length - gMastered} 词`;
+        });
 
         document.getElementById('todayCount').innerText = state.todayCount;
         document.getElementById('bestStreak').innerText = state.bestStreak;
@@ -7404,18 +7434,14 @@
         renderCalendar();
 
         document.getElementById('tag-all').innerText = `剩余 ${totalWords - masteredTotal} 词`;
-        document.getElementById('tag-page6').innerText = `剩余 ${page6Words.length - masteredPage6} 词`;
         document.getElementById('tag-mistakes').innerText = `${mistakeKeys.length} 词待复仇`;
-        updateCustomCount();
 
-        // 更新艾宾浩斯 SRS 复习看板与标签
-        ensureSrsMigration();
-        const srs1820 = computeSrsStats(fullWordList, state.srs);
-        const srsHf = computeSrsStats(hfWordList, state.hfSrs);
-        const totalDueToday = srs1820.dueToday + srsHf.dueToday;
-        const totalDueTomorrow = srs1820.dueTomorrow + srsHf.dueTomorrow;
-        const totalConsolidating = srs1820.consolidating + srsHf.consolidating;
-        const totalLongTerm = srs1820.longTerm + srsHf.longTerm;
+        // 更新统一后的艾宾浩斯 SRS 复习看板与标签（1820 + 401 去重统一计算）
+        const srsUnified = computeSrsStats(mergedWordList, state.srs);
+        const totalDueToday = srsUnified.dueToday;
+        const totalDueTomorrow = srsUnified.dueTomorrow;
+        const totalConsolidating = srsUnified.consolidating;
+        const totalLongTerm = srsUnified.longTerm;
 
         const topSrsCntEl = document.getElementById('topSrsDueCount');
         const topSrsPillEl = document.getElementById('topSrsDuePill');
@@ -7433,60 +7459,17 @@
 
         const tagSrsEl = document.getElementById('tag-srs');
         if (tagSrsEl) {
-            if (srs1820.dueToday > 0) {
-                tagSrsEl.innerText = `🔥 今日到期 ${srs1820.dueToday} 词`;
-            } else if (srs1820.nextDueInDays !== null) {
-                tagSrsEl.innerText = `✅ 已清零 · ${srs1820.nextDueInDays}天后 ${srs1820.nextDueCount} 词`;
+            if (srsUnified.dueToday > 0) {
+                tagSrsEl.innerText = `🔥 今日到期 ${srsUnified.dueToday} 词`;
+            } else if (srsUnified.nextDueInDays !== null) {
+                tagSrsEl.innerText = `✅ 已清零 · ${srsUnified.nextDueInDays}天后 ${srsUnified.nextDueCount} 词`;
             } else {
                 tagSrsEl.innerText = `今日到期 0 词`;
             }
         }
-        const hfTagSrsEl = document.getElementById('hf-tag-srs');
-        if (hfTagSrsEl) {
-            if (srsHf.dueToday > 0) {
-                hfTagSrsEl.innerText = `🔥 今日到期 ${srsHf.dueToday} 词`;
-            } else if (srsHf.nextDueInDays !== null) {
-                hfTagSrsEl.innerText = `✅ 已清零 · ${srsHf.nextDueInDays}天后 ${srsHf.nextDueCount} 词`;
-            } else {
-                hfTagSrsEl.innerText = `今日到期 0 词`;
-            }
-        }
-        const hfDueTopEl = document.getElementById('hfSrsDueCountText');
-        if (hfDueTopEl) hfDueTopEl.innerText = srsHf.dueToday;
 
-        // 更新《雅思听力高频词》独立进度条与测试框统计
-        if (!state.hfMastered) state.hfMastered = {};
-        if (!state.hfMistakes) state.hfMistakes = {};
         if (!state.writingMastered) state.writingMastered = {};
         if (!state.task1Mastered) state.task1Mastered = {};
-        const hfTotal = hfWordList.length;
-        const hfMasteredCount = hfWordList.filter(w => state.hfMastered[w.word.toLowerCase()]).length;
-        const hfPct = ((hfMasteredCount / hfTotal) * 100).toFixed(1);
-
-        const hfNewWords = hfWordList.filter(w => !w.in1820);
-        const hfNewMastered = hfNewWords.filter(w => state.hfMastered[w.word.toLowerCase()]).length;
-        const hfNewPct = ((hfNewMastered / hfNewWords.length) * 100).toFixed(1);
-
-        const hfNovWords = hfWordList.filter(w => w.novGroup !== undefined);
-        const hfNovMastered = hfNovWords.filter(w => state.hfMastered[w.word.toLowerCase()]).length;
-
-        const hfMistakeKeys = Object.keys(state.hfMistakes);
-
-        document.getElementById('hfTopProgressText').innerText = `${hfMasteredCount} / ${hfTotal} (${hfPct}%)`;
-        document.getElementById('hfTopProgressBar').style.width = `${hfPct}%`;
-
-        document.getElementById('hfBoxTotalProgressText').innerText = `${hfMasteredCount} / ${hfTotal} (${hfPct}%)`;
-        document.getElementById('hfBoxTotalProgressBar').style.width = `${hfPct}%`;
-
-        document.getElementById('hfBoxNewProgressText').innerText = `${hfNewMastered} / ${hfNewWords.length} (${hfNewPct}%)`;
-        document.getElementById('hfBoxNewProgressBar').style.width = `${hfNewPct}%`;
-
-        document.getElementById('hfMistakeCountText').innerText = hfMistakeKeys.length;
-        document.getElementById('hf-tag-all').innerText = `剩余 ${hfTotal - hfMasteredCount} 词`;
-        document.getElementById('hf-tag-new').innerText = `剩余 ${hfNewWords.length - hfNewMastered} 词`;
-        document.getElementById('hf-tag-nov').innerText = `剩余 ${hfNovWords.length - hfNovMastered} 词`;
-        document.getElementById('hf-tag-mistakes').innerText = `${hfMistakeKeys.length} 词待复仇`;
-        updateHfCustomCount();
 
         if (!state.writingMastered) state.writingMastered = {};
         const totalTplParas = 12;
@@ -7539,11 +7522,10 @@
 
     function selectMode(mode) {
         currentMode = mode;
-        ['srs', 'all', 'page6', 'mistakes', 'custom'].forEach(m => {
+        ['srs', 'all', 'mistakes', 'len_short', 'len_mid', 'len_long', 'len_xl'].forEach(m => {
             const el = document.getElementById('mode-' + m);
             if (el) el.classList.toggle('active', m === mode);
         });
-        document.getElementById('customPageBar').style.display = (mode === 'custom') ? 'flex' : 'none';
     }
 
     function startNextSrsRound() {
@@ -7562,71 +7544,59 @@
 
     function startSession() {
         ensureSrsMigration();
+        unifyVocabState();
         const mixToggleEl = document.getElementById('srsMixToggle');
         const allowSrsMix = !!(mixToggleEl && mixToggleEl.checked);
         let chosenWords = [];
         let modeTitle = '';
 
         if (currentMode === 'srs') {
-            const duePool = getSrsDueWords(fullWordList, state.srs);
+            const duePool = getSrsDueWords(mergedWordList, state.srs);
             if (duePool.length > 0) {
                 modeTitle = `🧠 艾宾浩斯到期复习（共 ${duePool.length} 词到期）`;
                 chosenWords = duePool.slice(0, 20);
             } else {
-                const stats = computeSrsStats(fullWordList, state.srs);
-                const upcoming = getSrsUpcomingWords(fullWordList, state.srs, 20);
+                const stats = computeSrsStats(mergedWordList, state.srs);
+                const upcoming = getSrsUpcomingWords(mergedWordList, state.srs, 20);
                 if (upcoming.length === 0) {
-                    alert('🌱 你还没有进入艾宾浩斯曲线的单词！先去【前 6 页专项恶补】或【全库随机突击】刷一局，明天就会自动触发复习啦！');
+                    alert('🌱 你还没有进入艾宾浩斯曲线的单词！先去任意字母长度分组或【全库随机突击】刷一局，明天就会自动触发复习啦！');
                     return;
                 }
-                const ok = confirm(`🎉 太棒了！今日 1820 词艾宾浩斯到期复习已全部清零！\n最近一批（${stats.nextDueCount} 词）将在 ${stats.nextDueInDays} 天后到期。\n\n是否提前抽取 ${upcoming.length} 个最近即将到期的单词进行巩固热身？`);
+                const ok = confirm(`🎉 太棒了！今日 1937 词艾宾浩斯到期复习已全部清零！\n最近一批（${stats.nextDueCount} 词）将在 ${stats.nextDueInDays} 天后到期。\n\n是否提前抽取 ${upcoming.length} 个最近即将到期的单词进行巩固热身？`);
                 if (!ok) return;
                 modeTitle = '🧠 艾宾浩斯提前巩固复习';
                 chosenWords = upcoming;
             }
         } else if (currentMode === 'all') {
-            modeTitle = '🎲 全库 1820 词随机突击';
-            const newPool = fullWordList.filter(w => !state.mastered[w.word.toLowerCase()]);
+            modeTitle = '🎲 全库 1937 词随机突击';
+            const newPool = mergedWordList.filter(w => !state.mastered[w.word.toLowerCase()]);
             if (allowSrsMix) {
-                const duePool = getSrsDueWords(fullWordList, state.srs);
-                const res = buildSrsMixedSession(duePool, newPool, fullWordList, 20, 8);
+                const duePool = getSrsDueWords(mergedWordList, state.srs);
+                const res = buildSrsMixedSession(duePool, newPool, mergedWordList, 20, 8);
                 chosenWords = res.words;
                 if (res.dueCount > 0) modeTitle = `🎲 全库突击（含 ${res.dueCount} 词艾宾浩斯复习）`;
             } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : fullWordList).slice(0, 20);
-            }
-        } else if (currentMode === 'page6') {
-            modeTitle = '📘 前 6 页（高频区）专项恶补';
-            const scopeAll = fullWordList.filter(w => w.page <= 6);
-            const newPool = scopeAll.filter(w => !state.mastered[w.word.toLowerCase()]);
-            if (allowSrsMix) {
-                const duePool = getSrsDueWords(fullWordList, state.srs, w => w.page <= 6);
-                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
-                chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `📘 前 6 页恶补（含 ${res.dueCount} 词艾宾浩斯复习）`;
-            } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
+                chosenWords = shuffle(newPool.length > 0 ? newPool : mergedWordList).slice(0, 20);
             }
         } else if (currentMode === 'mistakes') {
             modeTitle = '💀 魔鬼错题本复仇';
-            const mSet = new Set(Object.keys(state.mistakes));
-            const pool = fullWordList.filter(w => mSet.has(w.word.toLowerCase()));
+            const mSet = new Set(Object.keys(state.mistakes || {}));
+            const pool = mergedWordList.filter(w => mSet.has(w.word.toLowerCase()) && !state.mastered[w.word.toLowerCase()]);
             if (pool.length === 0) {
-                alert('🎉 你的错题本目前是空的！先去【前 6 页专项恶补】或【全库随机突击】刷一局吧！');
+                alert('🎉 你的错题本目前是空的！先去任意字母长度分组或【全库随机突击】刷一局吧！');
                 return;
             }
             chosenWords = shuffle(pool).slice(0, 20);
-        } else if (currentMode === 'custom') {
-            const s = parseInt(document.getElementById('startPageSelect').value, 10);
-            const e = parseInt(document.getElementById('endPageSelect').value, 10);
-            modeTitle = `📑 第 ${s}~${e} 页专项特训`;
-            const scopeAll = fullWordList.filter(w => w.page >= s && w.page <= e);
+        } else {
+            const gMeta = WORD_LENGTH_GROUPS.find(g => g.key === currentMode) || WORD_LENGTH_GROUPS[0];
+            modeTitle = `${gMeta.label} 专项特训`;
+            const scopeAll = mergedWordList.filter(w => w.lenGroup === gMeta.key);
             const newPool = scopeAll.filter(w => !state.mastered[w.word.toLowerCase()]);
             if (allowSrsMix) {
-                const duePool = getSrsDueWords(fullWordList, state.srs, w => w.page >= s && w.page <= e);
+                const duePool = getSrsDueWords(mergedWordList, state.srs, w => w.lenGroup === gMeta.key);
                 const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
                 chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `📑 第 ${s}~${e} 页特训（含 ${res.dueCount} 词复习）`;
+                if (res.dueCount > 0) modeTitle = `${gMeta.label}（含 ${res.dueCount} 词艾宾浩斯复习）`;
             } else {
                 chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
             }
@@ -7653,7 +7623,6 @@
         document.body.dataset.activeMode = '1820';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -7699,7 +7668,10 @@
         renderCapsules();
 
         const tagsEl = document.getElementById('wordMetaTags');
-        let tagsHtml = `<span class="meta-tag">📄 第 ${currentObj.page} 页</span>`;
+        let tagsHtml = `<span class="meta-tag">${currentObj.lenGroupLabel} · ${currentObj.letterLen} 字母</span>`;
+        if (currentObj.isHf) {
+            tagsHtml += `<span class="meta-tag" style="background: rgba(245, 158, 11, 0.18); color: #fcd34d;">🔥 高频答案词</span>`;
+        }
         tagsHtml += formatSrsMetaTag(state.srs, currentObj.word);
 
         if (document.getElementById('pluralHintToggle').checked && isPluralWord(currentObj)) {
@@ -7737,11 +7709,9 @@
 
     function focusActiveSpellInput() {
         const mode = document.body.dataset.activeMode;
-        const targetId = mode === 'hf'
-            ? 'hfSpellInput'
-            : (mode === 'timedict'
-                ? 'tdSpellInput'
-                : (mode === '1820' ? 'spellInput' : null));
+        const targetId = mode === 'timedict'
+            ? 'tdSpellInput'
+            : (mode === '1820' ? 'spellInput' : null);
         if (!targetId) return;
         const el = document.getElementById(targetId);
         if (!el || el.offsetParent === null) return;
@@ -7778,7 +7748,6 @@
         const mode = document.body.dataset.activeMode;
         if (mode === '1820') playCurrentAudio(0.9, { isUserGesture: true });
         else if (mode === 'timedict') playTdCurrentAudio(0.9, { isUserGesture: true });
-        else if (mode === 'hf') playHfCurrentAudio(0.9, { isUserGesture: true });
         else if (mode === 'speaking' && typeof playCurrentSpeakingPhrase === 'function') playCurrentSpeakingPhrase(1.0, { isUserGesture: true });
     }
 
@@ -7870,11 +7839,9 @@
 
     function playOnlineDictAudio(customWord, rate = 1.0, options = {}) {
         const mode = document.body.dataset.activeMode;
-        const fallbackWord = mode === 'hf'
-            ? (hfSessionWords[hfCurrentIndex] && hfSessionWords[hfCurrentIndex].word)
-            : (mode === 'timedict'
-                ? (tdSessionWords[tdCurrentIndex] && tdSessionWords[tdCurrentIndex].word)
-                : (sessionWords[currentIndex] && sessionWords[currentIndex].word));
+        const fallbackWord = mode === 'timedict'
+            ? (tdSessionWords[tdCurrentIndex] && tdSessionWords[tdCurrentIndex].word)
+            : (sessionWords[currentIndex] && sessionWords[currentIndex].word);
         const w = (customWord || fallbackWord || '').trim();
         if (!w || !sharedHtmlAudio) return;
 
@@ -8014,7 +7981,13 @@
             return;
         }
 
-        if (userVal.toLowerCase() === targetWord.toLowerCase()) {
+        // 兼容连写与分写形式 (如 ceiling fan / ceilingfan, hot spring / hotspring 等)
+        const isExactOrCompoundMatch = (
+            userVal.toLowerCase() === targetWord.toLowerCase() ||
+            (targetWord.includes(' ') && userVal.toLowerCase().replace(/\s+/g, '') === targetWord.toLowerCase().replace(/\s+/g, ''))
+        );
+
+        if (isExactOrCompoundMatch) {
             isTransitioning = true;
             stopAllAudio();
             inputEl.className = 'spell-input input-success';
@@ -8029,6 +8002,7 @@
                 delete state.mistakes[key];
                 if (!state.srs) state.srs = {};
                 const srsRes = recordSrsResult(state.srs, key, true);
+                mirrorWordStateToHf(key);
                 if (srsRes.isUpgrade) {
                     sessionSrsStats.upgraded++;
                     if (srsRes.isLongTerm && srsRes.prevStage < SRS_LONG_TERM_STAGE) {
@@ -8081,6 +8055,7 @@
                 recordSrsResult(state.srs, key, false);
                 sessionSrsStats.lapsed++;
             }
+            mirrorWordStateToHf(key);
             saveState();
 
             const uLower = userVal.toLowerCase();
@@ -8150,7 +8125,7 @@
         document.getElementById('summaryCheckinBanner').innerText =
             `☁️ 云端打卡已同步！连续打卡 ${streakInfo.currentStreak} 天（最高 ${streakInfo.maxStreak} 天 · 今日已刷 ${state.todayCount} 词）`;
 
-        const srsStatsNow = computeSrsStats(fullWordList, state.srs);
+        const srsStatsNow = computeSrsStats(mergedWordList, state.srs);
         const srsBannerEl = document.getElementById('summarySrsBanner');
         const contSrsBtn = document.getElementById('summaryContinueSrsBtn');
         if (srsBannerEl) {
@@ -8161,7 +8136,7 @@
             if (sessionSrsStats.early > 0) parts.push(`提前巩固 <b>${sessionSrsStats.early}</b> 词`);
             const remainText = srsStatsNow.dueToday > 0
                 ? `今日还剩 <b>${srsStatsNow.dueToday}</b> 词到期复习`
-                : `🎉 今日 1820 词到期复习已清零！`;
+                : `🎉 今日 1937 词到期复习已清零！`;
             srsBannerEl.innerHTML = `🧠 <b>艾宾浩斯调度</b>：${parts.length ? parts.join(' · ') + ' ｜ ' : ''}${remainText}`;
             srsBannerEl.style.display = 'block';
         }
@@ -8194,7 +8169,7 @@
                 <div class="mistake-item">
                     <div>
                         <b>${w.word}</b>
-                        <span style="color: var(--text-sub); margin-left: 10px;">${w.hint} (第${w.page}页)</span>
+                        <span style="color: var(--text-sub); margin-left: 10px;">${w.hint} (${w.letterLen}字母 · ${w.lenGroupShort})</span>
                     </div>
                     <button class="btn btn-audio-slow" style="padding: 4px 10px; font-size: 12px;"
                             onclick="playWordAudio('${w.word.replace(/'/g, "\\'")}', 0.85)">
@@ -8216,9 +8191,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -8245,7 +8217,7 @@
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
         const a = document.createElement('a');
         a.setAttribute("href", dataStr);
-        a.setAttribute("download", `雅思听力1820词进度_${new Date().toISOString().slice(0,10)}.json`);
+        a.setAttribute("download", `雅思听力1937词进度_${new Date().toISOString().slice(0,10)}.json`);
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -8265,6 +8237,7 @@
                     if (imported && typeof imported.mastered === 'object') {
                         state = Object.assign(state, imported);
                         ensureSrsMigration();
+                        unifyVocabState();
                         saveState();
                         pushToCloud(false);
                         alert('✅ 学习进度、艾宾浩斯复习曲线、打卡日历与错题本导入并同步云端成功！');
@@ -8523,7 +8496,6 @@
         document.body.dataset.activeMode = 'timedict';
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -8793,9 +8765,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -8814,521 +8783,6 @@
         document.getElementById('tdTrainingScreen').style.display = 'none';
         document.getElementById('tdSummaryScreen').style.display = 'none';
         document.getElementById('tdStartScreen').style.display = 'block';
-        updateDashboard();
-    }
-
-
-    // ==================== 雅思听力高频词（401词）独立测试框逻辑 ====================
-    function initHfGroupSelectors() {
-        const sSel = document.getElementById('hfStartGroupSelect');
-        const eSel = document.getElementById('hfEndGroupSelect');
-        if (!sSel || !eSel) return;
-        sSel.innerHTML = '';
-        eSel.innerHTML = '';
-        for (let g = 1; g <= 39; g++) {
-            const label = g <= 35 ? `Group ${g} (基础词)` : `Group ${g} (11月考频)`;
-            sSel.innerHTML += `<option value="${g}">${label}</option>`;
-            eSel.innerHTML += `<option value="${g}" ${g === 10 ? 'selected' : ''}>${label}</option>`;
-        }
-        updateHfCustomCount();
-    }
-
-    function updateHfCustomCount() {
-        const sSel = document.getElementById('hfStartGroupSelect');
-        const eSel = document.getElementById('hfEndGroupSelect');
-        if (!sSel || !eSel) return;
-        let s = parseInt(sSel.value || '1', 10);
-        let e = parseInt(eSel.value || '10', 10);
-        if (s > e) {
-            eSel.value = s;
-            e = s;
-        }
-        const remain = hfWordList.filter(w => {
-            const inRange = (w.group >= s && w.group <= e) || (w.novGroup && w.novGroup >= s && w.novGroup <= e);
-            return inRange && !(state.hfMastered && state.hfMastered[w.word.toLowerCase()]);
-        }).length;
-        const el = document.getElementById('hfCustomRemainCount');
-        if (el) el.innerText = remain;
-    }
-
-    function selectHfMode(mode) {
-        currentHfMode = mode;
-        ['srs', 'all', 'new', 'nov', 'mistakes', 'custom'].forEach(m => {
-            const card = document.getElementById('hf-mode-' + m);
-            if (card) card.classList.toggle('hf-active', m === mode);
-        });
-        document.getElementById('hfCustomGroupBar').style.display = (mode === 'custom') ? 'flex' : 'none';
-    }
-
-    function startNextHfSrsRound() {
-        selectHfMode('srs');
-        startHfSession();
-    }
-
-    function startHfSession() {
-        ensureSrsMigration();
-        const mixToggleEl = document.getElementById('hfSrsMixToggle');
-        const allowSrsMix = !!(mixToggleEl && mixToggleEl.checked);
-        let chosenWords = [];
-        let modeTitle = '';
-
-        if (currentHfMode === 'srs') {
-            const duePool = getSrsDueWords(hfWordList, state.hfSrs);
-            if (duePool.length > 0) {
-                modeTitle = `🧠 高频词艾宾浩斯到期复习（共 ${duePool.length} 词到期）`;
-                chosenWords = duePool.slice(0, 20);
-            } else {
-                const stats = computeSrsStats(hfWordList, state.hfSrs);
-                const upcoming = getSrsUpcomingWords(hfWordList, state.hfSrs, 20);
-                if (upcoming.length === 0) {
-                    alert('🌱 你还没有进入高频词艾宾浩斯曲线的单词！先去刷一局高频词，明天就会自动触发到期复习啦！');
-                    return;
-                }
-                const ok = confirm(`🎉 太棒了！今日高频词艾宾浩斯到期复习已全部清零！\n最近一批（${stats.nextDueCount} 词）将在 ${stats.nextDueInDays} 天后到期。\n\n是否提前抽取 ${upcoming.length} 个最近即将到期的高频词进行巩固热身？`);
-                if (!ok) return;
-                modeTitle = '🧠 高频词艾宾浩斯提前巩固';
-                chosenWords = upcoming;
-            }
-        } else if (currentHfMode === 'all') {
-            modeTitle = '🔥 高频词全库 401 词突击';
-            const newPool = hfWordList.filter(w => !state.hfMastered[w.word.toLowerCase()]);
-            if (allowSrsMix) {
-                const duePool = getSrsDueWords(hfWordList, state.hfSrs);
-                const res = buildSrsMixedSession(duePool, newPool, hfWordList, 20, 8);
-                chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `🔥 高频词全库突击（含 ${res.dueCount} 词艾宾浩斯复习）`;
-            } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : hfWordList).slice(0, 20);
-            }
-        } else if (currentHfMode === 'new') {
-            modeTitle = '🆕 1820库外纯新词 (117词) 突击';
-            const scopeAll = hfWordList.filter(w => !w.in1820);
-            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
-            if (allowSrsMix) {
-                const duePool = getSrsDueWords(hfWordList, state.hfSrs, w => !w.in1820);
-                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
-                chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `🆕 库外新词突击（含 ${res.dueCount} 词复习）`;
-            } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
-            }
-        } else if (currentHfMode === 'nov') {
-            modeTitle = '⚡ 11月机经高频答案词 (54词) 特训';
-            const scopeAll = hfWordList.filter(w => w.novGroup !== undefined);
-            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
-            if (allowSrsMix) {
-                const duePool = getSrsDueWords(hfWordList, state.hfSrs, w => w.novGroup !== undefined);
-                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
-                chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `⚡ 11月考频词特训（含 ${res.dueCount} 词复习）`;
-            } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
-            }
-        } else if (currentHfMode === 'mistakes') {
-            modeTitle = '💀 高频词错题本复仇';
-            const mSet = new Set(Object.keys(state.hfMistakes || {}));
-            const pool = hfWordList.filter(w => mSet.has(w.word.toLowerCase()));
-            if (pool.length === 0) {
-                alert('🎉 你的高频词错题本目前是空的！先去【仅刷1820库外新词】或【高频词全库突击】刷一局吧！');
-                return;
-            }
-            chosenWords = shuffle(pool).slice(0, 20);
-        } else if (currentHfMode === 'custom') {
-            const s = parseInt(document.getElementById('hfStartGroupSelect').value, 10);
-            const e = parseInt(document.getElementById('hfEndGroupSelect').value, 10);
-            modeTitle = `📑 高频词 Group ${s}~${e} 专项特训`;
-            const inRangeFn = w => (w.group >= s && w.group <= e) || (w.novGroup && w.novGroup >= s && w.novGroup <= e);
-            const scopeAll = hfWordList.filter(inRangeFn);
-            const newPool = scopeAll.filter(w => !state.hfMastered[w.word.toLowerCase()]);
-            if (allowSrsMix) {
-                const duePool = getSrsDueWords(hfWordList, state.hfSrs, inRangeFn);
-                const res = buildSrsMixedSession(duePool, newPool, scopeAll, 20, 8);
-                chosenWords = res.words;
-                if (res.dueCount > 0) modeTitle = `📑 Group ${s}~${e} 特训（含 ${res.dueCount} 词复习）`;
-            } else {
-                chosenWords = shuffle(newPool.length > 0 ? newPool : scopeAll).slice(0, 20);
-            }
-        }
-
-        hfSessionWords = chosenWords;
-        launchHfSessionWithWords(hfSessionWords, modeTitle);
-    }
-
-    function startHfSessionWithMistakes() {
-        const failedWords = hfSessionWords.filter((_, idx) => hfSessionResults[idx] === 'fixed');
-        if (failedWords.length === 0) return;
-        launchHfSessionWithWords(shuffle(failedWords), '💀 本局高频错词立即加练');
-    }
-
-    function launchHfSessionWithWords(wordsArray, modeTitle) {
-        hfSessionWords = wordsArray;
-        hfSessionResults = new Array(hfSessionWords.length).fill('pending');
-        hfSessionSrsStats = { upgraded: 0, lapsed: 0, early: 0, longTerm: 0 };
-        hfCurrentIndex = 0;
-        hfIsPenaltyMode = false;
-        hfHadErrorOnCurrentWord = false;
-
-        document.body.dataset.activeMode = 'hf';
-        document.getElementById('dashboardCard').style.display = 'none';
-        document.getElementById('mainCard1820').style.display = 'none';
-        document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('writingMainCard').style.display = 'none';
-        document.getElementById('task1MainCard').style.display = 'none';
-        document.getElementById('grammarMainCard').style.display = 'none';
-        document.getElementById('syn538MainCard').style.display = 'none';
-        document.getElementById('speakingMainCard').style.display = 'none';
-        document.getElementById('hfCardHeader').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '0';
-        document.getElementById('hfModeTitleBadge').innerText = modeTitle;
-        document.getElementById('hfStartScreen').style.display = 'none';
-        document.getElementById('hfSummaryScreen').style.display = 'none';
-        document.getElementById('hfTrainingScreen').style.display = 'block';
-
-        unlockAudioFromGesture({ primeSpeech: false });
-        renderHfQuestion(false);
-        playHfCurrentAudio(0.9, { isUserGesture: true, keepFocus: false });
-        focusActiveSpellInput();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (hfSessionWords[1]) prefetchDictAudio(hfSessionWords[1].word);
-    }
-
-    function renderHfCapsules() {
-        const grid = document.getElementById('hfCapsulesGrid');
-        grid.style.gridTemplateColumns = `repeat(${hfSessionWords.length}, 1fr)`;
-        grid.innerHTML = '';
-        for (let i = 0; i < hfSessionWords.length; i++) {
-            const div = document.createElement('div');
-            div.className = 'capsule';
-            if (i === hfCurrentIndex) div.classList.add('current');
-            else if (hfSessionResults[i] === 'perfect') div.classList.add('done-perfect');
-            else if (hfSessionResults[i] === 'fixed') div.classList.add('done-fixed');
-            grid.appendChild(div);
-        }
-    }
-
-    function renderHfQuestion(autoFocus = true) {
-        const currentObj = hfSessionWords[hfCurrentIndex];
-        hfIsPenaltyMode = false;
-        hfHadErrorOnCurrentWord = false;
-        hfIsTransitioning = false;
-
-        document.getElementById('hfSessionStepText').innerText = `${hfCurrentIndex + 1} / ${hfSessionWords.length}`;
-        document.getElementById('hfComboPill').innerText = `🔥 连击 x${hfCurrentStreak}`;
-        renderHfCapsules();
-
-        const tagsEl = document.getElementById('hfWordMetaTags');
-        const groupLabel = currentObj.group <= 35 ? `Group ${currentObj.group} (350基础词)` : `Group ${currentObj.group} (11月考频词)`;
-        let tagsHtml = `<span class="meta-tag">📦 ${groupLabel}</span>`;
-        tagsHtml += formatSrsMetaTag(state.hfSrs, currentObj.word);
-        if (!currentObj.in1820) {
-            tagsHtml += `<span class="meta-tag" style="background: rgba(6, 182, 212, 0.2); color: #67e8f9;">🆕 1820库外新词</span>`;
-        } else {
-            tagsHtml += `<span class="meta-tag" style="background: rgba(148, 163, 184, 0.15); color: #cbd5e1;">🔗 与1820重合</span>`;
-        }
-
-        if (document.getElementById('hfPluralHintToggle').checked && isPluralWord(currentObj)) {
-            tagsHtml += `<span class="meta-tag plural-tag">⚠️ 注意复数后缀 (-s)</span>`;
-        }
-        const mistakeTimes = state.hfMistakes[currentObj.word.toLowerCase()];
-        if (mistakeTimes) {
-            tagsHtml += `<span class="meta-tag mistake-tag">💀 曾错 ${mistakeTimes} 次</span>`;
-        }
-        tagsEl.innerHTML = tagsHtml;
-
-        document.getElementById('hfChineseHintText').innerText = currentObj.hint;
-
-        const maskEl = document.getElementById('hfWordMaskDots');
-        if (document.getElementById('hfLengthHintToggle').checked) {
-            const w = currentObj.word;
-            const masked = w.split('').map(ch => (ch === ' ' || ch === '-' || ch === "'") ? ch : '_').join(' ');
-            maskEl.innerText = `${masked}  (${w.replace(/[\s\-']/g, '').length} 字母)`;
-        } else {
-            maskEl.innerText = '';
-        }
-
-        const inputEl = document.getElementById('hfSpellInput');
-        inputEl.value = '';
-        inputEl.className = 'spell-input';
-        inputEl.placeholder = '在此盲写高频词...';
-        if (autoFocus) focusActiveSpellInput();
-
-        const fb = document.getElementById('hfFeedbackBox');
-        fb.className = 'feedback-box';
-        fb.innerHTML = '';
-
-        document.getElementById('hfSubmitBtn').innerText = '✅ 提交检验 (Enter)';
-    }
-
-    function playHfCurrentAudio(rate = 0.88, options = {}) {
-        if (!hfSessionWords[hfCurrentIndex]) return;
-        playWordAudio(hfSessionWords[hfCurrentIndex].word, rate, options);
-        if (options.keepFocus !== false) {
-            focusActiveSpellInput();
-        }
-    }
-
-    function playHfOnlineDictAudio() {
-        if (!hfSessionWords[hfCurrentIndex]) return;
-        playOnlineDictAudio(hfSessionWords[hfCurrentIndex].word, 1.0, { keepFocus: true });
-    }
-
-    function buildHfCharDiffHtml(userInput, targetWord) {
-        let tilesHtml = '<div class="diff-tiles" id="hfDiffTilesContainer" style="transition: all 0.25s ease;">';
-        for (let i = 0; i < targetWord.length; i++) {
-            const targetChar = targetWord[i];
-            const userChar = userInput[i] || '';
-            const isMatch = userChar.toLowerCase() === targetChar.toLowerCase();
-            tilesHtml += `<span class="char-tile ${isMatch ? '' : 'char-wrong'}">${targetChar}</span>`;
-        }
-        tilesHtml += '</div>';
-        return tilesHtml;
-    }
-
-    function handleHfSubmit() {
-        if (hfIsTransitioning) return;
-        unlockAudioFromGesture({ primeSpeech: false });
-
-        const inputEl = document.getElementById('hfSpellInput');
-        const userVal = inputEl.value.trim().replace(/\s+/g, ' ');
-        const currentObj = hfSessionWords[hfCurrentIndex];
-        const targetWord = currentObj.word.trim();
-        const fb = document.getElementById('hfFeedbackBox');
-
-        if (!userVal) {
-            playHfCurrentAudio(0.88, { isUserGesture: true });
-            return;
-        }
-
-        // 兼容原图连写与分写形式 (如 ceiling fan / ceilingfan, hot spring / hotspring 等)
-        const isExactOrCompoundMatch = (
-            userVal.toLowerCase() === targetWord.toLowerCase() ||
-            (targetWord.includes(' ') && userVal.toLowerCase().replace(/\s+/g, '') === targetWord.toLowerCase().replace(/\s+/g, ''))
-        );
-
-        if (isExactOrCompoundMatch) {
-            hfIsTransitioning = true;
-            stopAllAudio();
-            inputEl.className = 'spell-input input-success';
-            if (hfSessionWords[hfCurrentIndex + 1]) {
-                prefetchDictAudio(hfSessionWords[hfCurrentIndex + 1].word);
-            }
-            const key = targetWord.toLowerCase();
-
-            if (!hfHadErrorOnCurrentWord) {
-                hfSessionResults[hfCurrentIndex] = 'perfect';
-                state.hfMastered[key] = Date.now();
-                delete state.hfMistakes[key];
-                if (!state.hfSrs) state.hfSrs = {};
-                const srsRes = recordSrsResult(state.hfSrs, key, true);
-                if (srsRes.isUpgrade) {
-                    hfSessionSrsStats.upgraded++;
-                    if (srsRes.isLongTerm && srsRes.prevStage < SRS_LONG_TERM_STAGE) {
-                        hfSessionSrsStats.longTerm++;
-                    }
-                } else if (srsRes.isEarlyReview) {
-                    hfSessionSrsStats.early++;
-                }
-                hfCurrentStreak++;
-                if (hfCurrentStreak > state.bestStreak) state.bestStreak = hfCurrentStreak;
-                recordDailyActivity(true, false);
-                saveState();
-
-                const srsMsg = srsRes.isEarlyReview
-                    ? `（提前巩固 Lv.${srsRes.newStage} · ${srsRes.intervalDays} 天后复测）`
-                    : (srsRes.newStage >= SRS_LONG_TERM_STAGE
-                        ? `💎 升至长期稳固 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复测）`
-                        : `🧠 艾宾浩斯升至 Lv.${srsRes.newStage}（${srsRes.intervalDays} 天后复习）`);
-
-                fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #34d399; font-weight: 800; font-size: 16px;">✅ 一击必中！<b>${targetWord}</b> ${srsMsg}</div>`;
-
-                setTimeout(() => {
-                    advanceHfNextWord();
-                }, 420);
-            } else {
-                hfSessionResults[hfCurrentIndex] = 'fixed';
-                recordDailyActivity(false, false);
-                saveState();
-
-                fb.className = 'feedback-box show-success';
-                fb.innerHTML = `<div style="color: #fbbf24; font-weight: 800; font-size: 16px;">💪 肌肉记忆罚写通过！<b>${targetWord}</b> 已回炉重排，明日优先艾宾浩斯复测</div>`;
-
-                setTimeout(() => {
-                    advanceHfNextWord();
-                }, 480);
-            }
-        } else {
-            const isFirstErrorThisWord = !hfHadErrorOnCurrentWord;
-            hfHadErrorOnCurrentWord = true;
-            hfIsPenaltyMode = true;
-            hfCurrentStreak = 0;
-            document.getElementById('hfComboPill').innerText = `🔥 连击 x0`;
-
-            const key = targetWord.toLowerCase();
-            state.hfMistakes[key] = (state.hfMistakes[key] || 0) + 1;
-            delete state.hfMastered[key];
-            if (isFirstErrorThisWord) {
-                if (!state.hfSrs) state.hfSrs = {};
-                recordSrsResult(state.hfSrs, key, false);
-                hfSessionSrsStats.lapsed++;
-            }
-            saveState();
-
-            const uLower = userVal.toLowerCase();
-            const tLower = targetWord.toLowerCase();
-            const isMissingPluralOnly = (
-                tLower === uLower + 's' ||
-                tLower === uLower + 'es' ||
-                (uLower.endsWith('y') && tLower === uLower.slice(0, -1) + 'ies')
-            );
-
-            const errorBanner = isMissingPluralOnly
-                ? `🚨 魔鬼警告：你漏掉了复数后缀！雅思听力漏写复数直接 0 分！`
-                : `❌ 拼写错误！注意下方标红的字母位置，边听发音边重敲一遍！`;
-
-            const diffTiles = buildHfCharDiffHtml(userVal, targetWord);
-
-            fb.className = 'feedback-box show-error';
-            fb.innerHTML = `
-                <div class="error-headline">${errorBanner}</div>
-                <div class="user-wrong-attempt">你的拼写: <del>${userVal}</del></div>
-                ${diffTiles}
-                <div class="retype-instruction">
-                    ⚡ 魔鬼纠错锁死：请立即照着正确拼写重新敲对一遍才能进入下一题！
-                </div>
-            `;
-
-            inputEl.className = 'spell-input input-error';
-            inputEl.value = '';
-            inputEl.placeholder = '请重新敲入正确拼写过关...';
-            document.getElementById('hfSubmitBtn').innerText = '💪 提交罚写过关 (Enter)';
-
-            playWordAudio(targetWord, 0.82, { isUserGesture: true });
-            focusActiveSpellInput();
-        }
-    }
-
-    function advanceHfNextWord() {
-        hfCurrentIndex++;
-        if (hfCurrentIndex >= hfSessionWords.length) {
-            hfIsTransitioning = false;
-            stopAllAudio();
-            recordDailyActivity(false, true);
-            saveState();
-            pushToCloud(true);
-            showHfSessionSummary();
-        } else {
-            renderHfQuestion(false);
-            playHfCurrentAudio(0.9, { keepFocus: false });
-            focusActiveSpellInput();
-            if (hfSessionWords[hfCurrentIndex + 1]) {
-                prefetchDictAudio(hfSessionWords[hfCurrentIndex + 1].word);
-            }
-        }
-    }
-
-    function showHfSessionSummary() {
-        document.getElementById('hfTrainingScreen').style.display = 'none';
-        const sumEl = document.getElementById('hfSummaryScreen');
-        sumEl.style.display = 'block';
-
-        const total = hfSessionWords.length;
-        const perfectCount = hfSessionResults.filter(r => r === 'perfect').length;
-        const fixedWords = hfSessionWords.filter((_, i) => hfSessionResults[i] === 'fixed');
-        const acc = Math.round((perfectCount / total) * 100);
-
-        const streakInfo = computeCalendarStreaks();
-        document.getElementById('hfSummaryCheckinBanner').innerText =
-            `☁️ 云端打卡已同步！连续打卡 ${streakInfo.currentStreak} 天（最高 ${streakInfo.maxStreak} 天 · 今日已刷 ${state.todayCount} 词）`;
-
-        const hfSrsStatsNow = computeSrsStats(hfWordList, state.hfSrs);
-        const hfSrsBannerEl = document.getElementById('hfSummarySrsBanner');
-        const hfContSrsBtn = document.getElementById('hfSummaryContinueSrsBtn');
-        if (hfSrsBannerEl) {
-            const parts = [];
-            if (hfSessionSrsStats.upgraded > 0) parts.push(`艾宾浩斯升级 <b>${hfSessionSrsStats.upgraded}</b> 词`);
-            if (hfSessionSrsStats.longTerm > 0) parts.push(`💎 新晋长期稳固 <b>${hfSessionSrsStats.longTerm}</b> 词`);
-            if (hfSessionSrsStats.lapsed > 0) parts.push(`回炉明日复测 <b>${hfSessionSrsStats.lapsed}</b> 词`);
-            if (hfSessionSrsStats.early > 0) parts.push(`提前巩固 <b>${hfSessionSrsStats.early}</b> 词`);
-            const remainText = hfSrsStatsNow.dueToday > 0
-                ? `今日还剩 <b>${hfSrsStatsNow.dueToday}</b> 个高频词到期复习`
-                : `🎉 今日高频词到期复习已清零！`;
-            hfSrsBannerEl.innerHTML = `🧠 <b>高频词艾宾浩斯调度</b>：${parts.length ? parts.join(' · ') + ' ｜ ' : ''}${remainText}`;
-            hfSrsBannerEl.style.display = 'block';
-        }
-        if (hfContSrsBtn) {
-            if (hfSrsStatsNow.dueToday > 0 && currentHfMode !== 'srs') {
-                hfContSrsBtn.style.display = 'inline-flex';
-                hfContSrsBtn.innerText = `🧠 继续高频到期复习 (剩 ${hfSrsStatsNow.dueToday} 词)`;
-            } else {
-                hfContSrsBtn.style.display = 'none';
-            }
-        }
-
-        document.getElementById('hfSummaryAccuracy').innerText = `${acc}%`;
-        document.getElementById('hfSummaryHeadline').innerText =
-            acc === 100 ? '🏆 完美通关！本局高频词全部一次盲写正确！' :
-            acc >= 80 ? '🎉 战果辉煌！高频核心词正在飞速攻克！' :
-            '💪 特训完成！拼错的高频词已经砸进肌肉记忆！';
-
-        document.getElementById('hfSummarySubtext').innerText =
-            `本局共 ${total} 词：一次盲写秒杀 ${perfectCount} 词（已归档消灭），魔鬼纠错攻克 ${fixedWords.length} 词。`;
-
-        const mistakeBox = document.getElementById('hfSummaryMistakesContainer');
-        const mistakeList = document.getElementById('hfSummaryMistakeList');
-        const retryBtn = document.getElementById('hfRetrySessionMistakesBtn');
-
-        if (fixedWords.length > 0) {
-            mistakeBox.style.display = 'block';
-            retryBtn.style.display = 'inline-flex';
-            mistakeList.innerHTML = fixedWords.map(w => `
-                <div class="mistake-item">
-                    <div>
-                        <b>${w.word}</b>
-                        <span style="color: var(--text-sub); margin-left: 10px;">${w.hint} (Group ${w.group})</span>
-                    </div>
-                    <button class="btn btn-audio-slow" style="padding: 4px 10px; font-size: 12px;"
-                            onclick="playWordAudio('${w.word.replace(/'/g, "\\'")}', 0.85)">
-                        🔊 听音
-                    </button>
-                </div>
-            `).join('');
-        } else {
-            mistakeBox.style.display = 'none';
-            retryBtn.style.display = 'none';
-        }
-    }
-
-    function returnHfToHome() {
-        stopAllAudio();
-        delete document.body.dataset.activeMode;
-        document.getElementById('dashboardCard').style.display = 'block';
-        document.getElementById('mainCard1820').style.display = 'block';
-        document.getElementById('timeDictMainCard').style.display = 'block';
-        document.getElementById('tdCardHeader').style.display = 'block';
-        document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
-        document.getElementById('writingMainCard').style.display = 'block';
-        document.getElementById('writingCardHeader').style.display = 'block';
-        document.getElementById('writingMainCard').style.marginTop = '20px';
-        document.getElementById('task1MainCard').style.display = 'block';
-        document.getElementById('task1CardHeader').style.display = 'block';
-        document.getElementById('task1MainCard').style.marginTop = '20px';
-        document.getElementById('grammarMainCard').style.display = 'block';
-        document.getElementById('grammarCardHeader').style.display = 'block';
-        document.getElementById('grammarMainCard').style.marginTop = '20px';
-        document.getElementById('syn538MainCard').style.display = 'block';
-        document.getElementById('syn538CardHeader').style.display = 'block';
-        document.getElementById('syn538MainCard').style.marginTop = '20px';
-        document.getElementById('speakingMainCard').style.display = 'block';
-        document.getElementById('speakingCardHeader').style.display = 'block';
-        document.getElementById('speakingMainCard').style.marginTop = '20px';
-        document.getElementById('hfTrainingScreen').style.display = 'none';
-        document.getElementById('hfSummaryScreen').style.display = 'none';
-        document.getElementById('hfStartScreen').style.display = 'block';
         updateDashboard();
     }
 
@@ -9441,7 +8895,6 @@
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
@@ -9732,9 +9185,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -10033,7 +9483,6 @@
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
@@ -10293,9 +9742,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -10976,7 +10422,6 @@
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('syn538MainCard').style.display = 'none';
@@ -11214,9 +10659,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -11706,7 +11148,6 @@
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -12002,9 +11443,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
@@ -12423,7 +11861,6 @@
         document.getElementById('dashboardCard').style.display = 'none';
         document.getElementById('mainCard1820').style.display = 'none';
         document.getElementById('timeDictMainCard').style.display = 'none';
-        document.getElementById('hfMainCard').style.display = 'none';
         document.getElementById('writingMainCard').style.display = 'none';
         document.getElementById('task1MainCard').style.display = 'none';
         document.getElementById('grammarMainCard').style.display = 'none';
@@ -12764,9 +12201,6 @@
         document.getElementById('timeDictMainCard').style.display = 'block';
         document.getElementById('tdCardHeader').style.display = 'block';
         document.getElementById('timeDictMainCard').style.marginTop = '20px';
-        document.getElementById('hfMainCard').style.display = 'block';
-        document.getElementById('hfCardHeader').style.display = 'block';
-        document.getElementById('hfMainCard').style.marginTop = '20px';
         document.getElementById('writingMainCard').style.display = 'block';
         document.getElementById('writingCardHeader').style.display = 'block';
         document.getElementById('writingMainCard').style.marginTop = '20px';
