@@ -5632,7 +5632,8 @@
             } else if (document.visibilityState === 'hidden' && syncTimer) {
                 clearTimeout(syncTimer);
                 syncTimer = null;
-                pushToCloud(true, true);
+                // 切到后台时页面未卸载，必须走带锁 + 先拉取合并再推送的安全路径，严禁跳过 prePull 盲写覆盖
+                pushToCloud(true, false);
             }
         });
 
@@ -5640,8 +5641,13 @@
             if (syncTimer) {
                 clearTimeout(syncTimer);
                 syncTimer = null;
-                pushToCloud(true, true);
+                // GitHub Gist 模式下绝不跳过 prePull 盲写覆盖云端（本地已同步落盘，下次打开会自动合并）；仅临时通道保留 keepalive
+                pushToCloud(true, !getGistToken());
             }
+        });
+
+        window.addEventListener('online', () => {
+            pullFromCloud(true);
         });
 
         const inputEl = document.getElementById('spellInput');
@@ -5906,7 +5912,10 @@
         }
         const list = await res.json();
         if (Array.isArray(list)) {
-            const match = list.find(g => g && g.files && g.files[filename]);
+            const matches = list
+                .filter(g => g && g.id && g.files && g.files[filename])
+                .sort((a, b) => new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime());
+            const match = matches[0];
             if (match && match.id) {
                 localStorage.setItem(GH_GIST_ID_KEY, match.id);
                 return { ok: true, status: 200, gistId: match.id };
@@ -5956,22 +5965,51 @@
             return { ok: false, status: res.status, payload: null, error: formatGhError(res.status) };
         }
 
-        const data = await res.json();
-        const fileObj = data && data.files && data.files[filename];
+        let data = await res.json();
+        let fileObj = data && data.files && data.files[filename];
         if (!fileObj) {
-            return { ok: true, status: 200, payload: null, gistId };
+            // 当前缓存的 Gist 中没有该同步码对应的文件，检查账号下是否已有其他 Gist 存着该文件，防止多端分裂到不同 Gist
+            const found = await findExistingGistId(token);
+            if (!found.ok) {
+                return { ok: false, status: found.status, payload: null, error: formatGhError(found.status) };
+            }
+            if (found.gistId && found.gistId !== gistId) {
+                gistId = found.gistId;
+                const retryRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?_t=${Date.now()}`, {
+                    headers: buildGhHeaders(token),
+                    cache: 'no-store'
+                });
+                if (!retryRes.ok) {
+                    return { ok: false, status: retryRes.status, payload: null, error: formatGhError(retryRes.status) };
+                }
+                data = await retryRes.json();
+                fileObj = data && data.files && data.files[filename];
+            }
+            if (!fileObj) {
+                return { ok: true, status: 200, payload: null, gistId };
+            }
         }
 
         let contentStr = fileObj.content || '';
         if (fileObj.truncated && fileObj.raw_url) {
             const rawRes = await fetch(fileObj.raw_url, { cache: 'no-store' });
-            if (rawRes.ok) contentStr = await rawRes.text();
+            if (!rawRes.ok) {
+                return { ok: false, status: rawRes.status, payload: null, error: `读取完整 Gist 内容失败 (HTTP ${rawRes.status})` };
+            }
+            contentStr = await rawRes.text();
         }
 
         let payload = null;
-        try {
-            payload = await decodeCloudText(contentStr);
-        } catch (e) {}
+        if (contentStr && contentStr.trim()) {
+            try {
+                payload = await decodeCloudText(contentStr);
+            } catch (e) {
+                return { ok: false, status: 200, payload: null, error: '云端 Gist 数据解析失败，已中止同步以防覆盖' };
+            }
+            if (!payload || typeof payload !== 'object') {
+                return { ok: false, status: 200, payload: null, error: '云端 Gist 数据格式异常，已中止同步以防覆盖' };
+            }
+        }
         return { ok: true, status: 200, payload, gistId };
     }
 
@@ -6639,7 +6677,11 @@
         return changed;
     }
 
-    async function pushToCloudInternal(silent = true, isUnload = false) {
+    async function pushToCloudInternal(silent = true, isUnload = false, skipPrePull = false) {
+        if (syncTimer) {
+            clearTimeout(syncTimer);
+            syncTimer = null;
+        }
         const topic = getTopicName();
         const token = getGistToken();
         const statusEl = document.getElementById('syncStatusShort');
@@ -6650,17 +6692,24 @@
 
             if (token) {
                 // 私有隔离模式：仅读写 GitHub 私人 Gist，彻底不触碰公开 kvdb.io / ntfy.sh，防止任何串号或隐私泄露
-                if (!isUnload) {
-                    try {
-                        const prePull = await fetchGistPayload(token);
-                        if (prePull.ok && prePull.payload) {
-                            mergeCloudPayload(prePull.payload);
+                // 严格强制先拉取合并再写入；若拉取失败立即中止写入，杜绝本地旧状态覆写其他设备进度
+                if (!skipPrePull) {
+                    const prePull = await fetchGistPayload(token);
+                    if (!prePull.ok) {
+                        if (statusEl) statusEl.innerText = `⚠️ Gist拉取失败 (${syncCode})`;
+                        if (!silent && logEl) {
+                            logEl.style.color = '#f87171';
+                            logEl.innerText = `❌ 推送前拉取云端失败（${prePull.error || '网络异常'}），已中止写入以防覆盖其他设备进度（本地已安全保存）`;
                         }
-                    } catch (e) {}
+                        return false;
+                    }
+                    if (prePull.payload) {
+                        mergeCloudPayload(prePull.payload);
+                    }
                 }
 
                 const payloadObj = packCloudPayload();
-                const gistRes = await writeGistPayload(token, payloadObj, isUnload);
+                const gistRes = await writeGistPayload(token, payloadObj, false);
 
                 if (!gistRes.ok) {
                     if (statusEl) statusEl.innerText = `⚠️ Gist失败 (${syncCode})`;
@@ -6729,10 +6778,10 @@
     }
 
     function pushToCloud(silent = true, isUnload = false) {
-        if (isUnload) {
-            return pushToCloudInternal(silent, true);
+        if (isUnload && !getGistToken()) {
+            return pushToCloudInternal(silent, true, false);
         }
-        return runSyncLocked(() => pushToCloudInternal(silent, false));
+        return runSyncLocked(() => pushToCloudInternal(silent, false, false));
     }
 
     async function pullFromCloudInternal(silent = true) {
@@ -6767,12 +6816,14 @@
                         logEl.style.color = '#f87171';
                         logEl.innerText = `❌ ${gistError}`;
                     }
-                    return;
+                    return false;
                 }
 
                 const mergedLocal = packCloudPayload();
                 if (!gistPayload || isLocalAheadOfCloud(mergedLocal, gistPayload)) {
-                    await pushToCloudInternal(silent, false);
+                    const pushed = await pushToCloudInternal(silent, false, true);
+                    updateSyncModalUi();
+                    return pushed;
                 } else {
                     if (statusEl) statusEl.innerText = `🔒 私有Gist (${syncCode})`;
                     if (!silent && logEl) {
@@ -6781,7 +6832,7 @@
                     }
                 }
                 updateSyncModalUi();
-                return;
+                return true;
             }
 
             // 未绑定 GitHub Gist 时才回退使用临时公开通道（建议尽快绑定私人 Gist 或更换高强度随机同步码）
@@ -6857,21 +6908,23 @@
 
             if (!anyNetworkOk) {
                 if (statusEl) statusEl.innerText = `离线模式 (${syncCode})`;
-                return;
+                return false;
             }
 
             const mergedLocal = packCloudPayload();
             if (isLocalAheadOfCloud(mergedLocal, latestNtfyPayload)) {
-                await pushToCloudInternal(silent, false);
+                return await pushToCloudInternal(silent, false, false);
             } else {
                 if (statusEl) statusEl.innerText = `临时同步 (${syncCode})`;
                 if (!silent && logEl) {
                     logEl.style.color = '#fbbf24';
                     logEl.innerText = `⚠️ 已从临时通道合并完成（掌握 ${Object.keys(state.mastered).length} 词）。请绑定 GitHub Gist 启用私有隔离同步！`;
                 }
+                return true;
             }
         } catch (err) {
             if (statusEl) statusEl.innerText = `离线模式 (${syncCode})`;
+            return false;
         }
     }
 
@@ -6882,6 +6935,7 @@
     function scheduleCloudPush() {
         if (syncTimer) clearTimeout(syncTimer);
         syncTimer = setTimeout(() => {
+            syncTimer = null;
             pushToCloud(true, false);
         }, 1200);
     }
@@ -6986,7 +7040,7 @@
                 openLink.style.display = 'none';
             }
         }
-        if (gistIdInput && gistId && !gistIdInput.value) {
+        if (gistIdInput && gistId && document.activeElement !== gistIdInput) {
             gistIdInput.value = gistId;
         }
         updateModalQrCode();
@@ -7074,6 +7128,7 @@
             return;
         }
         const prevCode = syncCode;
+        const prevGistId = getGistId();
         syncCode = val;
         localStorage.setItem(SYNC_CODE_KEY, syncCode);
 
@@ -7088,10 +7143,13 @@
             localStorage.removeItem(GH_TOKEN_KEY);
         }
 
-        if (newGistId) {
+        if (prevCode !== syncCode && newGistId === prevGistId) {
+            // 更换同步码且未手动指定新 Gist ID 时，清除旧 Gist ID 以按新同步码自动匹配对应 Gist
+            localStorage.removeItem(GH_GIST_ID_KEY);
+            if (gistIdInputEl) gistIdInputEl.value = '';
+        } else if (newGistId) {
             localStorage.setItem(GH_GIST_ID_KEY, newGistId);
-        } else if (prevCode !== syncCode) {
-            // 更换同步码且未手动指定 Gist ID 时，清除旧 Gist ID 以重新匹配新同步码对应的 Gist
+        } else {
             localStorage.removeItem(GH_GIST_ID_KEY);
         }
 
@@ -7102,8 +7160,10 @@
             ? '🔄 正在连接 GitHub Gist 永久云库并双向合并数据...'
             : '🔄 正在与云端双向合并数据...';
 
-        await pullFromCloud(false);
-        await pushToCloud(false);
+        const pullOk = await pullFromCloud(false);
+        if (pullOk !== false) {
+            await pushToCloud(false);
+        }
         updateSyncModalUi();
     }
 
@@ -11802,6 +11862,10 @@
         if (cardFav) cardFav.innerText = favCnt;
 
         renderSpeakingModeGrid();
+        const spkDrawer = document.getElementById('speakingHandbookDrawer');
+        if (spkDrawer && spkDrawer.style.display !== 'none' && typeof renderSpeakingList === 'function') {
+            renderSpeakingList();
+        }
     }
 
     function startSpeakingSession(customItems = null, customTitle = null) {
